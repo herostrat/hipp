@@ -1,0 +1,99 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "asus.esport",
+    "product_line": "Esport",
+    "match": [
+      {
+        "mfg": "AUS",
+        "model_name_pattern": "XG259QNSR|PG259QWS|XG259QWPG|XG259QDPG|XG259QDNS|XG248QSG|XG259QNGR|XG259QWPGE|XG259QWS",
+        "model_name_excludes": "(?i-u)_d|gcd01|r1|benq|generic|alb"
+      }
+    ]
+  },
+  "read_advertisement": {"ranges": [[226, 226]]},
+  "overrides": [
+    {
+      "address": "E2",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar",
+        "conditions": ["Only advertised; HDR labels require EF VCP version 2"]
+      }
+    },
+    {
+      "address": "DC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 4, "label": "User Mode 1"},
+          {"value": 8, "label": "MOBA"},
+          {"value": 10, "label": "sRGB Cal."},
+          {"value": 11, "label": "FPS 1"},
+          {"value": 12, "label": "FPS 2"},
+          {"value": 13, "label": "FPS 3"},
+          {"value": 18, "label": "User Mode 2"},
+          {"value": 19, "label": "User Mode 3"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known", "only advertised values"]
+      }
+    },
+    {
+      "address": "E3",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Red point"},
+          {"value": 2, "label": "Green point"},
+          {"value": 3, "label": "Red dial"},
+          {"value": 4, "label": "Green dial"},
+          {"value": 5, "label": "Red crosshair"},
+          {"value": 6, "label": "Green crosshair"},
+          {"value": 7, "label": "Blue dot"},
+          {"value": 8, "label": "Green dot"},
+          {"value": 9, "label": "Blue target"},
+          {"value": 10, "label": "Green target"},
+          {"value": 11, "label": "Blue crosshair"},
+          {"value": 12, "label": "Green crosshair"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known"]
+      }
+    },
+    {
+      "address": "E4",
+      "note": "The unit is unresolved: timer values 30/40/50/60/90 are documented as both minutes and seconds.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "30"},
+          {"value": 2, "label": "40"},
+          {"value": 3, "label": "50"},
+          {"value": 4, "label": "60"},
+          {"value": 5, "label": "90"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known"]
+      }
+    }
+  ]
+}

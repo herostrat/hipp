@@ -1,0 +1,13 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "msi", "match": [{"mfg": "MSI"}]},
+  "models": [
+    {"match": [{"mfg": "MSI", "product_code": 5218}], "metadata": {"name": "MAG341CQ", "details": {}}},
+    {"match": [{"mfg": "MSI", "product_code": 15575}], "metadata": {"name": "MPG271QX OLED", "details": {}}},
+    {"match": [{"mfg": "MSI", "product_code": 16296}], "metadata": {"name": "MPG 491CQP", "details": {}}},
+    {"match": [{"mfg": "MSI", "product_code": 19369}], "metadata": {"name": "PRO MP2412", "details": {}}},
+    {"match": [{"mfg": "MSI", "product_code": 20657}], "metadata": {"name": "MD272XP", "details": {}}},
+    {"match": [{"mfg": "MSI", "product_code": 36034}], "metadata": {"name": "G274QPF E2", "details": {}}}
+  ]
+}

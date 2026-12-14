@@ -1,0 +1,146 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "asus.proart",
+    "product_line": "ProArt",
+    "match": [
+      {
+        "mfg": "AUS",
+        "model_name_pattern": "(?i-u)^(?:[0-9]+\\.\\s*)?(pa|pq)",
+        "model_name_excludes": "(?i-u)_d|gcd01|r1|benq|generic|alb|(?u:^.{0,4}$)|(?-i:XG259QNSR|PG259QWS|XG259QWPG|XG259QDPG|XG259QDNS|XG248QSG|XG259QNGR|XG259QWS)"
+      }
+    ]
+  },
+  "registers": [
+    {
+      "address": "0F",
+      "name": "ProArt Dial Control Mode",
+      "format": {"kind": "enum", "labels": [{"value": 257, "label": "PC Control"}]},
+      "access": {
+        "mode": "write_only",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "7A",
+      "format": {
+        "kind": "flags",
+        "empty": "No calibration targets selected",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "Adobe RGB"},
+          {"value": 4, "label": "Rec.2020"},
+          {"value": 8, "label": "DCI-P3"},
+          {"value": 16, "label": "DICOM"},
+          {"value": 32, "label": "Rec.709"},
+          {"value": 64, "label": "HDR PQ"},
+          {"value": 128, "label": "HDR HLG"}
+        ]
+      }
+    },
+    {
+      "address": "7B",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Single"},
+          {"value": 2, "label": "Daily"},
+          {"value": 3, "label": "Every 7 days"},
+          {"value": 4, "label": "Every 14 days"},
+          {"value": 5, "label": "Every 28 days"}
+        ]
+      }
+    },
+    {
+      "address": "7D",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Start with warm-up"},
+          {"value": 2, "label": "Start without warm-up"}
+        ]
+      }
+    },
+    {
+      "address": "E3",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 511, "label": "Native"},
+          {"value": 1535, "label": "sRGB"},
+          {"value": 2303, "label": "AdobeRGB"},
+          {"value": 2559, "label": "Rec.2020"},
+          {"value": 2815, "label": "DCI-P3"},
+          {"value": 3071, "label": "DICOM"},
+          {"value": 3839, "label": "Rec.709"},
+          {"value": 3840, "label": "HDR PQ DCI 0"},
+          {"value": 3841, "label": "HDR PQ DCI 1"},
+          {"value": 3842, "label": "HDR PQ DCI 2"},
+          {"value": 4096, "label": "HDR PQ BT.2020 0"},
+          {"value": 4097, "label": "HDR PQ BT.2020 1"},
+          {"value": 4098, "label": "HDR PQ BT.2020 2"},
+          {"value": 4607, "label": "HDR HLG BT.2100"},
+          {"value": 4863, "label": "HDR HLG DCI"},
+          {"value": 4864, "label": "HDR Dolby Vision"},
+          {"value": 5120, "label": "HDR 0"},
+          {"value": 5121, "label": "HDR 1"},
+          {"value": 5122, "label": "HDR 2"},
+          {"value": 5887, "label": "User Mode 1"},
+          {"value": 6143, "label": "User Mode 2"},
+          {"value": 7935, "label": "User Mode 3"},
+          {"value": 8191, "label": "Display P3"},
+          {"value": 8447, "label": "M-Model P3"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known"]
+      }
+    },
+    {
+      "address": "E4",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Auto"},
+          {"value": 1, "label": "Full"},
+          {"value": 2, "label": "Limited 16-235"},
+          {"value": 3, "label": "Limited 16-254"},
+          {"value": 4, "label": "SDI Full"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known"]
+      }
+    },
+    {
+      "address": "F2",
+      "format": {
+        "kind": "numeric",
+        "scale_by_reported_max": [{"reported_max": [0, 99], "scale": {"numerator": 10, "denominator": 1}}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": [
+          "never write without the series: the same write changes a different setting on another line"
+        ]
+      },
+      "note": "Black level in OSD units"
+    }
+  ]
+}

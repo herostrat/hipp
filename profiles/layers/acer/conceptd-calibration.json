@@ -1,0 +1,56 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "acer-conceptd-calibration",
+    "match": [
+      {"mfg": "ACR", "model_name_pattern": "(?i)^(?:Acer\\s+)?CP3271K\\ P$"},
+      {"mfg": "ACR", "model_name_pattern": "(?i)^(?:Acer\\s+)?CM2241W$"}
+    ]
+  },
+  "registers": [
+    {
+      "address": "E2",
+      "name": "Display Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "User"},
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "ECO"},
+          {"value": 3, "label": "Graphic"},
+          {"value": 4, "label": "Movie"},
+          {"value": 5, "label": "Action (Game 1)"},
+          {"value": 6, "label": "Racing (Game 2)"},
+          {"value": 7, "label": "Sports (Game 3)"},
+          {"value": 8, "label": "AdobeRGB"},
+          {"value": 9, "label": "sRGB"},
+          {"value": 10, "label": "Rec.709"},
+          {"value": 11, "label": "HDR"},
+          {"value": 12, "label": "Reading"},
+          {"value": 13, "label": "Darkroom"},
+          {"value": 14, "label": "DCI-P3"},
+          {"value": 15, "label": "CAD/CAM"},
+          {"value": 16, "label": "Calibration 1"},
+          {"value": 17, "label": "Calibration 2"}
+        ]
+      },
+      "note": "Display Widget uses fixed capability masks for these two models and interprets 0x10/0x11 as calibration presets",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "offer only modes whose E3 bit is set (User/Standard/ECO/Graphic/Movie always)",
+          "ConceptD/CM2241W/CP3271K P remap some picture-mode buttons; check the E3 mask and model",
+          "14 DCI-P3, 15 CAD/CAM (constants)",
+          "16-18 = save current settings to Game 1-3 (mode + 11), sent only when the current mode is 5-7; on ConceptD 16/17 = Calibration 1/2; the fixed ConceptD masks clear the Game bits, so sends the save only to a ConceptD that reports Game bits in E3",
+          "32/33 = Calibration 1/2 on (hidden test UI)",
+          "Ambiguous or action values: 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x14, 0x20, 0x21"
+        ]
+      }
+    }
+  ]
+}

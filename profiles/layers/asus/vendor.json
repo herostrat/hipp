@@ -1,0 +1,611 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "asus", "match": [{"mfg": "AUS"}]},
+  "registers": [
+    {
+      "address": "59",
+      "name": "Red Color Augmentation",
+      "format": {"kind": "numeric", "part": "high_byte", "scale": {"numerator": 10, "denominator": 1}},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5A",
+      "name": "Yellow Color Augmentation",
+      "format": {"kind": "numeric", "part": "high_byte", "scale": {"numerator": 10, "denominator": 1}},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5B",
+      "name": "Green Color Augmentation",
+      "format": {"kind": "numeric", "part": "high_byte", "scale": {"numerator": 10, "denominator": 1}},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5D",
+      "name": "Blue Color Augmentation",
+      "format": {"kind": "numeric", "part": "high_byte", "scale": {"numerator": 10, "denominator": 1}},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E0",
+      "name": "Overdrive / Trace Free",
+      "format": {
+        "kind": "numeric",
+        "scale_by_reported_max": [
+          {"reported_max": [5, 5], "scale": {"numerator": 20, "denominator": 1}},
+          {"reported_max": [10, 10], "scale": {"numerator": 10, "denominator": 1}}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E1",
+      "name": "Power Saving / ASCR",
+      "note": "Power saving only when EF reports ASUS VCP version 2; older firmware uses ASCR on/off.",
+      "format": {
+        "kind": "selected",
+        "register": "EF",
+        "selector": "maximum",
+        "mask": 65280,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "ASCR Off"}, {"value": 1, "label": "ASCR On"}]
+            }
+          },
+          {
+            "value": 256,
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "ASCR Off"}, {"value": 1, "label": "ASCR On"}]
+            }
+          },
+          {
+            "value": 512,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Standard / Performance"},
+                {"value": 1, "label": "Power Saving"}
+              ]
+            }
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["EF VCP version 2; older firmware: ASCR"]
+      }
+    },
+    {
+      "address": "E2",
+      "name": "HDR Mode (Gaming, VCP v2)",
+      "note": "Value 0x08 is HDR 500 on VG/PG/XG models and Dolby Vision Software on PA models.",
+      "format": {
+        "kind": "selected",
+        "register": "EF",
+        "selector": "maximum",
+        "mask": 65280,
+        "cases": [
+          {
+            "value": 512,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 1, "label": "HDR10 Cinema"},
+                {"value": 2, "label": "HDR10 Gaming"},
+                {"value": 3, "label": "HDR10 Console"},
+                {"value": 4, "label": "HDR10 400 True Black"},
+                {"value": 5, "label": "Dolby Vision Bright"},
+                {"value": 6, "label": "Dolby Vision Dark"},
+                {"value": 7, "label": "Dolby Vision Gaming"},
+                {"value": 8, "label": "HDR 500"},
+                {"value": 9, "label": "HDR 600"}
+              ]
+            }
+          }
+        ]
+      },
+      "access": {
+        "mode": "unknown",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar",
+        "conditions": ["Gaming and Esport with ASUS VCP version 2; older firmware uses F8"]
+      }
+    },
+    {
+      "address": "EE",
+      "name": "ELMB / Power Saving (older VCP)",
+      "note": "The older layout can use EE for power saving; the two meanings are unresolved per model",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "4B",
+      "name": "Triple Mode",
+      "note": "Only exposed through the vendor API.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "6B",
+      "name": "Backlight Level (White)",
+      "note": "Only exposed through the vendor API.",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "D3",
+      "name": "Aspect Control",
+      "note": "Only exposed through the vendor API.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Display Alignment",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E9",
+      "name": "OSD Timeout / Transparency",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {"name": "Timeout", "unit": "s"},
+        "high": {"name": "Transparency"}
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EA",
+      "name": "FPS Counter",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Numerical"},
+          {"value": 2, "label": "Bar Graph"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EC",
+      "name": "Reset Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 1, "label": "Current Mode"}, {"value": 255, "label": "All Modes"}]
+      },
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "ED",
+      "name": "Proximity Sensor",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "Distance",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "120 cm"},
+            {"value": 2, "label": "90 cm"},
+            {"value": 3, "label": "60 cm"},
+            {"value": 255, "label": "Tailored"}
+          ]
+        },
+        "high": {"name": "Screen-off delay", "unit": "min"}
+      },
+      "note": "distance 0 Off, 1 120cm, 2 90cm, 3 60cm, FF Tailored; turns the screen off",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "EF",
+      "name": "ASUS Identification",
+      "format": {
+        "kind": "ranges",
+        "ranges": [
+          [26, 26],
+          [85, 88],
+          [102, 105],
+          [119, 122],
+          [136, 139],
+          [153, 156],
+          [160, 163],
+          [177, 180],
+          [194, 197],
+          [211, 214],
+          [228, 231],
+          [245, 248]
+        ],
+        "label": "Recognized by ASUS Display Control"
+      },
+      "note": "Current is the ASUS identification marker. The reported maximum holds the ASUS VCP version in its high byte and the revision in its low byte",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "F4",
+      "name": "PIP/PBP Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "PIP Top Right"},
+          {"value": 2, "label": "PIP Top Left"},
+          {"value": 3, "label": "PIP Bottom Right"},
+          {"value": 4, "label": "PIP Bottom Left"},
+          {"value": 5, "label": "PBP Equal"},
+          {"value": 6, "label": "PBP Left Large"},
+          {"value": 7, "label": "PBP Right Large"},
+          {"value": 8, "label": "2×2"},
+          {"value": 9, "label": "3 Windows, Left Large"},
+          {"value": 10, "label": "3 Windows, Right Large"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F7",
+      "name": "PIP Size / Sound Source",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "Size",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "Small"},
+            {"value": 2, "label": "Medium"},
+            {"value": 3, "label": "Large"}
+          ]
+        },
+        "high": {"name": "Sound source code"}
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["low byte only; only while F4 is a PIP mode"]
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Pixel-Cleaning Reminder / PIP-PBP Colour / HDR",
+      "note": "ProArt PIP/PBP colour setting; also HDR mode when EF reports a VCP version below 2.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar",
+        "conditions": ["Meaning depends on the model, active feature and EF VCP version"]
+      }
+    },
+    {
+      "address": "FB",
+      "name": "Shortcut Keys",
+      "format": {"kind": "packed_bytes", "low": {"name": "Key 2 code"}, "high": {"name": "Key 1 code"}},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "15",
+      "name": "M-Model color data (ProArt)",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"},
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 256, "label": "MacBook default"},
+          {"value": 257, "label": "MacBook Pro M1"},
+          {"value": 258, "label": "MacBook Pro M2"},
+          {"value": 259, "label": "MacBook Pro M3"},
+          {"value": 260, "label": "MacBook Pro M4"},
+          {"value": 261, "label": "MacBook Pro M5"},
+          {"value": 512, "label": "iPhone default"},
+          {"value": 513, "label": "iPhone 16"},
+          {"value": 514, "label": "iPhone 17"},
+          {"value": 515, "label": "iPhone 18"},
+          {"value": 768, "label": "iPad default"}
+        ]
+      }
+    },
+    {
+      "address": "79",
+      "name": "Self-calibration MCU firmware version",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "unknown"}
+    },
+    {
+      "address": "7A",
+      "name": "Self-calibration targets (ProArt)",
+      "note": "bit mask 01 sRGB ... 80 HDR HLG; code collides with 3D mode on AirVision",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"}
+    },
+    {
+      "address": "7B",
+      "name": "Self-calibration routine (ProArt)",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"}
+    },
+    {
+      "address": "7D",
+      "name": "Self-calibration start (ProArt)",
+      "note": "rewrites calibration data; on AirVision the code means screen distance",
+      "access": {"mode": "action", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "7E",
+      "name": "Self-calibration system date",
+      "note": "[4:0] day [8:5] month [15:9] years since 2000",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "7F",
+      "name": "Self-calibration system clock",
+      "note": "[5:0] minute [10:6] hour",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "80",
+      "name": "Self-calibration appointment date",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "81",
+      "name": "Self-calibration appointment clock",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "B3",
+      "name": "Rapid rendering / ComfortRate",
+      "note": "CLI Rapid Rendering: 0x00 Off, 0x10 Native, 0x11 FreeSync Premium Pro, 0x12 up to 240 Hz, 0x13 up to 120 Hz. MainStream ComfortRate uses 0 Off and levels 1–max, so a generic enum would be ambiguous",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"}
+    },
+    {
+      "address": "C5",
+      "name": "Rapid rendering (newer FW) / OLED anti-flicker",
+      "note": "C5 is Rapid Rendering or OLED anti-flicker; B3 carries Rapid Rendering and ComfortRate.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "unknown",
+        "conditions": ["C5 low byte FE means unsupported and falls back to B3."]
+      }
+    },
+    {
+      "address": "E3",
+      "name": "ProArt preset / crosshair",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["series must be known"]
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Input range / GamePlus timer",
+      "note": "Input Range only on ProArt; GamePlus timer otherwise.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["series must be known"]
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Shadow boost / dynamic dimming",
+      "note": "Shadow Boost: 0 Off, 1–3 levels, 4 Dynamic. Dynamic Dimming on pa models: 0 Off, 1–5 levels",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "E6",
+      "name": "Blue light filter",
+      "note": "0 Off, 1-max",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "EB",
+      "name": "Easy OSD (remote OSD keys)",
+      "note": "navigates the OSD like key presses; can change any setting",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Close"},
+          {"value": 1, "label": "Show menu"},
+          {"value": 2, "label": "Up"},
+          {"value": 3, "label": "Down"},
+          {"value": 4, "label": "Right"},
+          {"value": 5, "label": "Left"},
+          {"value": 6, "label": "Enter"},
+          {"value": 7, "label": "Back"}
+        ]
+      },
+      "access": {"mode": "action", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F2",
+      "name": "Aura / Dual Display / Black level",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "unknown",
+        "conditions": [
+          "never write without the series: the same write changes a different setting on another line"
+        ]
+      }
+    },
+    {
+      "address": "F3",
+      "name": "KVM upstream sources",
+      "note": "moves keyboard/mouse (KVM); 0 Auto, otherwise input code",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"},
+      "format": {
+        "kind": "packed_bytes",
+        "low": {"name": "KVM upstream 2 source"},
+        "high": {"name": "KVM upstream 1 source"}
+      }
+    },
+    {
+      "address": "F9",
+      "name": "OLED screen move",
+      "note": "Writes are limited to firmware with ASUS VCP version 2.",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "FC",
+      "name": "System bitfield",
+      "note": "bit0 power LED, bit1 power-key lock, bit2 key lock, bit3 sound mute, bit4 input auto detection",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "bitfield",
+        "conditions": ["read-modify-write one bit at a time", "key locks (bits 1-2) can lock the OSD buttons"]
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Feature bitfield (series)",
+      "note": "Bit 1 is ASCR on ASUS VCP v2. Bit 4 can trigger OLED pixel cleaning. Frame Rate Boost uses bit 11 on names containing _D, bit 8 otherwise; bit 8 is also Uniformity on some series",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "bitfield",
+        "conditions": [
+          "series must be known",
+          "read-modify-write one bit at a time",
+          "OLED pixel cleaning (bit4) blanks the screen for minutes"
+        ]
+      }
+    },
+    {
+      "address": "FF",
+      "name": "Firmware version",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    }
+  ],
+  "overrides": [
+    {
+      "address": "5C",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "5E",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "9B",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "9C",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "9D",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "9E",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "9F",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "A0",
+      "format": {"kind": "packed_bytes", "low": {"name": "Value"}, "high": {"name": "Physical"}}
+    },
+    {
+      "address": "D6",
+      "note": "Power mode is read-only.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "C0",
+      "format": {"kind": "numeric", "unit": "h"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 3, "label": "4000K"},
+          {"value": 4, "label": "5000K"},
+          {"value": 5, "label": "6500K"},
+          {"value": 6, "label": "7500K"},
+          {"value": 7, "label": "8200K"},
+          {"value": 8, "label": "9300K"},
+          {"value": 9, "label": "10000K"},
+          {"value": 11, "label": "User"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "VGA"},
+          {"value": 15, "label": "DP-1"},
+          {"value": 16, "label": "DP-2"},
+          {"value": 17, "label": "HDMI-1"},
+          {"value": 18, "label": "HDMI-2"},
+          {"value": 19, "label": "HDMI-3"},
+          {"value": 21, "label": "TB-1"},
+          {"value": 22, "label": "TB-2"},
+          {"value": 26, "label": "USB-C-1"},
+          {"value": 27, "label": "USB-C-2"},
+          {"value": 30, "label": "SDI-1"},
+          {"value": 31, "label": "SDI-2"}
+        ],
+        "part": "low_byte"
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "72",
+      "format": {
+        "kind": "numeric",
+        "part": "high_byte_or_plain",
+        "scale": {"numerator": 1, "denominator": 100},
+        "offset": 1,
+        "valid_raw": [80, 100, 120, 140, 160]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "87",
+      "format": {
+        "kind": "numeric",
+        "scale_by_reported_max": [{"reported_max": [0, 10], "scale": {"numerator": 10, "denominator": 1}}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "DC",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["series must be known", "only advertised values"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "10": {
+    "status": "read",
+    "name": "Brightness",
+    "value": "0 / 100"
+  },
+  "12": {
+    "status": "read",
+    "name": "Contrast",
+    "value": "50 / 100"
+  },
+  "14": {
+    "status": "read",
+    "name": "Color Preset",
+    "value": "Display native"
+  },
+  "B6": {
+    "status": "read",
+    "name": "Display Technology Type",
+    "value": "LCD (active matrix)"
+  },
+  "DF": {
+    "status": "read",
+    "name": "VCP Version",
+    "value": "2.0"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "viewsonic-xg",
+    "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG.+$"}],
+    "product_line": "XG"
+  },
+  "registers": [
+    {
+      "address": "E0",
+      "name": "Black Stabilization",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E1",
+      "name": "Advanced DCR",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E2",
+      "name": "Blue Light Filter",
+      "note": "range 0 to monitor maximum",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E3",
+      "name": "Response Time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Fast"},
+          {"value": 2, "label": "Faster"},
+          {"value": 3, "label": "Ultra Fast"},
+          {"value": 4, "label": "Fastest"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E5",
+      "name": "Hertz Limiter",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Native"},
+          {"value": 1, "label": "60Hz"},
+          {"value": 2, "label": "100Hz"},
+          {"value": 3, "label": "144Hz"},
+          {"value": 4, "label": "165Hz"},
+          {"value": 5, "label": "240Hz"}
+        ]
+      },
+      "note": "XG270: value 04 = 180 Hz",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E6",
+      "name": "VRR",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E7",
+      "name": "HDR",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Display HDR"},
+          {"value": 2, "label": "Cinematic HDR"},
+          {"value": 3, "label": "Gameplay HDR"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E8",
+      "name": "PureXP",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Light"},
+          {"value": 2, "label": "Normal"},
+          {"value": 3, "label": "Extreme"},
+          {"value": 4, "label": "Ultra"}
+        ]
+      },
+      "note": "XG250, XG340C-2K: ClearView instead of PureXP",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E9",
+      "name": "NightView",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EA",
+      "name": "ScopeView",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "ED",
+      "name": "Adaptive Sync",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "note": "XG270QC, XG320U, XG340C-2K: FreeSync Premium Pro",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "EE",
+      "name": "RGB",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Disable"},
+          {"value": 1, "label": "Single Red"},
+          {"value": 2, "label": "Single Dark Green"},
+          {"value": 3, "label": "Single Blue"},
+          {"value": 4, "label": "Single ICE Blue"},
+          {"value": 5, "label": "Single Auto"},
+          {"value": 6, "label": "Breath Red"},
+          {"value": 7, "label": "Breath Dark Green"},
+          {"value": 8, "label": "Breath Blue"},
+          {"value": 9, "label": "Breath ICE Blue"},
+          {"value": 16, "label": "Breath Auto"}
+        ]
+      },
+      "note": "RGB lighting (XG272-2K-OLED); values 01-10 BCD-like: 10 = breath auto",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FA",
+      "name": "BFI",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    }
+  ],
+  "models": [
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG250$"}],
+      "metadata": {
+        "name": "XG250",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG250",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) DC(00 01 02 03 04 05 06 07 08 09) E0 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 04 05 FF) E7(00 01 FF) E8(00 01 02 03 04 FF) E9(00 01 FF) EA(00 01 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG251G$"}],
+      "metadata": {"name": "XG251G", "details": {"profiles": [{"model": "XG251G", "caps": "vcp()"}]}}
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG270$"}],
+      "metadata": {
+        "name": "XG270",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG270",
+              "caps": "vcp(10 12 14(04 05 06 08 0B FF) 60 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) C9 DC(00 01 02 03 04 05 06 07 08 09) E0 E1 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 04 05 FF) E7(00 01 FF) E8(00 01 02 03 04 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG270Q$"}],
+      "metadata": {
+        "name": "XG270Q",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG270Q",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 60 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) C9 DC(00 01 02 03 04 05 06 07 08 09) E0 E1 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 04 FF) E7(00 01 FF) E8(00 01 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG270QC$"}],
+      "metadata": {
+        "name": "XG270QC",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG270QC",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 60 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) C9 DC(00 01 02 03 04 05 06 07 08 09) E0 E1 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 04 FF) E7(00 01 FF) E8(00 01 02 03 04 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG270QG$"}],
+      "metadata": {"name": "XG270QG", "details": {"profiles": [{"model": "XG270QG", "caps": "vcp()"}]}}
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG271QG$"}],
+      "metadata": {"name": "XG271QG", "details": {"profiles": [{"model": "XG271QG", "caps": "vcp()"}]}}
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG320Q$"}],
+      "metadata": {
+        "name": "XG320Q",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG320Q",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 60 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) C9 DC(00 01 02 03 04 05 06 07 08 09) E0 E1 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 04 FF) E7(00 01 FF) E8(00 01 02 03 04 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG320U$"}],
+      "metadata": {
+        "name": "XG320U",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG320U",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 60 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) C9 DC(00 01 02 03 04 05 06 07 08 09) E0 E1 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 FF) E7(00 01 FF) E8(00 01 02 03 04 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG321UG$"}],
+      "metadata": {"name": "XG321UG", "details": {"profiles": [{"model": "XG321UG", "caps": "vcp()"}]}}
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG340C\\-2K$"}],
+      "metadata": {
+        "name": "XG340C-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG340C-2K",
+              "caps": "vcp(10 12 14(04 05 06 08 0B FF) 72(50 64 78 8C A0 B4 FF) 87(00 19 32 4B 64 FF) C9 DC(00 01 02 03 04 05 06 07 08 09) E0 E2 E3(00 01 02 03 04 FF) E5(00 01 02 03 04 FF) E7(00 01 02 03 FF) E8(00 01 02 03 04 FF) E9(00 01 FF) EA(00 01 FF) ED(00 01 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG272\\-2K\\-OLED$"}],
+      "metadata": {
+        "name": "XG272-2K-OLED",
+        "details": {
+          "profiles": [
+            {
+              "model": "XG272-2K-OLED",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 87(00 19 32 4B 64 FF) C9 E6(00 01 FF) E0 E2 E7(00 01 02 03 04 FF) DC(00 30 33 3F 40 41 80 81 FF) EE(00 01 02 03 04 05 06 07 08 09 10) FA(01 02 FF))"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 4, "label": "Warm"},
+          {"value": 5, "label": "Native"},
+          {"value": 6, "label": "Cool"},
+          {"value": 8, "label": "Bluish"},
+          {"value": 11, "label": "Full Color Control"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {"address": "60", "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}},
+    {
+      "address": "72",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 80, "label": "1.8"},
+          {"value": 100, "label": "2.0"},
+          {"value": 120, "label": "2.2"},
+          {"value": 140, "label": "2.4"},
+          {"value": 160, "label": "2.6"},
+          {"value": 180, "label": "2.8"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "87",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "0"},
+          {"value": 25, "label": "25"},
+          {"value": 50, "label": "50"},
+          {"value": 75, "label": "75"},
+          {"value": 100, "label": "100"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "DC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 48, "label": "FPS"},
+          {"value": 51, "label": "MOBA"},
+          {"value": 63, "label": "Realistic"},
+          {"value": 64, "label": "Vibrant"},
+          {"value": 65, "label": "Console"},
+          {"value": 128, "label": "Custom1"},
+          {"value": 129, "label": "Custom2"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    }
+  ]
+}

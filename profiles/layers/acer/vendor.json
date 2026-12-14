@@ -1,0 +1,406 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "acer", "match": [{"mfg": "ACR"}]},
+  "read_advertisement": {"ranges": [[224, 239]]},
+  "registers": [
+    {
+      "address": "87",
+      "name": "Saturation (Acer setter)",
+      "note": "Writes 87 for saturation while the getter reads 8A; direct read blocked.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Acer selector page E0 (data in E1)",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "data_kind": "selector",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Only selectors listed in caps E0(...) are used by for 00/01/02/04/05",
+          "a read writes the selector first"
+        ],
+        "selectors": {
+          "00": {
+            "name": "Key Lock",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "write_risk": "disruptive",
+            "note": "Locks the OSD buttons."
+          },
+          "01": {
+            "name": "Power Key Lock",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "write_risk": "disruptive"
+          },
+          "02": {
+            "name": "Power Indicator",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "write_risk": "reversible",
+            "note": "Power LED."
+          },
+          "03": {
+            "name": "Serial Number",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "destructive",
+            "note": "Write E1 = block 0-5, wait 50 ms, read E1; each word holds 2 ASCII characters, 22 characters total. Private data; the block write is needed even to read."
+          },
+          "04": {
+            "name": "Over Drive",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "Normal"},
+                {"value": 2, "label": "Extreme"}
+              ]
+            },
+            "write_risk": "reversible"
+          },
+          "05": {
+            "name": "Refresh Rate Num",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "write_risk": "reversible",
+            "note": "OSD frame-rate counter."
+          },
+          "06": {
+            "name": "Aim Type",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "OSD crosshair; setter passes the value unchecked."
+          },
+          "07": {
+            "name": "ColorSense",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "unknown"
+          },
+          "08": {
+            "name": "Lighting Selection",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "On"},
+                {"value": 2, "label": "PC"}
+              ]
+            },
+            "write_risk": "unknown"
+          },
+          "09": {
+            "name": "LightSense",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "unknown"
+          },
+          "0A": {
+            "name": "ProxiSense",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Level 1"},
+                {"value": 2, "label": "Level 2"},
+                {"value": 3, "label": "Level 3"}
+              ]
+            },
+            "write_risk": "unknown"
+          },
+          "0B": {
+            "name": "Firmware Version",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "unknown",
+            "note": "Format unknown."
+          }
+        }
+      }
+    },
+    {
+      "address": "E1",
+      "name": "Acer data register for E0",
+      "note": "meaningful only after a selector write to E0",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Display Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "User"},
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "ECO"},
+          {"value": 3, "label": "Graphic"},
+          {"value": 4, "label": "Movie"},
+          {"value": 5, "label": "Action (Game 1)"},
+          {"value": 6, "label": "Racing (Game 2)"},
+          {"value": 7, "label": "Sports (Game 3)"},
+          {"value": 8, "label": "AdobeRGB"},
+          {"value": 9, "label": "sRGB"},
+          {"value": 10, "label": "Rec.709"},
+          {"value": 11, "label": "HDR"},
+          {"value": 12, "label": "Reading"},
+          {"value": 13, "label": "Darkroom"},
+          {"value": 14, "label": "DCI-P3"},
+          {"value": 15, "label": "CAD/CAM"}
+        ]
+      },
+      "note": "Acer display mode table; 14 DCI-P3, 15 CAD/CAM; 16-18 save Game 1-3; 32/33 Calibration 1/2.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "offer only modes whose E3 bit is set (User/Standard/ECO/Graphic/Movie always)",
+          "ConceptD/CM2241W/CP3271K P remap some picture-mode buttons; check the E3 mask and model",
+          "14 DCI-P3, 15 CAD/CAM (constants)",
+          "16-18 = save current settings to Game 1-3 (mode + 11), sent only when the current mode is 5-7; on ConceptD 16/17 = Calibration 1/2; the fixed ConceptD masks clear the Game bits, so sends the save only to a ConceptD that reports Game bits in E3",
+          "32/33 = Calibration 1/2 on (hidden test UI)",
+          "Ambiguous or action values: 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x14, 0x20, 0x21"
+        ]
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Supported Display Modes",
+      "format": {
+        "kind": "flags",
+        "labels": [
+          {"value": 1, "label": "Darkroom"},
+          {"value": 2, "label": "Reading"},
+          {"value": 4, "label": "HDR"},
+          {"value": 8, "label": "Rec.709"},
+          {"value": 16, "label": "sRGB"},
+          {"value": 32, "label": "AdobeRGB"},
+          {"value": 64, "label": "Game 3"},
+          {"value": 128, "label": "Game 2"},
+          {"value": 256, "label": "Game 1"},
+          {"value": 4096, "label": "DCI-P3 (ConceptD, 4.0.2.0)"}
+        ],
+        "empty": "None"
+      },
+      "note": "Bits 9-11 never indexed; fixed ConceptD masks 0x1E14 and 0x1E30.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "E4",
+      "name": "Model Category",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Acer"},
+          {"value": 2, "label": "Acer"},
+          {"value": 3, "label": "Predator"}
+        ]
+      },
+      "note": "Selects UI branding only; 1, 2, other values and failed reads all show the Acer UI.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "E5",
+      "name": "Black Boost",
+      "format": {"kind": "continuous"},
+      "note": "Slider 0-10; reset value 5.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["reads it only when E5 is in the caps"],
+        "documented_range": [0, 10]
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Acer selector page E7 (data in E8)",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "data_kind": "selector",
+        "write_policy": "forbidden",
+        "conditions": ["a read writes the selector first", "03 only when caps list E7(03)"],
+        "selectors": {
+          "00": {
+            "name": "Blue Light",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "80 %"},
+                {"value": 2, "label": "70 %"},
+                {"value": 3, "label": "60 %"},
+                {"value": 4, "label": "50 %"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Also sets brightness/contrast 80/50, 75/50, 65/50, 60/50 per level."
+          },
+          "01": {
+            "name": "Gamma",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "1.8"},
+                {"value": 1, "label": "2.0"},
+                {"value": 2, "label": "2.2"},
+                {"value": 3, "label": "2.4"},
+                {"value": 4, "label": "2.6"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "UI offers 1.8/2.2/2.4/2.6."
+          },
+          "02": {
+            "name": "Color Temperature",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Warm"},
+                {"value": 1, "label": "Normal"},
+                {"value": 2, "label": "Cool"},
+                {"value": 3, "label": "Blue Light"},
+                {"value": 4, "label": "User"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "User enables R/G/B gain."
+          },
+          "03": {
+            "name": "USB Port Select",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Auto"},
+                {"value": 1, "label": "USB-B"},
+                {"value": 2, "label": "USB-C"}
+              ]
+            },
+            "write_risk": "disruptive",
+            "note": "Moves the USB upstream port."
+          }
+        }
+      }
+    },
+    {
+      "address": "E8",
+      "name": "Acer data register for E7",
+      "note": "meaningful only after a selector write to E7",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Calibration Mode (4.0.2.0) / colour-space selector (3.0.2.0)",
+      "note": "Older firmware writes E9 then EA and its getter writes E9 = last E2; newer firmware accesses E9 directly.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Color Space (calibration)",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "AdobeRGB"},
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "REC709"},
+          {"value": 3, "label": "EBU"},
+          {"value": 4, "label": "P3-D65"},
+          {"value": 5, "label": "SMPTE-C"},
+          {"value": 6, "label": "P3-DCI"}
+        ]
+      },
+      "note": "constants Color_Sapce_VCP_Code_*; test combobox order: AdobeRGB, Rec. 709, HDR, EBU, DCI, SMPTE-C, Standard",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Acer selector page EB (data in EC), 4.0.2.0",
+      "access": {
+        "mode": "selector",
+        "write_risk": "unknown",
+        "data_kind": "selector",
+        "write_policy": "forbidden",
+        "conditions": ["Exports only; the never calls them", "no caps gate known"],
+        "selectors": {
+          "00": {"name": "FreeSync", "format": {"kind": "raw"}},
+          "01": {"name": "VRB", "format": {"kind": "raw"}},
+          "02": {"name": "Ultra Low Latency", "format": {"kind": "raw"}},
+          "03": {"name": "Advanced Black Boost", "format": {"kind": "raw"}},
+          "04": {"name": "Aim Point Color", "format": {"kind": "raw"}},
+          "05": {"name": "Sniper Ratio", "format": {"kind": "raw"}},
+          "06": {"name": "Sniper Size", "format": {"kind": "raw"}},
+          "07": {"name": "Sniper Night Vision", "format": {"kind": "raw"}}
+        }
+      }
+    },
+    {
+      "address": "EC",
+      "name": "Acer data register for EB",
+      "note": "meaningful only after a selector write to EB",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "04",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "reset"}]},
+      "access": {
+        "mode": "write_only",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      },
+      "note": "Monitor_Set_FactoryReset; 'Reset all settings'"
+    },
+    {
+      "address": "D6",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "on"},
+          {"value": 4, "label": "power saving"},
+          {"value": 5, "label": "off"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "Monitor_Set_PowerModeControl; UI 'Power' toggle writes 1/5"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "gigabyte-gs27qa",
+    "extends": "gigabyte-gigabyte-modes",
+    "match": [{"mfg": "GBT", "product_code": 10020}, {"mfg": "GBT", "product_code": 10028}]
+  },
+  "overrides": [
+    {
+      "address": "E5",
+      "note": "Selects the off/smart OD table (extended high nibble 0x60) for GS27QA.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "smart OD"}]}
+    }
+  ]
+}

@@ -1,0 +1,4061 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "gigabyte", "match": [{"mfg": "GBT"}]},
+  "registers": [
+    {
+      "address": "E0",
+      "name": "Gigabyte extended command (sub-code byte after E0)",
+      "access": {
+        "mode": "selector",
+        "write_risk": "unknown",
+        "data_kind": "selector",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": ["USB-bridge path only."],
+        "selectors": {
+          "02": {
+            "name": "Black Equalizer",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "CV27Q: 0-15",
+            "documented_range": [0, 20]
+          },
+          "03": {
+            "name": "Color Temperature",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "cool"},
+                {"value": 1, "label": "normal"},
+                {"value": 2, "label": "warm"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "models with 4 presets: 0 cool, 1 natural, 2 normal, 3 warm; user R/G/B in USB 04/05/06, dxva2 EB/EC/ED"
+          },
+          "04": {
+            "name": "User Red",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "dxva2 EB is reused by Refresh Rate on DDC_TYPE 1/2"
+          },
+          "05": {
+            "name": "User Green",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "06": {
+            "name": "User Blue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "dxva2 ED is reused by FreeSync (DDC_TYPE 1/2/5) and by Counter on/off"
+          },
+          "07": {
+            "name": "Gamma",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 1, "label": "gamma 1 (1.8)"},
+                {"value": 2, "label": "gamma 2 (2.0)"},
+                {"value": 3, "label": "gamma 3 (2.2)"},
+                {"value": 4, "label": "gamma 4 (2.4)"},
+                {"value": 5, "label": "gamma 5 (2.6)"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "UI shows Gamma 1-5, 1-5 or 1.8-2.6 per model; ids are always 1-5"
+          },
+          "08": {
+            "name": "Color Vibrance",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "documented_range": [0, 20]
+          },
+          "09": {
+            "name": "Overdrive",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "smart OD"},
+                {"value": 2, "label": "picture quality"},
+                {"value": 3, "label": "balanced"},
+                {"value": 4, "label": "speed"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "Default list; model profiles override these options."
+          },
+          "0A": {
+            "name": "Aim Stabilizer",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "Also called DyAc On."
+          },
+          "0B": {
+            "name": "Low Blue Light",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "documented_range": [0, 10]
+          },
+          "0C": {
+            "name": "FreeSync / Adaptive Sync",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "the panel may blank when VRR toggles"
+          },
+          "0D": {
+            "name": "Super Resolution",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "documented_range": [0, 4]
+          },
+          "0E": {
+            "name": "PIP/PBP mode",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "PIP"},
+                {"value": 2, "label": "PBP"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "disruptive"
+          },
+          "0F": {
+            "name": "PBP source",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "disruptive"
+          },
+          "10": {
+            "name": "PBP display switch",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "disruptive"
+          },
+          "11": {
+            "name": "PBP audio switch (main/sub)",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "sub"}, {"value": 1, "label": "main"}]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "2019 only; 2022+ use 13"
+          },
+          "13": {
+            "name": "PBP audio switch",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "sub"}, {"value": 1, "label": "main"}]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "14": {
+            "name": "PIP size",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "large"},
+                {"value": 1, "label": "medium"},
+                {"value": 2, "label": "small"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "15": {
+            "name": "PIP location",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "left top"},
+                {"value": 1, "label": "right top"},
+                {"value": 2, "label": "left bottom"},
+                {"value": 3, "label": "right bottom"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "18": {
+            "name": "Dashboard on/off",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "Dashboard = OSD overlay for PC sensor values"
+          },
+          "19": {
+            "name": "Dashboard location",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "up"}, {"value": 1, "label": "down"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "1A": {
+            "name": "CPU temp value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "1B": {
+            "name": "CPU freq value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "1C": {
+            "name": "CPU fan value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "1D": {
+            "name": "CPU usage value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "1E": {
+            "name": "GPU temp value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "1F": {
+            "name": "GPU freq value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "20": {
+            "name": "GPU fan value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "21": {
+            "name": "GPU usage value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "22": {
+            "name": "Refresh rate display",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "OSD frame-rate counter"
+          },
+          "23": {
+            "name": "Gaming timer direction",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "count up"},
+                {"value": 2, "label": "count down"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "25": {
+            "name": "Gaming timer value",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "read"
+          },
+          "26": {
+            "name": "Gaming timer set",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "USB: two value bytes; dxva2: (minutes<<8)+seconds assumed from (arg1<<8)+arg2"
+          },
+          "27": {
+            "name": "Gaming timer pause/continue",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "pause"}, {"value": 1, "label": "continue"}]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "28": {
+            "name": "Counter on/off",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "29": {
+            "name": "Counter value (read)",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible"
+          },
+          "2A": {
+            "name": "Counter value (write)",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible"
+          },
+          "2B": {
+            "name": "Info location",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "left top"},
+                {"value": 1, "label": "left center"},
+                {"value": 2, "label": "left bottom"},
+                {"value": 256, "label": "right top"},
+                {"value": 257, "label": "right center"},
+                {"value": 258, "label": "right bottom"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "USB: high byte side, low byte row"
+          },
+          "2C": {
+            "name": "Picture mode",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "value table depends on AOR_GBT_Flag (AORUS vs. Gigabyte); see note"
+          },
+          "2D": {
+            "name": "Input source",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "HDMI 1"},
+                {"value": 1, "label": "HDMI 2"},
+                {"value": 2, "label": "DisplayPort"},
+                {"value": 3, "label": "USB-C"},
+                {"value": 4, "label": "DisplayPort 2"},
+                {"value": 5, "label": "Mini DP"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "switches the input"
+          },
+          "2E": {
+            "name": "Audio input",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "HDMI/DP"},
+                {"value": 1, "label": "USB codec"},
+                {"value": 2, "label": "auto detect"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "AD27QD, KD25F"
+          },
+          "2F": {
+            "name": "OSD transparency",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "0 % (10 % on some models)"},
+                {"value": 1, "label": "20 %"},
+                {"value": 2, "label": "40 %"},
+                {"value": 3, "label": "60 %"},
+                {"value": 4, "label": "80 %"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "30": {
+            "name": "OSD display time",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "5 s"},
+                {"value": 1, "label": "10 s"},
+                {"value": 2, "label": "15 s"},
+                {"value": 3, "label": "20 s"},
+                {"value": 4, "label": "25 s"},
+                {"value": 5, "label": "30 s"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "31": {
+            "name": "LED indicator",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "on"},
+                {"value": 1, "label": "off"},
+                {"value": 2, "label": "standby on"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "0 = on, not off; Monitor Utility reuses F8 as page selector"
+          },
+          "32": {
+            "name": "Quick switch up",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "joystick shortcut assignment"
+          },
+          "33": {
+            "name": "Quick switch down",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "34": {
+            "name": "Quick switch right",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "35": {
+            "name": "Quick switch left",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "36": {
+            "name": "Custom crosshair upload",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "unknown",
+            "note": "USB bridge only."
+          },
+          "37": {
+            "name": "Crosshair",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "type 1"},
+                {"value": 2, "label": "type 2"},
+                {"value": 3, "label": "type 3"},
+                {"value": 4, "label": "type 4"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "38": {
+            "name": "Firmware version",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "dxva2 F9 also = gaming timer direction"
+          },
+          "39": {
+            "name": "Eagle Eye",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "dxva2: read-modify-write of F1 bit 0; see bug note"
+          },
+          "3A": {
+            "name": "OSD size",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "1x"}, {"value": 2, "label": "2x"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "3B": {
+            "name": "Flash Bang",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "setup 1"},
+                {"value": 2, "label": "setup 2"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "unknown",
+            "note": "Vendor bridge only."
+          },
+          "3C": {
+            "name": "Flash Bang param 1",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "unknown",
+            "note": "Vendor bridge only."
+          },
+          "3D": {
+            "name": "Flash Bang param 2",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "unknown",
+            "note": "Vendor bridge only."
+          },
+          "3E": {
+            "name": "Flash Bang param 3",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "unknown",
+            "note": "Vendor bridge only."
+          },
+          "3F": {
+            "name": "Flash Bang game time",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "unknown",
+            "note": "Vendor bridge only."
+          },
+          "40": {
+            "name": "Mouse DPI title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "Dashboard field visibility"
+          },
+          "41": {
+            "name": "CPU temp title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "42": {
+            "name": "CPU freq title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "43": {
+            "name": "CPU fan title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "44": {
+            "name": "CPU usage title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "45": {
+            "name": "GPU temp title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "46": {
+            "name": "GPU freq title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "47": {
+            "name": "GPU fan title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "48": {
+            "name": "GPU usage title",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "49": {
+            "name": "Night Vision",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "dxva2: read-modify-write of F1 bit 8; see bug note"
+          },
+          "4A": {
+            "name": "DPI value push",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor value; 2022 SetOSDCross refuses these subs for raw sends"
+          },
+          "4C": {
+            "name": "Picture reset",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "reset"}]},
+            "access": "write_only",
+            "write_risk": "destructive",
+            "note": "resets picture settings; dxva2 EF also = crosshair on DDC_TYPE 1/2"
+          },
+          "50": {
+            "name": "Current status 50",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "unknown"
+          },
+          "51": {
+            "name": "Current status 51",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "unknown"
+          },
+          "52": {
+            "name": "Stop ISP",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "stop"}]},
+            "access": "write_only",
+            "write_risk": "destructive",
+            "note": "firmware-update control"
+          },
+          "53": {
+            "name": "HDR status",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "2019/2022 GetCurrentHDR"
+          },
+          "54": {
+            "name": "Stop DDC",
+            "format": {"kind": "enum", "labels": [{"value": 16, "label": "stop"}]},
+            "access": "write_only",
+            "write_risk": "destructive",
+            "note": "firmware-update control"
+          },
+          "55": {
+            "name": "DPI not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "56": {
+            "name": "CPU temp not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "57": {
+            "name": "CPU freq not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "58": {
+            "name": "CPU fan not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "59": {
+            "name": "CPU usage not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "5A": {
+            "name": "GPU temp not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "5B": {
+            "name": "GPU freq not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "5C": {
+            "name": "GPU fan not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "5D": {
+            "name": "GPU usage not available",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "N/A"}]},
+            "access": "write_only",
+            "write_risk": "reversible",
+            "note": "Dashboard sensor placeholder (xxDetectNA)"
+          },
+          "5F": {
+            "name": "OSD joystick center",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "press"}]},
+            "access": "write_only",
+            "write_risk": "disruptive",
+            "note": "virtual OSD key (2019/2022)"
+          },
+          "60": {
+            "name": "OSD joystick up",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "press"}]},
+            "access": "write_only",
+            "write_risk": "disruptive"
+          },
+          "61": {
+            "name": "OSD joystick down",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "press"}]},
+            "access": "write_only",
+            "write_risk": "disruptive"
+          },
+          "62": {
+            "name": "OSD joystick right",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "press"}]},
+            "access": "write_only",
+            "write_risk": "disruptive"
+          },
+          "63": {
+            "name": "OSD joystick left",
+            "format": {"kind": "enum", "labels": [{"value": 1, "label": "press"}]},
+            "access": "write_only",
+            "write_risk": "disruptive"
+          },
+          "64": {
+            "name": "Number / SoC number",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "unknown",
+            "note": "also used by firmware-flash code"
+          },
+          "65": {
+            "name": "Picture single reset",
+            "format": {"kind": "raw"},
+            "access": "write_only",
+            "write_risk": "destructive"
+          },
+          "69": {
+            "name": "KVM B/C",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "B"}, {"value": 1, "label": "C"}]},
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "moves the USB upstream port"
+          },
+          "6A": {
+            "name": "KVM B/C enable",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible"
+          },
+          "6B": {
+            "name": "KVM B input",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "HDMI 1"},
+                {"value": 1, "label": "HDMI 2"},
+                {"value": 2, "label": "DisplayPort"},
+                {"value": 3, "label": "USB-C"},
+                {"value": 4, "label": "DisplayPort 2"},
+                {"value": 5, "label": "Mini DP"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "disruptive"
+          },
+          "6C": {
+            "name": "KVM C input",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "HDMI 1"},
+                {"value": 1, "label": "HDMI 2"},
+                {"value": 2, "label": "DisplayPort"},
+                {"value": 3, "label": "USB-C"},
+                {"value": 4, "label": "DisplayPort 2"},
+                {"value": 5, "label": "Mini DP"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "GenLib SetKVMC_Input writes 6B instead (bug)"
+          },
+          "6E": {
+            "name": "Local dimming",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "dxva2 FB also = gaming timer value"
+          },
+          "6F": {
+            "name": "Overclock",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "refresh-rate overclock; dxva2 F1 shared with Eagle Eye/Night Vision bits"
+          },
+          "70": {
+            "name": "Light enhance",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "71": {
+            "name": "Color enhance",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "72": {
+            "name": "Dark enhance",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "73": {
+            "name": "6-axis R saturation",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "74": {
+            "name": "6-axis R hue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "75": {
+            "name": "6-axis G saturation",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "76": {
+            "name": "6-axis G hue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "77": {
+            "name": "6-axis B saturation",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "78": {
+            "name": "6-axis B hue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "79": {
+            "name": "6-axis C saturation",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "7A": {
+            "name": "6-axis C hue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "7B": {
+            "name": "6-axis M saturation",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "7C": {
+            "name": "6-axis M hue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "7D": {
+            "name": "6-axis Y saturation",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "7E": {
+            "name": "6-axis Y hue",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "7F": {
+            "name": "Panel using time",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "destructive",
+            "note": "Has a setter; never write."
+          },
+          "80": {
+            "name": "Pixel clean on/off (APCS)",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "on"},
+                {"value": 2, "label": "execute"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "OLED pixel clean"
+          },
+          "81": {
+            "name": "Pixel clean count / time",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "destructive",
+            "note": "Has a setter; never write."
+          },
+          "82": {
+            "name": "AOCS enable",
+            "format": {"kind": "enum", "labels": [{"value": 2, "label": "execute"}]},
+            "access": "read_write",
+            "write_risk": "disruptive",
+            "note": "2022 only; OLED care"
+          },
+          "83": {
+            "name": "AOCS time",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "2022 only"
+          },
+          "84": {
+            "name": "Rotate",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "landscape"}, {"value": 1, "label": "portrait"}]
+            },
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "M28U and others"
+          },
+          "85": {
+            "name": "Active noise cancelling",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "UI ANC_SW; FI27Q, AD27QD, CV27F, KD25 family; hotkey item 133"
+          },
+          "86": {
+            "name": "Noise cancelling level",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "very high"},
+                {"value": 1, "label": "high"},
+                {"value": 2, "label": "medium"},
+                {"value": 3, "label": "low"},
+                {"value": 4, "label": "very low"}
+              ]
+            },
+            "access": "read_write",
+            "write_risk": "reversible"
+          },
+          "87": {
+            "name": "Mic position",
+            "format": {"kind": "raw"},
+            "access": "read_write",
+            "write_risk": "reversible",
+            "note": "E0 subcode 87, not MCCS 87 Sharpness; no value list available."
+          }
+        }
+      }
+    },
+    {
+      "address": "E1",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E6",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E8",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EC",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EE",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EF",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F0",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F1",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F3",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F4",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F5",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F6",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F7",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "FB",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "FC",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "FE",
+      "name": "Gigabyte layout not identified",
+      "note": "Direct VCP layout requires a known Gigabyte product ID",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    }
+  ],
+  "models": [
+    {
+      "match": [{"mfg": "GBT", "product_code": 9220}],
+      "metadata": {
+        "name": "GS25F2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2404",
+              "model": "GS25F2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 5,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9221}],
+      "metadata": {
+        "name": "G25F2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2405",
+              "model": "G25F2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 5,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9222}],
+      "metadata": {
+        "name": "GS25F2A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2406",
+              "model": "GS25F2A",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9223}],
+      "metadata": {
+        "name": "G25F2A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2407",
+              "model": "G25F2A",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9224}],
+      "metadata": {
+        "name": "GS25F14",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2408",
+              "model": "GS25F14",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9227}],
+      "metadata": {
+        "name": "GS24F14",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT240B",
+              "model": "GS24F14",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9228}],
+      "metadata": {
+        "name": "GS24F14A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT240C",
+              "model": "GS24F14A",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9230}],
+      "metadata": {
+        "name": "GO25Q24G",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT240E",
+              "model": "GO25Q24G",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9231}],
+      "metadata": {
+        "name": "G25F30T",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT240F",
+              "model": "G25F30T",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9217}],
+      "metadata": {
+        "name": "FI25F",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2401",
+              "model": "FI25F",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 3,
+              "picture_mode_type": 5,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9218}],
+      "metadata": {
+        "name": "G24F",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2402",
+              "model": "G24F",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9219}],
+      "metadata": {
+        "name": "G24F 2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2403",
+              "model": "G24F 2",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 5
+            },
+            {
+              "product_id": "GBT2403",
+              "model": "G24F 2_1",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9990}],
+      "metadata": {
+        "name": "FI27Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2706",
+              "model": "FI27Q",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 0,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9991}],
+      "metadata": {
+        "name": "FI27Q-P",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2707",
+              "model": "FI27Q-P",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 0,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9992}],
+      "metadata": {
+        "name": "G27F",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2708",
+              "model": "G27F",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9993}],
+      "metadata": {
+        "name": "G27Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2709",
+              "model": "G27Q",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9998}],
+      "metadata": {
+        "name": "FI27Q-X",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT270E",
+              "model": "FI27Q-X",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 5,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9999}],
+      "metadata": {
+        "name": "G27FC V2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT270F",
+              "model": "G27FC V2",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9996}],
+      "metadata": {
+        "name": "M27F",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT270C",
+              "model": "M27F",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 9997}],
+      "metadata": {
+        "name": "M27Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT270D",
+              "model": "M27Q",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 5,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10001}],
+      "metadata": {
+        "name": "M27FC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2711",
+              "model": "M27FC",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10002}],
+      "metadata": {
+        "name": "M27QC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2712",
+              "model": "M27QC",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10003}],
+      "metadata": {
+        "name": "M27F A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2713",
+              "model": "M27F A",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10004}],
+      "metadata": {
+        "name": "M27Q X",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2714",
+              "model": "M27Q X",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            },
+            {
+              "product_id": "GBT2714",
+              "model": "M27Q X_1",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10008}],
+      "metadata": {
+        "name": "M27Q P",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2718",
+              "model": "M27Q P",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10010}],
+      "metadata": {
+        "name": "M27U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT271A",
+              "model": "M27U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10014}],
+      "metadata": {
+        "name": "GS27FC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT271E",
+              "model": "GS27FC",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10063}],
+      "metadata": {
+        "name": "GS27FCA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT274F",
+              "model": "GS27FCA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10015}],
+      "metadata": {
+        "name": "GS27QC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT271F",
+              "model": "GS27QC",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10016}],
+      "metadata": {
+        "name": "GS27F",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2720",
+              "model": "GS27F",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10017}],
+      "metadata": {
+        "name": "GS27Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2721",
+              "model": "GS27Q",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10018}],
+      "metadata": {
+        "name": "GS27Q X",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2722",
+              "model": "GS27Q X",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 9,
+              "quick_switch_type": 19
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10071}],
+      "metadata": {
+        "name": "G27Q24",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2757",
+              "model": "G27Q24",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 9,
+              "quick_switch_type": 19
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10019}],
+      "metadata": {
+        "name": "FO27Q3",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2723",
+              "model": "FO27Q3",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10020}],
+      "metadata": {
+        "name": "GS27QA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2724",
+              "model": "GS27QA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 6,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10028}],
+      "metadata": {
+        "name": "GS27QA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT272C",
+              "model": "GS27QA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 2,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10021}],
+      "metadata": {
+        "name": "GS27FA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2725",
+              "model": "GS27FA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 2,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10027}],
+      "metadata": {
+        "name": "GS27FA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT272B",
+              "model": "GS27FA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 2,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10022}],
+      "metadata": {
+        "name": "M27QA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2726",
+              "model": "M27QA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 5,
+              "picture_mode_type": 7,
+              "quick_switch_type": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10030}],
+      "metadata": {
+        "name": "M27QA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT272E",
+              "model": "M27QA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 5,
+              "picture_mode_type": 7,
+              "quick_switch_type": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10023}],
+      "metadata": {
+        "name": "GS27QXA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2727",
+              "model": "GS27QXA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10029}],
+      "metadata": {
+        "name": "GS27QXA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT272D",
+              "model": "GS27QXA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10024}],
+      "metadata": {
+        "name": "GS27U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2728",
+              "model": "GS27U",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 2,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10031}],
+      "metadata": {
+        "name": "GS27U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT272F",
+              "model": "GS27U",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 2,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10025}],
+      "metadata": {
+        "name": "FO27Q2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2729",
+              "model": "FO27Q2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10026}],
+      "metadata": {
+        "name": "M27UA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT272A",
+              "model": "M27UA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 5,
+              "picture_mode_type": 2,
+              "quick_switch_type": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10032}],
+      "metadata": {
+        "name": "GS27QCA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2730",
+              "model": "GS27QCA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10033}],
+      "metadata": {
+        "name": "G27QA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2731",
+              "model": "G27QA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10034}],
+      "metadata": {
+        "name": "G27QX",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2732",
+              "model": "G27QX",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10035}],
+      "metadata": {
+        "name": "MO27Q2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2733",
+              "model": "MO27Q2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            },
+            {
+              "product_id": "GBT2733",
+              "model": "MO27Q2_1",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10036}],
+      "metadata": {
+        "name": "GS27FC2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2734",
+              "model": "GS27FC2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10038}],
+      "metadata": {
+        "name": "G27Q3",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2736",
+              "model": "G27Q3",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 13
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10052}],
+      "metadata": {
+        "name": "G27Q2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2744",
+              "model": "G27Q2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10053}],
+      "metadata": {
+        "name": "G27UP",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2745",
+              "model": "G27UP",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 2,
+              "quick_switch_type": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10055}],
+      "metadata": {
+        "name": "G27U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2747",
+              "model": "G27U",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 2,
+              "quick_switch_type": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10056}],
+      "metadata": {
+        "name": "G27Q20",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2748",
+              "model": "G27Q20",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 20
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10057}],
+      "metadata": {
+        "name": "GS27F2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2749",
+              "model": "GS27F2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10039}],
+      "metadata": {
+        "name": "FO27Q5P",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2737",
+              "model": "FO27Q5P",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10040}],
+      "metadata": {
+        "name": "MO27Q3",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2738",
+              "model": "MO27Q3",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10043}],
+      "metadata": {
+        "name": "MO27U2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT273B",
+              "model": "MO27U2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 18
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10049}],
+      "metadata": {
+        "name": "MO27U2_1",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2741",
+              "model": "MO27U2_1",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 18
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "model_name_pattern": "(?i)^(?:Gigabyte\\s+)?MO27Q28G$"}],
+      "metadata": {
+        "name": "MO27Q28G",
+        "details": {
+          "variants": [
+            {
+              "product_id": "3GBT273C",
+              "model": "MO27Q28G",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10045}],
+      "metadata": {
+        "name": "M27Q3",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT273D",
+              "model": "M27Q3",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10046}],
+      "metadata": {
+        "name": "M27UP",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT273E",
+              "model": "M27UP",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10041}],
+      "metadata": {
+        "name": "MO27Q2A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2739",
+              "model": "MO27Q2A",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10054}],
+      "metadata": {
+        "name": "M27Q2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2746",
+              "model": "M27Q2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 8,
+              "quick_switch_type": 14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10058}],
+      "metadata": {
+        "name": "GO27Q24",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT274A",
+              "model": "GO27Q24",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 8,
+              "quick_switch_type": 22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10066}],
+      "metadata": {
+        "name": "GO27Q24G",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2752",
+              "model": "GO27Q24G",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 8,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10065}],
+      "metadata": {
+        "name": "GO27Q24A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2751",
+              "model": "GO27Q24A",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 8,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10067}],
+      "metadata": {
+        "name": "GO27Q36",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2753",
+              "model": "GO27Q36",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 8,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10068}],
+      "metadata": {
+        "name": "GO27Q24T",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2754",
+              "model": "GO27Q24T",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 8,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10062}],
+      "metadata": {
+        "name": "MO27Q28GR",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT274E",
+              "model": "MO27Q28GR",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10072}],
+      "metadata": {
+        "name": "GO27Q24G",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2758",
+              "model": "GO27Q24G",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 8,
+              "picture_mode_type": 8,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10073}],
+      "metadata": {
+        "name": "MO27Q28GR",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2759",
+              "model": "MO27Q28GR",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10076}],
+      "metadata": {
+        "name": "GO27Q32",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT275C",
+              "model": "GO27Q32",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10077}],
+      "metadata": {
+        "name": "G27UA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT275D",
+              "model": "G27UA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10078}],
+      "metadata": {
+        "name": "G27Q26",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT275E",
+              "model": "G27Q26",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10080}],
+      "metadata": {
+        "name": "G27Q26MT",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2760",
+              "model": "G27Q26MT",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10081}],
+      "metadata": {
+        "name": "GO27Q32",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2761",
+              "model": "GO27Q32",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10082}],
+      "metadata": {
+        "name": "GO27U16",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2762",
+              "model": "GO27U16",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10083}],
+      "metadata": {
+        "name": "G27U14",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2763",
+              "model": "G27U14",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10084}],
+      "metadata": {
+        "name": "G27Q24T",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2764",
+              "model": "G27Q24T",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10085}],
+      "metadata": {
+        "name": "G27QC26MT",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2765",
+              "model": "G27QC26MT",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 23
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 10240}],
+      "metadata": {
+        "name": "M28U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT2800",
+              "model": "M28U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12800}],
+      "metadata": {
+        "name": "G32QC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3200",
+              "model": "G32QC",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12801}],
+      "metadata": {
+        "name": "FI32Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3201",
+              "model": "FI32Q",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 6,
+              "quick_switch_type": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12802}],
+      "metadata": {
+        "name": "FI32U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3202",
+              "model": "FI32U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 6,
+              "quick_switch_type": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12803}],
+      "metadata": {
+        "name": "M32Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3203",
+              "model": "M32Q",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12804}],
+      "metadata": {
+        "name": "M32U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3204",
+              "model": "M32U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 2
+            },
+            {
+              "product_id": "GBT3204",
+              "model": "M32U_1",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12805}],
+      "metadata": {
+        "name": "M32QC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3205",
+              "model": "M32QC",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12806}],
+      "metadata": {
+        "name": "G32QC A",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3206",
+              "model": "G32QC A",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            },
+            {
+              "product_id": "GBT3206",
+              "model": "G32QC A_1",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            },
+            {
+              "product_id": "GBT3206",
+              "model": "G32QC A_2",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12807}],
+      "metadata": {
+        "name": "FI32Q X",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3207",
+              "model": "FI32Q X",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 6,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12809}],
+      "metadata": {
+        "name": "M32UC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3209",
+              "model": "M32UC",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 7,
+              "quick_switch_type": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12810}],
+      "metadata": {
+        "name": "M32UP",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT320A",
+              "model": "M32UP",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 11
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12811}],
+      "metadata": {
+        "name": "FO32U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT320B",
+              "model": "FO32U",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12812}],
+      "metadata": {
+        "name": "MO32U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT320C",
+              "model": "MO32U",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12815}],
+      "metadata": {
+        "name": "MO32U_1",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT320F",
+              "model": "MO32U_1",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12818}],
+      "metadata": {
+        "name": "GS32QC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3212",
+              "model": "GS32QC",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12819}],
+      "metadata": {
+        "name": "GS32Q",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3213",
+              "model": "GS32Q",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12820}],
+      "metadata": {
+        "name": "FO32U2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3214",
+              "model": "FO32U2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12821}],
+      "metadata": {
+        "name": "FO32U2P",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3215",
+              "model": "FO32U2P",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12823}],
+      "metadata": {
+        "name": "MO32U2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3217",
+              "model": "MO32U2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12825}],
+      "metadata": {
+        "name": "MO32U24",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3219",
+              "model": "MO32U24",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12830}],
+      "metadata": {
+        "name": "MO32U24_1",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT321E",
+              "model": "MO32U24_1",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12824}],
+      "metadata": {
+        "name": "GS32QA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3218",
+              "model": "GS32QA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 9,
+              "picture_mode_type": 9,
+              "quick_switch_type": 17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12826}],
+      "metadata": {
+        "name": "FO32U24",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT321A",
+              "model": "FO32U24",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12827}],
+      "metadata": {
+        "name": "FO32U16G",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT321B",
+              "model": "FO32U16G",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12831}],
+      "metadata": {
+        "name": "GO32U18",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT321F",
+              "model": "GO32U18",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12832}],
+      "metadata": {
+        "name": "MO32U18",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3220",
+              "model": "MO32U18",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12833}],
+      "metadata": {
+        "name": "G32QC26MT",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3221",
+              "model": "G32QC26MT",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 7,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13314}],
+      "metadata": {
+        "name": "M34WQ",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3402",
+              "model": "M34WQ",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 7,
+              "quick_switch_type": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13317}],
+      "metadata": {
+        "name": "G34WQC 2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3405",
+              "model": "G34WQC 2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13318}],
+      "metadata": {
+        "name": "GS34WQC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3406",
+              "model": "GS34WQC",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13319}],
+      "metadata": {
+        "name": "MO34WQC",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3407",
+              "model": "MO34WQC",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 2,
+              "quick_switch_type": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13320}],
+      "metadata": {
+        "name": "MO34WQC2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3408",
+              "model": "MO34WQC2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 2,
+              "quick_switch_type": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13321}],
+      "metadata": {
+        "name": "G34WQCP",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3409",
+              "model": "G34WQCP",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13322}],
+      "metadata": {
+        "name": "GS34WQCA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT340A",
+              "model": "GS34WQCA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13323}],
+      "metadata": {
+        "name": "G34WQC2",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT340B",
+              "model": "G34WQC2",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13324}],
+      "metadata": {
+        "name": "MO34WQC36",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT340C",
+              "model": "MO34WQC36",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 13325}],
+      "metadata": {
+        "name": "G34WQC24M",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT340D",
+              "model": "G34WQC24M",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 9,
+              "picture_mode_type": 2,
+              "quick_switch_type": 16
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 18688}],
+      "metadata": {
+        "name": "CO49DQ",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT4900",
+              "model": "CO49DQ",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 2,
+              "quick_switch_type": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 12822}],
+      "metadata": {
+        "name": "GS32QCA",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT3216",
+              "model": "GS32QCA",
+              "hdmi_flag": 1,
+              "aor_gbt_flag": 1,
+              "kvm": 0,
+              "ddc_type": 1,
+              "hotkey_index": 4,
+              "picture_mode_type": 0,
+              "quick_switch_type": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 16896}],
+      "metadata": {
+        "name": "FO42U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT4200",
+              "model": "FO42U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 1,
+              "picture_mode_type": 6,
+              "quick_switch_type": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 17152}],
+      "metadata": {
+        "name": "FV43U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT4300",
+              "model": "FV43U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 2,
+              "picture_mode_type": 6,
+              "quick_switch_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 17153}],
+      "metadata": {
+        "name": "FV43U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT4301",
+              "model": "FV43U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 0,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 6,
+              "quick_switch_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "GBT", "product_code": 18432}],
+      "metadata": {
+        "name": "FO48U",
+        "details": {
+          "variants": [
+            {
+              "product_id": "GBT4800",
+              "model": "FO48U",
+              "hdmi_flag": 0,
+              "aor_gbt_flag": 0,
+              "kvm": 1,
+              "ddc_type": 0,
+              "hotkey_index": 0,
+              "picture_mode_type": 3,
+              "quick_switch_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

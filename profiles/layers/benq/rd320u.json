@@ -1,0 +1,131 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "benq.rd320u",
+    "match": [{"display_names": {"brand": "BenQ", "names": ["RD320U", "RD320UA"]}}]
+  },
+  "model_settings": {
+    "enabled_registers": [
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "19",
+      "1A",
+      "60",
+      "62",
+      "72",
+      "7D",
+      "7E",
+      "7F",
+      "80",
+      "81",
+      "87",
+      "8A",
+      "8D",
+      "A5",
+      "AA",
+      "C9",
+      "CA",
+      "D0",
+      "D1",
+      "D6",
+      "D7",
+      "D9",
+      "DC",
+      "DF",
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "E9",
+      "F4",
+      "F5",
+      "FD"
+    ],
+    "picture_mode_register": "DC",
+    "picture_modes": [
+      {"value": 10, "label": "sRGB"},
+      {"value": 15, "label": "M-book"},
+      {"value": 18, "label": "User"},
+      {"value": 31, "label": "ePaper"},
+      {"value": 35, "label": "HDR"},
+      {"value": 40, "label": "Game"},
+      {"value": 48, "label": "Coding - Dark Theme"},
+      {"value": 49, "label": "Coding - Light Theme"},
+      {"value": 50, "label": "Cinema"}
+    ]
+  },
+  "overrides": [
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 15, "label": "DisplayPort"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 19, "label": "USB-C"}
+        ]
+      }
+    },
+    {
+      "address": "7D",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "PIP"},
+          {"value": 2, "label": "PBP"},
+          {"value": 7, "label": "PBP 3:1"}
+        ]
+      }
+    },
+    {
+      "address": "E7",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 5, "label": "5 s", "measurement": {"value": 5, "unit": "s"}},
+          {"value": 10, "label": "10 s", "measurement": {"value": 10, "unit": "s"}},
+          {"value": 20, "label": "20 s", "measurement": {"value": 20, "unit": "s"}},
+          {"value": 30, "label": "30 s", "measurement": {"value": 30, "unit": "s"}},
+          {"value": 60, "label": "60 s", "measurement": {"value": 60, "unit": "s"}}
+        ]
+      }
+    },
+    {
+      "address": "F4",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 2561, "label": "sRGB"},
+          {"value": 3841, "label": "M-book"},
+          {"value": 4609, "label": "User"},
+          {"value": 7937, "label": "ePaper"},
+          {"value": 8961, "label": "HDR"},
+          {"value": 10241, "label": "Game"},
+          {"value": 12289, "label": "Coding - Dark Theme"},
+          {"value": 12545, "label": "Coding - Light Theme"},
+          {"value": 12801, "label": "Cinema"}
+        ]
+      }
+    },
+    {
+      "address": "E5",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [1, 5]
+      },
+      "note": "Both sensitivity limits are omitted from the model profile; defaults 1 and 5 apply."
+    }
+  ]
+}

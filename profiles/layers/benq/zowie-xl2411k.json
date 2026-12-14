@@ -1,0 +1,131 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "benq.zowie.xl2411k",
+    "match": [
+      {"display_names": {"brand": "BenQ", "names": ["XL2411K", "XL2436K", "XL2546K"]}},
+      {"display_names": {"brand": "ZOWIE", "names": ["XL2411K", "XL2436K", "XL2546K"]}},
+      {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2411K|XL2436K|XL2546K)$"}
+    ]
+  },
+  "registers": [
+    {
+      "address": "4D",
+      "name": "Blur Reduction / DyAc",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "High"},
+          {"value": 2, "label": "Premium"}
+        ]
+      },
+      "note": "Backlight strobing; model profile delay 4000 ms, wait 200 ms",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "4E",
+      "name": "DyAc area (strobe phase)",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["Model profile: available at 4D == 1"],
+        "read_when": {"register": "4D", "values": [1]}
+      },
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "4F",
+      "name": "DyAc intensity",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["Model profile: available at 4D == 1"],
+        "read_when": {"register": "4D", "values": [1]}
+      },
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "E6",
+      "name": "FreeSync",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E8",
+      "name": "Not present on this model",
+      "note": "Not present on this model.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Not present on this model",
+      "note": "Not present on this model.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EF",
+      "name": "Resolution notice",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F4",
+      "name": "Senseye demo",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FD",
+      "name": "Color weakness",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Red filter"},
+          {"value": 2, "label": "Green filter"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FE",
+      "name": "Red filter level",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only while FD == 1"],
+        "read_when": {"register": "FD", "values": [1]}
+      },
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "FF",
+      "name": "Green filter level",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only while FD == 2"],
+        "read_when": {"register": "FD", "values": [2]}
+      },
+      "format": {"kind": "continuous"}
+    }
+  ]
+}

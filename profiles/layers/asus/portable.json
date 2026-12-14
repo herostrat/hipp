@@ -1,0 +1,116 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "asus.portable",
+    "product_line": "Portable",
+    "match": [
+      {
+        "mfg": "AUS",
+        "model_name_pattern": "(?i-u)^(?:[0-9]+\\.\\s*)?(mb|mq|mp)",
+        "model_name_excludes": "(?i-u)_d|gcd01|r1|benq|generic|alb|(?u:^.{0,4}$)|(?-i:XG259QNSR|PG259QWS|XG259QWPG|XG259QDPG|XG259QDNS|XG248QSG|XG259QNGR|XG259QWS)"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "address": "DC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Theater"},
+          {"value": 2, "label": "Scenery"},
+          {"value": 3, "label": "sRGB"},
+          {"value": 4, "label": "Standard"},
+          {"value": 5, "label": "Game"},
+          {"value": 6, "label": "Night View"},
+          {"value": 7, "label": "Reading"},
+          {"value": 8, "label": "Darkroom"},
+          {"value": 9, "label": "User"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known", "only advertised values"]
+      }
+    },
+    {
+      "address": "F2",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "Dual Display mode",
+          "labels": [
+            {"value": 1, "label": "Mirroring"},
+            {"value": 2, "label": "Expansion"},
+            {"value": 3, "label": "Sequence"},
+            {"value": 4, "label": "Alone (USB-C-1 + USB-C-2)"},
+            {"value": 5, "label": "Alone (USB-C-1 + HDMI)"},
+            {"value": 6, "label": "Alone (USB-C-2 + HDMI)"}
+          ]
+        },
+        "high": {"name": "Screen role"}
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": [
+          "never write without the series: the same write changes a different setting on another line"
+        ]
+      },
+      "note": "Dual Display; the high byte is a screen-role code"
+    },
+    {
+      "address": "E3",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Red point"},
+          {"value": 2, "label": "Green point"},
+          {"value": 3, "label": "Red dial"},
+          {"value": 4, "label": "Green dial"},
+          {"value": 5, "label": "Red crosshair"},
+          {"value": 6, "label": "Green crosshair"},
+          {"value": 7, "label": "Blue dot"},
+          {"value": 8, "label": "Green dot"},
+          {"value": 9, "label": "Blue target"},
+          {"value": 10, "label": "Green target"},
+          {"value": 11, "label": "Blue crosshair"},
+          {"value": 12, "label": "Green crosshair"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known"]
+      }
+    },
+    {
+      "address": "E4",
+      "note": "The unit is unresolved: timer values 30/40/50/60/90 are documented as both minutes and seconds.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "30"},
+          {"value": 2, "label": "40"},
+          {"value": 3, "label": "50"},
+          {"value": 4, "label": "60"},
+          {"value": 5, "label": "90"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["series must be known"]
+      }
+    }
+  ]
+}

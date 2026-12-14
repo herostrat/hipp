@@ -1,0 +1,918 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "gigabyte-usb-bridge",
+    "match": [
+      {
+        "mfg": "GBT",
+        "product_code": 9220
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9221
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9222
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9223
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9224
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9227
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9228
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9230
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 9231
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10014
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10063
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10015
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10016
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10017
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10018
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10071
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10019
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10020
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10028
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10021
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10027
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10022
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10030
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10023
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10029
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10024
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10031
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10025
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10026
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10032
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10033
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10034
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10035
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10036
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10038
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10052
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10053
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10055
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10056
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10057
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10039
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10040
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10043
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10049
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10045
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10046
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10041
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10054
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10058
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10066
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10065
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10067
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10068
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10062
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10072
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10073
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10076
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10077
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10078
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10080
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10081
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10082
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10083
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10084
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10085
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12810
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12811
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12812
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12815
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12818
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12819
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12820
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12821
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12823
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12825
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12830
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12824
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12826
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12827
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12831
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12832
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12833
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13317
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13318
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13319
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13320
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13321
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13322
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13323
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13324
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 13325
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 18688
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 12822
+      },
+      {
+        "mfg": "GBT",
+        "product_code": 10044
+      }
+    ],
+    "product_line": "Direct VCP"
+  },
+  "registers": [
+    {
+      "address": "E1",
+      "name": "DDC version",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "conditions": [
+          "0/1/2; 2 keeps DDC_TYPE 2"
+        ]
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Aim Stabilizer",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "off"
+          },
+          {
+            "value": 1,
+            "label": "on"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Black Equalizer",
+      "format": {
+        "kind": "continuous"
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [
+          0,
+          20
+        ]
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Super Resolution",
+      "format": {
+        "kind": "continuous"
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Overdrive",
+      "note": "Default list; models with a different mapping override these labels.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "off"
+          },
+          {
+            "value": 1,
+            "label": "smart OD"
+          },
+          {
+            "value": 2,
+            "label": "picture quality"
+          },
+          {
+            "value": 3,
+            "label": "balanced"
+          },
+          {
+            "value": 4,
+            "label": "speed"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Picture mode",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E8",
+      "name": "Color Vibrance",
+      "format": {
+        "kind": "continuous"
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [
+          0,
+          20
+        ]
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Gamma",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "gamma 1 (1.8)"
+          },
+          {
+            "value": 2,
+            "label": "gamma 2 (2.0)"
+          },
+          {
+            "value": 3,
+            "label": "gamma 3 (2.2)"
+          },
+          {
+            "value": 4,
+            "label": "gamma 4 (2.4)"
+          },
+          {
+            "value": 5,
+            "label": "gamma 5 (2.6)"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Color Temperature",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "cool"
+          },
+          {
+            "value": 1,
+            "label": "normal"
+          },
+          {
+            "value": 2,
+            "label": "warm"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EB",
+      "name": "User Red / Refresh rate display",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "User Red: all types",
+          "Refresh rate display: DDC_TYPE 1,2 values {0: 'off', 1: 'on'}"
+        ]
+      }
+    },
+    {
+      "address": "EC",
+      "name": "User Green",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "ED",
+      "name": "User Blue / FreeSync / Adaptive Sync / Counter on/off",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "User Blue: all types",
+          "FreeSync / Adaptive Sync: DDC_TYPE 1,2,5 values {0: 'off', 1: 'on'}",
+          "Counter on/off: all types values {0: 'off', 1: 'on'}"
+        ]
+      }
+    },
+    {
+      "address": "EE",
+      "name": "Low Blue Light / Counter value (read) / Counter value (write)",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Low Blue Light: all types values raw, range: [0, 10]",
+          "Counter value (read): all types",
+          "Counter value (write): all types"
+        ]
+      }
+    },
+    {
+      "address": "EF",
+      "name": "Crosshair / Picture reset",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Crosshair: DDC_TYPE 1,2 values {0: 'off', 1: 'type 1', 2: 'type 2', 3: 'type 3', 4: 'type 4'}",
+          "Picture reset: all types values {1: 'reset'}"
+        ]
+      }
+    },
+    {
+      "address": "F0",
+      "name": "Input source",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "HDMI 1"
+          },
+          {
+            "value": 1,
+            "label": "HDMI 2"
+          },
+          {
+            "value": 2,
+            "label": "DisplayPort"
+          },
+          {
+            "value": 3,
+            "label": "USB-C"
+          },
+          {
+            "value": 4,
+            "label": "DisplayPort 2"
+          },
+          {
+            "value": 5,
+            "label": "Mini DP"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F1",
+      "name": "Eagle Eye / Night Vision / Overclock",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Eagle Eye: all types values {0: 'off', 1: 'on'}",
+          "Night Vision: all types values {0: 'off', 1: 'on'}",
+          "Overclock: all types"
+        ]
+      }
+    },
+    {
+      "address": "F2",
+      "name": "OSD display time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "5 s"
+          },
+          {
+            "value": 1,
+            "label": "10 s"
+          },
+          {
+            "value": 2,
+            "label": "15 s"
+          },
+          {
+            "value": 3,
+            "label": "20 s"
+          },
+          {
+            "value": 4,
+            "label": "25 s"
+          },
+          {
+            "value": 5,
+            "label": "30 s"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F3",
+      "name": "OSD transparency",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "0 % (10 % on some models)"
+          },
+          {
+            "value": 1,
+            "label": "20 %"
+          },
+          {
+            "value": 2,
+            "label": "40 %"
+          },
+          {
+            "value": 3,
+            "label": "60 %"
+          },
+          {
+            "value": 4,
+            "label": "80 %"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F4",
+      "name": "Quick switch up",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F5",
+      "name": "Quick switch down",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F6",
+      "name": "Quick switch left",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F7",
+      "name": "Quick switch right",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F8",
+      "name": "LED indicator",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "on"
+          },
+          {
+            "value": 1,
+            "label": "off"
+          },
+          {
+            "value": 2,
+            "label": "standby on"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Gaming timer direction / Firmware version",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Gaming timer direction: all types values {0: 'off', 1: 'count up', 2: 'count down'}",
+          "Firmware version: all types"
+        ]
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Gaming timer pause/continue",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "pause"
+          },
+          {
+            "value": 1,
+            "label": "continue"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FB",
+      "name": "Gaming timer value / Gaming timer set / Local dimming",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Gaming timer value: all types",
+          "Gaming timer set: all types",
+          "Local dimming: all types"
+        ]
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Info location",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "left top"
+          },
+          {
+            "value": 1,
+            "label": "left center"
+          },
+          {
+            "value": 2,
+            "label": "left bottom"
+          },
+          {
+            "value": 256,
+            "label": "right top"
+          },
+          {
+            "value": 257,
+            "label": "right center"
+          },
+          {
+            "value": 258,
+            "label": "right bottom"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

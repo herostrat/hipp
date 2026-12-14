@@ -1,0 +1,49 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "firmware",
+    "id": "acer.g246hl.2.1",
+    "match": [{"mfg": "ACR", "product_code": 767, "firmware": "2.1"}]
+  },
+  "overrides": [
+    {
+      "address": "14",
+      "note": "MH is zero, so MCCS Table 8-4 defines relative presets; the nominal temperature is unverified.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "VGA"},
+          {"value": 3, "label": "DVI 1"},
+          {"value": 17, "label": "HDMI 1"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "C6",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "destructive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ],
+  "read_advertisement": {"all": true}
+}

@@ -1,0 +1,726 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "samsung.lemon",
+    "match": [
+      {
+        "mfg": "SAM",
+        "capabilities_pattern": "(?:^|[^A-Z0-9])LEMON(?:[0-9]{2}V[0-9]+)?(?:$|[^A-Z0-9])",
+        "capability_token": {"pattern": "^LEMON[0-9]{2}V[0-9]+$"},
+        "advertised_all": ["60"]
+      }
+    ]
+  },
+  "read_advertisement": {"all": true},
+  "registers": [
+    {
+      "address": "0A",
+      "name": "Eye Saver mode",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "Low"}, {"value": 2, "label": "High"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "14",
+      "name": "Color tone",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Cool"},
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "Warm1"},
+          {"value": 3, "label": "Warm2"},
+          {"value": 4, "label": "Natural"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "2D",
+      "name": "Picture mode",
+      "note": "Scalar index into the list selected by E4. Without a usable E4 reply, the index remains raw",
+      "format": {
+        "kind": "selected",
+        "register": "E4",
+        "mask": 65535,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Entertain"},
+                {"value": 1, "label": "Graphic"},
+                {"value": 2, "label": "Eco"},
+                {"value": 3, "label": "Game Standard"},
+                {"value": 4, "label": "RPG"},
+                {"value": 5, "label": "RTS"},
+                {"value": 6, "label": "FPS"},
+                {"value": 7, "label": "Sports"},
+                {"value": 8, "label": "Original"},
+                {"value": 9, "label": "Custom"}
+              ]
+            }
+          },
+          {
+            "value": 1,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Dynamic"},
+                {"value": 1, "label": "Standard"},
+                {"value": 2, "label": "Eco"},
+                {"value": 3, "label": "Movie"},
+                {"value": 4, "label": "Game Standard"},
+                {"value": 5, "label": "RPG"},
+                {"value": 6, "label": "RTS"},
+                {"value": 7, "label": "FPS"},
+                {"value": 8, "label": "Sports"},
+                {"value": 9, "label": "Original"},
+                {"value": 10, "label": "Custom"}
+              ]
+            }
+          },
+          {
+            "value": 16,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 256, "label": "Entertain"},
+                {"value": 257, "label": "Graphic"},
+                {"value": 258, "label": "Eco"},
+                {"value": 259, "label": "DisplayHDR"},
+                {"value": 260, "label": "Game Standard"},
+                {"value": 261, "label": "RPG"},
+                {"value": 262, "label": "RTS"},
+                {"value": 263, "label": "FPS"},
+                {"value": 264, "label": "Sports"},
+                {"value": 265, "label": "Original"},
+                {"value": 266, "label": "Custom"}
+              ]
+            }
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "2F",
+      "name": "Black Equalizer",
+      "note": "Current value 0x00FD means unavailable",
+      "format": {"kind": "continuous"},
+      "excluded_values": [253],
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "CC",
+      "name": "OSD language",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E0",
+      "name": "White balance reset",
+      "note": "Reads 0/1; meaning not established.",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E1",
+      "name": "Adaptive Picture",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "On"},
+          {"value": 253, "label": "Probably unavailable"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E2",
+      "name": "PIP/PBP",
+      "note": "Getter bitfield; the order of the capability fields in SH is unresolved. The setter uses separate commands: 0x00/0x01 Off/On, 0x02 PBP mode, 0x03–0x05 PBP layouts 1:1, 2:1, 1:2, 0x10 PIP mode, 0x11–0x13 PIP size, 0x14–0x17 PIP position",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 1,
+            "field": {"name": "State", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+          },
+          {
+            "mask": 14,
+            "field": {
+              "name": "Layout",
+              "labels": [
+                {"value": 0, "label": "PBP 1:1"},
+                {"value": 1, "label": "PBP 2:1"},
+                {"value": 2, "label": "PBP 1:2"},
+                {"value": 3, "label": "PBP 1:1:1"},
+                {"value": 4, "label": "PBP 2:1:1"},
+                {"value": 5, "label": "PBP 1:2:1"},
+                {"value": 6, "label": "PBP 1:1:2"},
+                {"value": 7, "label": "PIP"}
+              ]
+            }
+          },
+          {"mask": 48, "field": {"name": "PIP size index", "documented_range": [0, 2]}},
+          {"mask": 192, "field": {"name": "PIP position index"}},
+          {"mask": 768, "field": {"name": "SH bits 0–1"}},
+          {"mask": 3072, "field": {"name": "SH bits 2–3"}},
+          {"mask": 4096, "field": {"name": "SH bit 4"}},
+          {"mask": 8192, "field": {"name": "SH bit 5"}}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "E3",
+      "name": "PIP/PBP source",
+      "note": "Bit 15 selects the two- or three-window reply layout. Setter commands use a separate encoding",
+      "format": {
+        "kind": "selected",
+        "mask": 32768,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "bit_fields",
+              "fields": [
+                {
+                  "mask": 255,
+                  "field": {
+                    "name": "Main",
+                    "labels": [
+                      {"value": 0, "label": "HDMI1"},
+                      {"value": 1, "label": "HDMI2"},
+                      {"value": 2, "label": "HDMI3"},
+                      {"value": 3, "label": "HDMI4"},
+                      {"value": 16, "label": "DP1"},
+                      {"value": 17, "label": "DP2"},
+                      {"value": 18, "label": "DP3"},
+                      {"value": 19, "label": "DP4"},
+                      {"value": 32, "label": "USB-C1"},
+                      {"value": 33, "label": "USB-C2"},
+                      {"value": 48, "label": "Thunderbolt1"},
+                      {"value": 49, "label": "Thunderbolt2"},
+                      {"value": 64, "label": "DVI1"},
+                      {"value": 65, "label": "DVI2"},
+                      {"value": 80, "label": "D-Sub1"},
+                      {"value": 81, "label": "D-Sub2"}
+                    ]
+                  }
+                },
+                {
+                  "mask": 32512,
+                  "field": {
+                    "name": "Sub",
+                    "labels": [
+                      {"value": 0, "label": "HDMI1"},
+                      {"value": 1, "label": "HDMI2"},
+                      {"value": 2, "label": "HDMI3"},
+                      {"value": 3, "label": "HDMI4"},
+                      {"value": 16, "label": "DP1"},
+                      {"value": 17, "label": "DP2"},
+                      {"value": 18, "label": "DP3"},
+                      {"value": 19, "label": "DP4"},
+                      {"value": 32, "label": "USB-C1"},
+                      {"value": 33, "label": "USB-C2"},
+                      {"value": 48, "label": "Thunderbolt1"},
+                      {"value": 49, "label": "Thunderbolt2"},
+                      {"value": 64, "label": "DVI1"},
+                      {"value": 65, "label": "DVI2"},
+                      {"value": 80, "label": "D-Sub1"},
+                      {"value": 81, "label": "D-Sub2"}
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "value": 32768,
+            "format": {
+              "kind": "bit_fields",
+              "fields": [
+                {
+                  "mask": 31,
+                  "field": {
+                    "name": "Main",
+                    "labels": [
+                      {"value": 0, "label": "HDMI1"},
+                      {"value": 1, "label": "HDMI2"},
+                      {"value": 2, "label": "HDMI3"},
+                      {"value": 3, "label": "HDMI4"},
+                      {"value": 4, "label": "DP1"},
+                      {"value": 5, "label": "DP2"},
+                      {"value": 6, "label": "DP3"},
+                      {"value": 7, "label": "DP4"},
+                      {"value": 8, "label": "USB-C1"},
+                      {"value": 9, "label": "USB-C2"},
+                      {"value": 12, "label": "Thunderbolt1"},
+                      {"value": 13, "label": "Thunderbolt2"},
+                      {"value": 16, "label": "DVI1"},
+                      {"value": 17, "label": "DVI2"},
+                      {"value": 20, "label": "D-Sub1"},
+                      {"value": 21, "label": "D-Sub2"}
+                    ]
+                  }
+                },
+                {
+                  "mask": 992,
+                  "field": {
+                    "name": "Channel 1",
+                    "labels": [
+                      {"value": 0, "label": "HDMI1"},
+                      {"value": 1, "label": "HDMI2"},
+                      {"value": 2, "label": "HDMI3"},
+                      {"value": 3, "label": "HDMI4"},
+                      {"value": 4, "label": "DP1"},
+                      {"value": 5, "label": "DP2"},
+                      {"value": 6, "label": "DP3"},
+                      {"value": 7, "label": "DP4"},
+                      {"value": 8, "label": "USB-C1"},
+                      {"value": 9, "label": "USB-C2"},
+                      {"value": 12, "label": "Thunderbolt1"},
+                      {"value": 13, "label": "Thunderbolt2"},
+                      {"value": 16, "label": "DVI1"},
+                      {"value": 17, "label": "DVI2"},
+                      {"value": 20, "label": "D-Sub1"},
+                      {"value": 21, "label": "D-Sub2"}
+                    ]
+                  }
+                },
+                {
+                  "mask": 31744,
+                  "field": {
+                    "name": "Channel 2",
+                    "labels": [
+                      {"value": 0, "label": "HDMI1"},
+                      {"value": 1, "label": "HDMI2"},
+                      {"value": 2, "label": "HDMI3"},
+                      {"value": 3, "label": "HDMI4"},
+                      {"value": 4, "label": "DP1"},
+                      {"value": 5, "label": "DP2"},
+                      {"value": 6, "label": "DP3"},
+                      {"value": 7, "label": "DP4"},
+                      {"value": 8, "label": "USB-C1"},
+                      {"value": 9, "label": "USB-C2"},
+                      {"value": 12, "label": "Thunderbolt1"},
+                      {"value": 13, "label": "Thunderbolt2"},
+                      {"value": 16, "label": "DVI1"},
+                      {"value": 17, "label": "DVI2"},
+                      {"value": 20, "label": "D-Sub1"},
+                      {"value": 21, "label": "D-Sub2"}
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "E4",
+      "name": "PC/AV mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "PC"},
+          {"value": 1, "label": "AV"},
+          {"value": 16, "label": "PC (extended picture-mode list)"}
+        ]
+      },
+      "access": {"mode": "status", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "E5",
+      "name": "Possible adjustment step",
+      "note": "Read alongside sharpness.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "E7",
+      "name": "Unknown service sequence",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "E8",
+      "name": "PIP/PBP sound source",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Main"},
+          {"value": 1, "label": "Channel 1"},
+          {"value": 2, "label": "Channel 2"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Device information (Easy Box)",
+      "note": "Requires a selector write before reading. Some selectors expose private device identifiers",
+      "access": {
+        "mode": "selector",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "A0": {"name": "Support check", "format": {"kind": "raw"}},
+          "A1": {"name": "Enable", "format": {"kind": "raw"}},
+          "A2": {"name": "Disable", "format": {"kind": "raw"}},
+          "A3": {"name": "Unknown", "format": {"kind": "raw"}},
+          "A4": {"name": "Unknown", "format": {"kind": "raw"}},
+          "B1": {"name": "Serial number", "note": "Private", "format": {"kind": "raw"}},
+          "B2": {"name": "Model code", "format": {"kind": "raw"}},
+          "C1": {"name": "Generate virtual USB serial", "format": {"kind": "raw"}},
+          "C2": {"name": "Get virtual USB serial", "note": "Private", "format": {"kind": "raw"}}
+        }
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Virtual aim point icon",
+      "note": "For SH=01 the subfield meanings are unresolved. 0x07 is a reset-position write command, outside the legacy getter table",
+      "format": {
+        "kind": "selected",
+        "mask": 65280,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "A red"},
+                {"value": 2, "label": "A blue"},
+                {"value": 3, "label": "A white"},
+                {"value": 4, "label": "B red"},
+                {"value": 5, "label": "B blue"},
+                {"value": 6, "label": "B white"},
+                {"value": 253, "label": "Unavailable"}
+              ]
+            }
+          },
+          {
+            "value": 256,
+            "format": {
+              "kind": "bit_fields",
+              "fields": [
+                {"mask": 3, "field": {"name": "SL bits 0–1"}},
+                {"mask": 12, "field": {"name": "SL bits 2–3"}},
+                {"mask": 240, "field": {"name": "SL bits 4–7"}}
+              ]
+            }
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "EE",
+      "name": "Virtual aim point move",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Up"},
+          {"value": 1, "label": "Down"},
+          {"value": 2, "label": "Left"},
+          {"value": 3, "label": "Right"}
+        ]
+      },
+      "access": {
+        "mode": "action",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EF",
+      "name": "Virtual aim point position",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F0",
+      "name": "Unknown function pair",
+      "note": "Fields likely carry AI Upscaling and Dual Mode; the mapping is unconfirmed.",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {"mask": 3, "field": {"name": "Function 1"}},
+          {"mask": 12, "field": {"name": "Function 2"}}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "F1",
+      "name": "KVM USB source",
+      "note": "One bit per video input; the assignment of the six bits to inputs is unresolved",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {"mask": 1, "field": {"name": "USB source bit 0"}},
+          {"mask": 2, "field": {"name": "USB source bit 1"}},
+          {"mask": 4, "field": {"name": "USB source bit 2"}},
+          {"mask": 8, "field": {"name": "USB source bit 3"}},
+          {"mask": 16, "field": {"name": "USB source bit 4"}},
+          {"mask": 32, "field": {"name": "USB source bit 5"}}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Adaptive-Sync",
+      "note": "0x00FD is a separate state, probably deactivated; it does not carry the normal bitfields",
+      "excluded_values": [253],
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 15,
+            "field": {"name": "Status", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+          },
+          {
+            "mask": 240,
+            "field": {
+              "name": "Type",
+              "labels": [{"value": 0, "label": "Adaptive-Sync"}, {"value": 1, "label": "FreeSync"}]
+            }
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "F3",
+      "name": "Response time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Faster"},
+          {"value": 2, "label": "Extreme"},
+          {"value": 3, "label": "Extreme MBR"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Lighting / CoreSync",
+      "note": "Getter bitfield. Setter commands: 0x00/0x01 Lighting Off/On, 0x10/0x11 CoreSync Off/On",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 3,
+            "field": {
+              "name": "Lighting",
+              "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]
+            }
+          },
+          {
+            "mask": 4,
+            "field": {"name": "Sync", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "bitfield"
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Lighting effect",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Aurora"},
+          {"value": 1, "label": "Aurora rotation"},
+          {"value": 2, "label": "Comet"},
+          {"value": 3, "label": "Static"},
+          {"value": 4, "label": "Rainbow"},
+          {"value": 5, "label": "Breathing"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Lighting color",
+      "note": "48 named colors exist; the color-name table is not available in the catalog.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FC",
+      "name": "MAPT status",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "FD",
+      "name": "Firmware auto update",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 3, "label": "DVI1"},
+          {"value": 4, "label": "DVI2"},
+          {"value": 15, "label": "DP1"},
+          {"value": 16, "label": "DP2"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 48, "label": "DP3"},
+          {"value": 49, "label": "DP4"},
+          {"value": 50, "label": "HDMI3"},
+          {"value": 51, "label": "HDMI4"},
+          {"value": 52, "label": "D-Sub1"},
+          {"value": 53, "label": "D-Sub2"},
+          {"value": 54, "label": "USB-C1"},
+          {"value": 55, "label": "USB-C2"},
+          {"value": 56, "label": "Thunderbolt1"},
+          {"value": 57, "label": "Thunderbolt2"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "87",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "04",
+      "format": {"kind": "enum", "labels": [{"value": 241, "label": "Reset all"}]},
+      "access": {
+        "mode": "write_only",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      },
+      "note": "Write 0xF1 to reset all settings"
+    }
+  ]
+}

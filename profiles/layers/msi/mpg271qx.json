@@ -1,0 +1,107 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "msi-mpg271qx",
+    "match": [
+      {
+        "mfg": "MSI",
+        "product_code": 15575
+      }
+    ]
+  },
+  "registers": [
+    {
+      "address": "14",
+      "name": "Color preset (FALCON)",
+      "note": "MPG271QX OLED: write and read numbering differ. write 04->read 06 (7500K), 05->05 (6500K), 06->0A (11500K), 07->01 (sRGB), 08->04 (5000K), 0A->0B (User1), 0B->07 (custom). Writes 01-03/0C give read 0x44. Capabilities list the read side, so write verification always fails",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden",
+        "conditions": [
+          "only on model(FALCON) units",
+          "writing 16/18/1A switches the read value to 07"
+        ]
+      },
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "sRGB"
+          },
+          {
+            "value": 4,
+            "label": "5000 K"
+          },
+          {
+            "value": 5,
+            "label": "6500 K"
+          },
+          {
+            "value": 6,
+            "label": "7500 K"
+          },
+          {
+            "value": 7,
+            "label": "Custom"
+          },
+          {
+            "value": 10,
+            "label": "11500 K"
+          },
+          {
+            "value": 11,
+            "label": "User 1"
+          }
+        ]
+      }
+    },
+    {
+      "address": "B2",
+      "name": "Flat panel sub-pixel layout",
+      "note": "MPG271QX OLED reports RGB vertical stripe for a QD-OLED panel; not reliable",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "B6",
+      "name": "Display technology type",
+      "note": "MPG271QX OLED reports LCD for a QD-OLED panel; not reliable",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "Picture mode (FALCON)",
+      "note": "MPG271QX OLED: writes switch modes (0E dims, 0F restores) but a read always returns 02; value names unknown",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FF",
+      "name": "Manufacturer code FF (FALCON)",
+      "note": "advertised by MPG271QX OLED; meaning unknown",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    }
+  ]
+}

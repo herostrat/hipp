@@ -1,0 +1,523 @@
+{
+  "02": {
+    "status": "read",
+    "name": "New Control Value",
+    "value": "New control values saved"
+  },
+  "03": {
+    "status": "unsupported",
+    "name": "Soft Controls"
+  },
+  "0B": {
+    "status": "read",
+    "name": "Color Temperature Increment",
+    "value": "50 K"
+  },
+  "0C": {
+    "status": "read",
+    "name": "Color Temperature Request",
+    "value": "126 steps (see 0B)"
+  },
+  "0E": {
+    "status": "unsupported",
+    "name": "Clock"
+  },
+  "10": {
+    "status": "read",
+    "name": "Brightness",
+    "value": "100 / 100"
+  },
+  "11": {
+    "status": "unsupported",
+    "name": "Flesh Tone Enhancement"
+  },
+  "12": {
+    "status": "read",
+    "name": "Contrast",
+    "value": "50 / 100"
+  },
+  "13": {
+    "status": "unsupported",
+    "name": "Backlight Control (deprecated)"
+  },
+  "14": {
+    "status": "read",
+    "name": "Color Preset",
+    "value": "6500K"
+  },
+  "16": {
+    "status": "read",
+    "name": "Red Video Gain",
+    "value": "50 / 100"
+  },
+  "17": {
+    "status": "unsupported",
+    "name": "User Color Vision Compensation"
+  },
+  "18": {
+    "status": "read",
+    "name": "Green Video Gain",
+    "value": "50 / 100"
+  },
+  "1A": {
+    "status": "read",
+    "name": "Blue Video Gain",
+    "value": "50 / 100"
+  },
+  "1C": {
+    "status": "unsupported",
+    "name": "Focus"
+  },
+  "20": {
+    "status": "unsupported",
+    "name": "Horizontal Position (Phase)"
+  },
+  "22": {
+    "status": "unsupported",
+    "name": "Horizontal Size"
+  },
+  "24": {
+    "status": "unsupported",
+    "name": "Horizontal Pincushion"
+  },
+  "26": {
+    "status": "unsupported",
+    "name": "Horizontal Pincushion Balance"
+  },
+  "28": {
+    "status": "unsupported",
+    "name": "Horizontal Convergence R/B"
+  },
+  "29": {
+    "status": "unsupported",
+    "name": "Horizontal Convergence M/G"
+  },
+  "2A": {
+    "status": "unsupported",
+    "name": "Horizontal Linearity"
+  },
+  "2C": {
+    "status": "unsupported",
+    "name": "Horizontal Linearity Balance"
+  },
+  "2E": {
+    "status": "unsupported",
+    "name": "Gray Scale Expansion"
+  },
+  "30": {
+    "status": "unsupported",
+    "name": "Vertical Position (Phase)"
+  },
+  "32": {
+    "status": "unsupported",
+    "name": "Vertical Size"
+  },
+  "34": {
+    "status": "unsupported",
+    "name": "Vertical Pincushion"
+  },
+  "36": {
+    "status": "unsupported",
+    "name": "Vertical Pincushion Balance"
+  },
+  "38": {
+    "status": "unsupported",
+    "name": "Vertical Convergence R/B"
+  },
+  "39": {
+    "status": "unsupported",
+    "name": "Vertical Convergence M/G"
+  },
+  "3A": {
+    "status": "unsupported",
+    "name": "Vertical Linearity"
+  },
+  "3C": {
+    "status": "unsupported",
+    "name": "Vertical Linearity Balance"
+  },
+  "3E": {
+    "status": "unsupported",
+    "name": "Clock Phase"
+  },
+  "40": {
+    "status": "unsupported",
+    "name": "Horizontal Parallelogram"
+  },
+  "41": {
+    "status": "unsupported",
+    "name": "Vertical Parallelogram"
+  },
+  "42": {
+    "status": "unsupported",
+    "name": "Horizontal Keystone"
+  },
+  "43": {
+    "status": "unsupported",
+    "name": "Vertical Keystone"
+  },
+  "44": {
+    "status": "unsupported",
+    "name": "Rotation"
+  },
+  "46": {
+    "status": "unsupported",
+    "name": "Top Corner Flare"
+  },
+  "48": {
+    "status": "unsupported",
+    "name": "Top Corner Hook"
+  },
+  "4A": {
+    "status": "unsupported",
+    "name": "Bottom Corner Flare"
+  },
+  "4C": {
+    "status": "unsupported",
+    "name": "Bottom Corner Hook"
+  },
+  "52": {
+    "status": "read",
+    "name": "Active Control",
+    "value": "No pending changes"
+  },
+  "56": {
+    "status": "unsupported",
+    "name": "Horizontal Moiré"
+  },
+  "58": {
+    "status": "unsupported",
+    "name": "Vertical Moiré"
+  },
+  "59": {
+    "status": "unsupported",
+    "name": "Six-Axis Saturation: Red"
+  },
+  "5A": {
+    "status": "unsupported",
+    "name": "Six-Axis Saturation: Yellow"
+  },
+  "5B": {
+    "status": "unsupported",
+    "name": "Six-Axis Saturation: Green"
+  },
+  "5C": {
+    "status": "unsupported",
+    "name": "Six-Axis Saturation: Cyan"
+  },
+  "5D": {
+    "status": "unsupported",
+    "name": "Six-Axis Saturation: Blue"
+  },
+  "5E": {
+    "status": "unsupported",
+    "name": "Six-Axis Saturation: Magenta"
+  },
+  "60": {
+    "status": "read",
+    "name": "Input Source",
+    "value": "DP1"
+  },
+  "62": {
+    "status": "read",
+    "name": "Speaker Volume",
+    "value": "50 / 100"
+  },
+  "63": {
+    "status": "unsupported",
+    "name": "Speaker Pair Select"
+  },
+  "64": {
+    "status": "unsupported",
+    "name": "Microphone Volume"
+  },
+  "65": {
+    "status": "unsupported",
+    "name": "Audio Jack Connection Status"
+  },
+  "6B": {
+    "status": "unsupported",
+    "name": "White Backlight Level"
+  },
+  "6C": {
+    "status": "read",
+    "name": "Red Video Black Level",
+    "value": "50 / 100"
+  },
+  "6D": {
+    "status": "unsupported",
+    "name": "Red Backlight Level"
+  },
+  "6E": {
+    "status": "read",
+    "name": "Green Video Black Level",
+    "value": "50 / 100"
+  },
+  "6F": {
+    "status": "unsupported",
+    "name": "Green Backlight Level"
+  },
+  "70": {
+    "status": "read",
+    "name": "Blue Video Black Level",
+    "value": "50 / 100"
+  },
+  "71": {
+    "status": "unsupported",
+    "name": "Blue Backlight Level"
+  },
+  "72": {
+    "status": "read",
+    "name": "Gamma",
+    "value": "2.2"
+  },
+  "7C": {
+    "status": "unsupported",
+    "name": "Adjust Zoom"
+  },
+  "82": {
+    "status": "unsupported",
+    "name": "Horizontal Mirror"
+  },
+  "84": {
+    "status": "unsupported",
+    "name": "Vertical Mirror"
+  },
+  "86": {
+    "status": "read",
+    "name": "Display Scaling",
+    "value": "Max image, keep aspect ratio"
+  },
+  "87": {
+    "status": "read",
+    "name": "Sharpness",
+    "value": "5 / 100"
+  },
+  "88": {
+    "status": "unsupported",
+    "name": "Velocity Scan Modulation"
+  },
+  "8A": {
+    "status": "unsupported",
+    "name": "Color Saturation"
+  },
+  "8C": {
+    "status": "unsupported",
+    "name": "TV Sharpness"
+  },
+  "8D": {
+    "status": "read",
+    "name": "Audio Mute / Screen Blank",
+    "value": "Audio unmuted"
+  },
+  "8E": {
+    "status": "unsupported",
+    "name": "TV Contrast"
+  },
+  "8F": {
+    "status": "unsupported",
+    "name": "Audio Treble"
+  },
+  "90": {
+    "status": "unsupported",
+    "name": "Hue"
+  },
+  "91": {
+    "status": "unsupported",
+    "name": "Audio Bass"
+  },
+  "92": {
+    "status": "unsupported",
+    "name": "TV Black Level / Luminance"
+  },
+  "93": {
+    "status": "unsupported",
+    "name": "Audio Balance"
+  },
+  "94": {
+    "status": "unsupported",
+    "name": "Audio Processor Mode"
+  },
+  "95": {
+    "status": "unsupported",
+    "name": "Window Position: Top Left X"
+  },
+  "96": {
+    "status": "unsupported",
+    "name": "Window Position: Top Left Y"
+  },
+  "97": {
+    "status": "unsupported",
+    "name": "Window Position: Bottom Right X"
+  },
+  "98": {
+    "status": "unsupported",
+    "name": "Window Position: Bottom Right Y"
+  },
+  "9A": {
+    "status": "unsupported",
+    "name": "Window Background"
+  },
+  "9B": {
+    "status": "unsupported",
+    "name": "Six-Axis Hue: Red"
+  },
+  "9C": {
+    "status": "unsupported",
+    "name": "Six-Axis Hue: Yellow"
+  },
+  "9D": {
+    "status": "unsupported",
+    "name": "Six-Axis Hue: Green"
+  },
+  "9E": {
+    "status": "unsupported",
+    "name": "Six-Axis Hue: Cyan"
+  },
+  "9F": {
+    "status": "unsupported",
+    "name": "Six-Axis Hue: Blue"
+  },
+  "A0": {
+    "status": "unsupported",
+    "name": "Six-Axis Hue: Magenta"
+  },
+  "A6": {
+    "status": "unsupported",
+    "name": "Window Size"
+  },
+  "A7": {
+    "status": "unsupported",
+    "name": "Window Transparency"
+  },
+  "AA": {
+    "status": "read",
+    "name": "Screen Orientation",
+    "value": "0°"
+  },
+  "AC": {
+    "status": "read",
+    "name": "Horizontal Frequency",
+    "value": "88.9 kHz"
+  },
+  "AE": {
+    "status": "read",
+    "name": "Vertical Frequency",
+    "value": "60 Hz"
+  },
+  "B2": {
+    "status": "read",
+    "name": "Flat Panel Sub-Pixel Layout",
+    "value": "RGB vertical stripes"
+  },
+  "B6": {
+    "status": "read",
+    "name": "Display Technology Type",
+    "value": "LCD (active matrix)"
+  },
+  "B7": {
+    "status": "unsupported",
+    "name": "DPVL Display Status"
+  },
+  "B8": {
+    "status": "unsupported",
+    "name": "DPVL Packet Count"
+  },
+  "B9": {
+    "status": "unsupported",
+    "name": "DPVL Display X Origin"
+  },
+  "BA": {
+    "status": "unsupported",
+    "name": "DPVL Display Y Origin"
+  },
+  "BB": {
+    "status": "unsupported",
+    "name": "DPVL Header CRC Error Count"
+  },
+  "BC": {
+    "status": "unsupported",
+    "name": "DPVL Body CRC Error Count"
+  },
+  "BD": {
+    "status": "unsupported",
+    "name": "DPVL Client ID"
+  },
+  "BE": {
+    "status": "unsupported",
+    "name": "DPVL Link Control"
+  },
+  "C0": {
+    "status": "read",
+    "name": "Display Usage Time",
+    "value": "32 h"
+  },
+  "C2": {
+    "status": "unsupported",
+    "name": "Display Descriptor Length"
+  },
+  "C4": {
+    "status": "unsupported",
+    "name": "Enable Display of Display Descriptor"
+  },
+  "C8": {
+    "status": "read",
+    "name": "Display Controller ID",
+    "value": "Novatek"
+  },
+  "C9": {
+    "status": "read",
+    "name": "Firmware Level",
+    "value": "1.5"
+  },
+  "CA": {
+    "status": "read",
+    "name": "OSD",
+    "value": "OSD enabled"
+  },
+  "CC": {
+    "status": "read",
+    "name": "OSD Language",
+    "value": "English"
+  },
+  "CD": {
+    "status": "unsupported",
+    "name": "Status Indicators"
+  },
+  "CE": {
+    "status": "unsupported",
+    "name": "Auxiliary Display Size"
+  },
+  "D4": {
+    "status": "unsupported",
+    "name": "Stereo Video Mode"
+  },
+  "D6": {
+    "status": "read",
+    "name": "AOC Power Mode",
+    "value": "On"
+  },
+  "D7": {
+    "status": "unsupported",
+    "name": "Auxiliary Power Output"
+  },
+  "DA": {
+    "status": "read",
+    "name": "Scan Mode",
+    "value": "Normal scan"
+  },
+  "DB": {
+    "status": "unsupported",
+    "name": "Image Mode"
+  },
+  "DC": {
+    "status": "read",
+    "name": "Display / Game Mode",
+    "value": "Standard"
+  },
+  "DF": {
+    "status": "read",
+    "name": "VCP Version",
+    "value": "2.2"
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "samsung.syncmaster",
+    "extends": "samsung.legacy",
+    "match": [
+      {
+        "mfg": "SAM",
+        "capabilities_model_pattern": "^(PLUM|550)?$",
+        "capabilities_exclude": "SAMSUNGCMDS|FALCON|LS27R35"
+      }
+    ]
+  },
+  "read_advertisement": {"ranges": [[1, 4], [7, 11], [20, 20], [219, 220], [224, 255]]},
+  "definitions_require_advertised": true,
+  "register_requirements": {
+    "01": {"all": ["02", "03"]},
+    "02": {"all": ["02", "03"]},
+    "03": {"all": ["02", "03"]},
+    "04": {"all": ["02", "03"]},
+    "07": {"all": ["02", "03"]},
+    "08": {"all": ["08"], "any": ["09", "0A"]},
+    "09": {"all": ["08"], "any": ["09", "0A"]},
+    "0A": {"all": ["08"], "any": ["09", "0A"]},
+    "0B": {"all": ["08"], "any": ["09", "0A"]}
+  },
+  "registers": [
+    {
+      "address": "01",
+      "name": "PIP",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "02",
+      "name": "PIP source",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "AV"},
+          {"value": 1, "label": "S-Video"},
+          {"value": 2, "label": "Component"},
+          {"value": 3, "label": "HDMI"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "03",
+      "name": "PIP size",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Small"},
+          {"value": 1, "label": "Large"},
+          {"value": 2, "label": "PBP1"},
+          {"value": 3, "label": "PBP2"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "04",
+      "name": "PIP position",
+      "note": "Positions follow a 3x3 UI grid; physical alignment is inferred.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Bottom right"},
+          {"value": 1, "label": "Top right"},
+          {"value": 2, "label": "Top left"},
+          {"value": 3, "label": "Bottom left"},
+          {"value": 4, "label": "Middle right"},
+          {"value": 5, "label": "Top center"},
+          {"value": 6, "label": "Middle left"},
+          {"value": 7, "label": "Bottom center"},
+          {"value": 8, "label": "Center"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "07",
+      "name": "Six-axis color reset",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "08",
+      "name": "Color Weakness mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Custom 1"},
+          {"value": 2, "label": "Custom 2"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "09",
+      "name": "Color Weakness channel 1",
+      "note": "0x0A is neutral",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "0A",
+      "name": "Color Weakness channel 2",
+      "note": "0x0A is neutral",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "0B",
+      "name": "Color Weakness channel 3",
+      "note": "0x0A is neutral",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "14",
+      "name": "Color preset",
+      "note": "Different four- and nine-step lists exist; some monitors use E0 instead.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "B0",
+      "name": "Settings store",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DB",
+      "name": "Image size",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Normal / Auto (model-dependent)"},
+          {"value": 4, "label": "Wide"},
+          {"value": 253, "label": "Use extended image size (EB)"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "MagicBright / Picture Mode",
+      "note": "Several incompatible value lists exist; a model-specific table is required.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Color preset (SyncMaster)",
+      "note": "The Custom/Warm/Cool/Normal table differs on models such as the 244T and 245T.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E1",
+      "name": "Asset-management toggle",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Auto source",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Auto"}, {"value": 1, "label": "Manual"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E8",
+      "name": "Customized key assignment",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "MagicBright / Picture Mode"},
+          {"value": 1, "label": "MagicColor / Color Innovation / Live Color"},
+          {"value": 2, "label": "Auto setup"},
+          {"value": 3, "label": "Source select"},
+          {"value": 4, "label": "Color tone / Response time"},
+          {"value": 5, "label": "Motion Plus"},
+          {"value": 6, "label": "Color effect"},
+          {"value": 7, "label": "Image size"},
+          {"value": 9, "label": "MagicAngle"},
+          {"value": 10, "label": "Eco saving"},
+          {"value": 11, "label": "MagicLux"},
+          {"value": 12, "label": "Magic On/Off"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Button lock",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "Unlocked"}, {"value": 1, "label": "Locked"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Color effect",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Grayscale"},
+          {"value": 2, "label": "Green"},
+          {"value": 3, "label": "Aqua"},
+          {"value": 4, "label": "Sepia"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Extended image size",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "4:3"},
+          {"value": 1, "label": "16:9"},
+          {"value": 2, "label": "Wide"},
+          {"value": 9, "label": "Just Scan / Screen Fit"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar",
+        "read_when": {"register": "DB", "values": [253]}
+      }
+    },
+    {
+      "address": "EC",
+      "name": "MagicAngle",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Lean back 1"},
+          {"value": 2, "label": "Lean back 2"},
+          {"value": 3, "label": "Standing"},
+          {"value": 4, "label": "Side"},
+          {"value": 5, "label": "Custom / Group view (model-dependent)"},
+          {"value": 6, "label": "Group view"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F0",
+      "name": "MagicColor / Color Innovation",
+      "note": "The two features use different value tables",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F1",
+      "name": "MagicLux",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Sensor off"},
+          {"value": 1, "label": "Low"},
+          {"value": 2, "label": "Middle"},
+          {"value": 3, "label": "High"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Gamma (SyncMaster)",
+      "note": "Three modes on some monitors, a slider on others; some models have a nine-step scale.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F3",
+      "name": "Response time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard / Normal / RTA off"},
+          {"value": 1, "label": "Faster / Mode 1 / RTA on"},
+          {"value": 2, "label": "Fastest / Mode 2"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F4",
+      "name": "Magic On/Off (presence timer)",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Sensor off"},
+          {"value": 1, "label": "1 minute"},
+          {"value": 2, "label": "3 minutes"},
+          {"value": 3, "label": "5 minutes"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F5",
+      "name": "OSD lock",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "OSD enabled"},
+          {"value": 1, "label": "OSD locked"},
+          {"value": 2, "label": "MagicWizard setup requested"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F7",
+      "name": "Eco saving / MagicEco",
+      "note": "E1920 and S24F354 use different value tables.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Screen orientation (MagicRotation)",
+      "note": "F8 substitutes for AA on the E0 color-tone family.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F9",
+      "name": "MagicZone brightness",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FA",
+      "name": "MagicZone hue",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FB",
+      "name": "MagicZone saturation",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FC",
+      "name": "MagicZone sharpness",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FE",
+      "name": "MagicZone reset",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "scalar"}
+    }
+  ]
+}

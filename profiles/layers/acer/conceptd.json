@@ -1,0 +1,20 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "acer-conceptd",
+    "match": [{"mfg": "ACR", "model_name_pattern": "(?i)^(?:Acer\\s+)?(?:CP|CM)"}],
+    "product_line": "ConceptD"
+  },
+  "models": [
+    {
+      "match": [{"mfg": "ACR", "model_name_pattern": "(?i)^(?:Acer\\s+)?CP3271K\\ P$"}],
+      "metadata": {"name": "CP3271K P", "details": {"picture_mode_mask": 7700}}
+    },
+    {
+      "match": [{"mfg": "ACR", "model_name_pattern": "(?i)^(?:Acer\\s+)?CM2241W$"}],
+      "metadata": {"name": "CM2241W", "details": {"picture_mode_mask": 7728}}
+    }
+  ]
+}

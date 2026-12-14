@@ -1,0 +1,58 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.244t",
+    "match": [{"mfg": "SAM", "product_code": 486, "family_ids": ["samsung.syncmaster"]}]
+  },
+  "model": "Samsung SyncMaster 244T",
+  "registers": [
+    {
+      "address": "E0",
+      "name": "Color preset",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Warm2"},
+          {"value": 1, "label": "Warm1"},
+          {"value": 2, "label": "Normal"},
+          {"value": 3, "label": "Cool1"},
+          {"value": 4, "label": "Cool2"},
+          {"value": 5, "label": "Cool3"},
+          {"value": 6, "label": "Cool4"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Gamma adjustment",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "-0.2"},
+          {"value": 1, "label": "-0.1"},
+          {"value": 2, "label": "0"},
+          {"value": 3, "label": "+0.1"},
+          {"value": 4, "label": "+0.2"},
+          {"value": 5, "label": "+0.3"},
+          {"value": 6, "label": "+0.4"},
+          {"value": 7, "label": "+0.5"},
+          {"value": 8, "label": "+0.6"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

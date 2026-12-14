@@ -1,0 +1,27 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "lg.38gl950g",
+    "match": [{"mfg": "GSM", "model_name_pattern": "(?i)^(?:LG\\s+)?38GL950G$"}]
+  },
+  "overrides": [
+    {
+      "address": "14",
+      "note": "Swaps Warm and Medium on 38GL950G (GSYNC2_PROFILE).",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 3, "label": "Medium"},
+          {"value": 5, "label": "Warm"},
+          {"value": 9, "label": "Cool"},
+          {"value": 11, "label": "Custom"},
+          {"value": 13, "label": "6500K"},
+          {"value": 15, "label": "7500K"},
+          {"value": 19, "label": "9300K"}
+        ]
+      }
+    }
+  ]
+}

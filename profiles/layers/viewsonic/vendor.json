@@ -1,0 +1,6 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "viewsonic", "match": [{"mfg": "VSC"}]},
+  "read_advertisement": {"ranges": [[224, 255]]}
+}

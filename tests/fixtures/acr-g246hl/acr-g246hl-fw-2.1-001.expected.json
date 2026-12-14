@@ -1,0 +1,117 @@
+{
+  "02": {
+    "status": "read",
+    "name": "New Control Value",
+    "value": "No new control values"
+  },
+  "0B": {
+    "status": "read",
+    "name": "Color Temperature Increment",
+    "value": "500 K"
+  },
+  "10": {
+    "status": "read",
+    "name": "Brightness",
+    "value": "0 / 100"
+  },
+  "12": {
+    "status": "read",
+    "name": "Contrast",
+    "value": "50 / 100"
+  },
+  "14": {
+    "status": "read",
+    "name": "Color Preset",
+    "value": "Relative preset 3/8"
+  },
+  "16": {
+    "status": "read",
+    "name": "Red Video Gain",
+    "value": "100 / 100"
+  },
+  "18": {
+    "status": "read",
+    "name": "Green Video Gain",
+    "value": "100 / 100"
+  },
+  "1A": {
+    "status": "read",
+    "name": "Blue Video Gain",
+    "value": "100 / 100"
+  },
+  "52": {
+    "status": "read",
+    "name": "Active Control",
+    "value": "No pending changes"
+  },
+  "60": {
+    "status": "read",
+    "name": "Input Source",
+    "value": "HDMI 1"
+  },
+  "6C": {
+    "status": "read",
+    "name": "Red Video Black Level",
+    "value": "50 / 100"
+  },
+  "6E": {
+    "status": "read",
+    "name": "Green Video Black Level",
+    "value": "50 / 100"
+  },
+  "70": {
+    "status": "read",
+    "name": "Blue Video Black Level",
+    "value": "50 / 100"
+  },
+  "AC": {
+    "status": "read",
+    "name": "Horizontal Frequency",
+    "value": "67.6 kHz"
+  },
+  "AE": {
+    "status": "read",
+    "name": "Vertical Frequency",
+    "value": "60.1 Hz"
+  },
+  "B2": {
+    "status": "read",
+    "name": "Flat Panel Sub-Pixel Layout",
+    "value": "RGB vertical stripes"
+  },
+  "B6": {
+    "status": "read",
+    "name": "Display Technology Type",
+    "value": "LCD (active matrix)"
+  },
+  "C6": {
+    "status": "read",
+    "name": "Application Enable Key",
+    "value": "0x0078"
+  },
+  "C8": {
+    "status": "read",
+    "name": "Display Controller ID",
+    "value": "Realtek"
+  },
+  "C9": {
+    "status": "read",
+    "name": "Firmware Level",
+    "value": "2.1"
+  },
+  "CC": {
+    "status": "read",
+    "name": "OSD Language",
+    "value": "English"
+  },
+  "D6": {
+    "status": "read",
+    "name": "Power Mode",
+    "value": "on"
+  },
+  "DF": {
+    "status": "read",
+    "name": "VCP Version",
+    "value": "2.1"
+  }
+}

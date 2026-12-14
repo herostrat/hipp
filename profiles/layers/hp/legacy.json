@@ -1,0 +1,44 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "hp.legacy",
+    "match": [
+      {"mfg": "HPN", "uses_vcp_subcodes": false, "advertised_all": ["DC"]},
+      {"mfg": "HWP", "uses_vcp_subcodes": false, "advertised_all": ["DC"]}
+    ]
+  },
+  "registers": [
+    {
+      "address": "DC",
+      "name": "Viewing Modes",
+      "note": "Direct viewing-mode values for HP monitors with legacy capabilities",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Text"},
+          {"value": 2, "label": "Custom"},
+          {"value": 3, "label": "MovieorCinema"},
+          {"value": 4, "label": "LegacyPhoto"},
+          {"value": 5, "label": "LegacyGaming"},
+          {"value": 6, "label": "LegacyHPEnhancePlus"},
+          {"value": 7, "label": "LegacyLowBlueLight"},
+          {"value": 8, "label": "LegacyReading"},
+          {"value": 9, "label": "LegacyNight"},
+          {"value": 10, "label": "LegacyTechnicolor"},
+          {"value": 11, "label": "LegacyMultimedia"},
+          {"value": 12, "label": "LegacyWarm"},
+          {"value": 13, "label": "LegcyNeutralorStandard"},
+          {"value": 14, "label": "LegcyCool"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

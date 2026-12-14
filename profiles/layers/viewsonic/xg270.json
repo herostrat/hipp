@@ -1,0 +1,27 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "viewsonic-xg270",
+    "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?XG270$"}]
+  },
+  "registers": [
+    {
+      "address": "E5",
+      "name": "Hertz Limiter",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Native"},
+          {"value": 1, "label": "60Hz"},
+          {"value": 2, "label": "100Hz"},
+          {"value": 3, "label": "144Hz"},
+          {"value": 4, "label": "180Hz"},
+          {"value": 5, "label": "240Hz"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    }
+  ]
+}

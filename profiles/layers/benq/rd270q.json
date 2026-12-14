@@ -1,0 +1,203 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "benq.rd270q",
+    "match": [{"display_names": {"brand": "BenQ", "names": ["RD270Q"]}}]
+  },
+  "model_settings": {
+    "enabled_registers": [
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "19",
+      "1A",
+      "60",
+      "62",
+      "68",
+      "69",
+      "6A",
+      "72",
+      "81",
+      "87",
+      "8A",
+      "8D",
+      "94",
+      "C9",
+      "CA",
+      "CC",
+      "D0",
+      "D1",
+      "D6",
+      "DC",
+      "DF",
+      "E2",
+      "E3",
+      "E5",
+      "F0",
+      "F3",
+      "F6",
+      "FD"
+    ],
+    "picture_mode_register": "DC",
+    "picture_modes": [
+      {"value": 10, "label": "sRGB"},
+      {"value": 15, "label": "M-book"},
+      {"value": 18, "label": "User"},
+      {"value": 31, "label": "ePaper"},
+      {"value": 35, "label": "HDR"},
+      {"value": 40, "label": "Game"},
+      {"value": 48, "label": "Coding - Dark Theme"},
+      {"value": 49, "label": "Coding - Light Theme"},
+      {"value": 50, "label": "Cinema"},
+      {"value": 58, "label": "Coding - Paper Color"}
+    ]
+  },
+  "overrides": [
+    {
+      "address": "E5",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [0, 10]
+      }
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 15, "label": "DisplayPort"},
+          {"value": 17, "label": "HDMI"},
+          {"value": 19, "label": "USB-C"}
+        ]
+      }
+    },
+    {
+      "address": "69",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "USB 2.0 (2560x1440 @144)"},
+          {"value": 1, "label": "USB 3.2 Gen1 (2560x1440 @60)"}
+        ]
+      }
+    },
+    {
+      "address": "94",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "Dialogue"},
+          {"value": 3, "label": "Music"}
+        ]
+      }
+    },
+    {
+      "address": "CC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 2, "label": "English"},
+          {"value": 3, "label": "French"},
+          {"value": 4, "label": "German"},
+          {"value": 5, "label": "Italian"},
+          {"value": 10, "label": "Spanish"},
+          {"value": 30, "label": "Polish"},
+          {"value": 18, "label": "Czech"},
+          {"value": 26, "label": "Hungarian"},
+          {"value": 31, "label": "Romanian"},
+          {"value": 20, "label": "Dutch"},
+          {"value": 9, "label": "Russian"},
+          {"value": 11, "label": "Swedish"},
+          {"value": 14, "label": "Portuguese"},
+          {"value": 6, "label": "Japanese"},
+          {"value": 1, "label": "TraditionalChinese"},
+          {"value": 13, "label": "SimplifiedChinese"},
+          {"value": 15, "label": "Arabic"},
+          {"value": 7, "label": "Korean"},
+          {"value": 36, "label": "Ukrainian"},
+          {"value": 16, "label": "Bulgarian"},
+          {"value": 23, "label": "Greek"}
+        ]
+      }
+    },
+    {
+      "address": "CA",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 3,
+            "field": {
+              "name": "OSD",
+              "labels": [{"value": 1, "label": "Locked"}, {"value": 2, "label": "Unlocked"}]
+            }
+          },
+          {
+            "mask": 20,
+            "field": {
+              "name": "ErP",
+              "labels": [
+                {"value": 0, "label": "Not locked"},
+                {"value": 1, "label": "Locked"},
+                {"value": 4, "label": "Not locked"},
+                {"value": 5, "label": "Not locked"}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "D6",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 15,
+            "field": {
+              "name": "Power",
+              "labels": [
+                {"value": 1, "label": "On"},
+                {"value": 2, "label": "Standby"},
+                {"value": 3, "label": "Suspend"},
+                {"value": 4, "label": "Off"}
+              ]
+            }
+          },
+          {
+            "mask": 48,
+            "field": {
+              "name": "Deep Sleep",
+              "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]
+            }
+          },
+          {
+            "mask": 192,
+            "field": {
+              "name": "Eco lock",
+              "labels": [{"value": 1, "label": "Unlocked"}, {"value": 2, "label": "Locked"}]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "81",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Visual Optimizer"},
+          {"value": 2, "label": "B.I."}
+        ]
+      }
+    }
+  ]
+}

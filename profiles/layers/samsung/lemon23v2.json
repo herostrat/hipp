@@ -1,0 +1,49 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "samsung.lemon23v2",
+    "extends": "samsung.lemon",
+    "match": [
+      {"mfg": "SAM", "capability_token": {"pattern": "^LEMON[0-9]{2}V[0-9]+$", "equals": "LEMON23V2"}}
+    ]
+  },
+  "overrides": [
+    {
+      "address": "2D",
+      "note": "E4 = 0x0001 selects AV; any other successful E4 value selects PC.",
+      "format": {
+        "kind": "selected",
+        "register": "E4",
+        "mask": 65535,
+        "cases": [
+          {
+            "value": 1,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Dynamic"},
+                {"value": 1, "label": "Standard"},
+                {"value": 2, "label": "Movie"}
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "kind": "enum",
+          "labels": [
+            {"value": 0, "label": "Custom"},
+            {"value": 1, "label": "Cinema"},
+            {"value": 2, "label": "Dynamic Contrast"}
+          ]
+        }
+      }
+    },
+    {
+      "address": "E4",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "AV"}], "fallback": "PC"},
+      "note": "Only 0x0001 selects AV on this revision"
+    }
+  ]
+}

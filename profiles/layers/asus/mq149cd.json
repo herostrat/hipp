@@ -1,0 +1,11 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "asus.mq149cd",
+    "match": [{"mfg": "AUS", "model_name_pattern": "(?i)^(?:ASUS +)?MQ149CD$"}]
+  },
+  "model": "MQ149CD",
+  "overrides": []
+}

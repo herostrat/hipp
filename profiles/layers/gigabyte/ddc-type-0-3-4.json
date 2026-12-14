@@ -1,0 +1,67 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "gigabyte-ddc-type-0-3-4",
+    "match": [
+      {"mfg": "GBT", "product_code": 10014},
+      {"mfg": "GBT", "product_code": 10063},
+      {"mfg": "GBT", "product_code": 10015},
+      {"mfg": "GBT", "product_code": 10016},
+      {"mfg": "GBT", "product_code": 10017},
+      {"mfg": "GBT", "product_code": 10029},
+      {"mfg": "GBT", "product_code": 10057},
+      {"mfg": "GBT", "product_code": 12818},
+      {"mfg": "GBT", "product_code": 12819},
+      {"mfg": "GBT", "product_code": 12824},
+      {"mfg": "GBT", "product_code": 13317},
+      {"mfg": "GBT", "product_code": 13318}
+    ],
+    "extends": "gigabyte-usb-bridge"
+  },
+  "registers": [
+    {
+      "address": "E6",
+      "name": "FreeSync / Adaptive Sync",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["DDC_TYPE 0,3,4,6"]
+      }
+    },
+    {
+      "address": "FC",
+      "name": "Refresh rate display",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["DDC_TYPE 0,3,4,5,6"]
+      }
+    },
+    {
+      "address": "FE",
+      "name": "Crosshair",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "off"},
+          {"value": 1, "label": "type 1"},
+          {"value": 2, "label": "type 2"},
+          {"value": 3, "label": "type 3"},
+          {"value": 4, "label": "type 4"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["DDC_TYPE 0,3,4,5,6"]
+      }
+    }
+  ]
+}

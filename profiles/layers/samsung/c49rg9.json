@@ -1,0 +1,40 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.c49rg9",
+    "match": [{"mfg": "SAM", "product_code": 3996, "family_ids": ["samsung.legacy"]}]
+  },
+  "model": "Samsung C49RG9x",
+  "overrides": [
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 3, "label": "DP2"}, {"value": 6, "label": "HDMI"}, {"value": 9, "label": "DP1"}]
+      },
+      "note": "The reported 60 values differ from those advertised. DDC/CI is reported on HDMI only, and DP1 ↔ DP2 switching was unsuccessful"
+    }
+  ],
+  "registers": [
+    {
+      "address": "F3",
+      "name": "Response time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Faster"},
+          {"value": 2, "label": "Fastest"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

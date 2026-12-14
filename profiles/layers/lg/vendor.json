@@ -1,0 +1,469 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "lg", "match": [{"mfg": "GSM"}]},
+  "registers": [
+    {
+      "address": "2E",
+      "name": "Black Stabilizer",
+      "note": "GSYNCR4 models only",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["GSYNCR4 models only"],
+        "documented_range": [1, 100]
+      }
+    },
+    {
+      "address": "15",
+      "name": "Picture Mode",
+      "note": "Mode indices are gated by the 4D/4E/4F/45 bitmasks.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Reader"},
+          {"value": 2, "label": "DICOM (Clinical)"},
+          {"value": 3, "label": "DICOM (Diagnostic)"},
+          {"value": 4, "label": "HGIG"},
+          {"value": 6, "label": "Color Weakness"},
+          {"value": 7, "label": "Red Weakness"},
+          {"value": 8, "label": "Green Weakness"},
+          {"value": 9, "label": "Dark Room 1"},
+          {"value": 10, "label": "Dark Room 2"},
+          {"value": 11, "label": "Custom"},
+          {"value": 12, "label": "DICOM (Custom)"},
+          {"value": 13, "label": "RTS Game"},
+          {"value": 14, "label": "Custom Game"},
+          {"value": 15, "label": "sRGB"},
+          {"value": 16, "label": "Reader1"},
+          {"value": 17, "label": "Reader2"},
+          {"value": 18, "label": "Calibration1"},
+          {"value": 19, "label": "Calibration2"},
+          {"value": 20, "label": "DICOM"},
+          {"value": 21, "label": "DCI"},
+          {"value": 22, "label": "EBU"},
+          {"value": 23, "label": "Rec.709"},
+          {"value": 24, "label": "SMPTE-C"},
+          {"value": 25, "label": "DCI-P3"},
+          {"value": 26, "label": "Adobe RGB"},
+          {"value": 27, "label": "Calibration"},
+          {"value": 28, "label": "FPS Game 1"},
+          {"value": 29, "label": "FPS Game 2"},
+          {"value": 30, "label": "FPS"},
+          {"value": 31, "label": "RTS"},
+          {"value": 32, "label": "Photo"},
+          {"value": 33, "label": "Text"},
+          {"value": 34, "label": "Vivid1"},
+          {"value": 35, "label": "Vivid2"},
+          {"value": 36, "label": "Standard"},
+          {"value": 37, "label": "Cinema (AV)"},
+          {"value": 38, "label": "Custom (AV)"},
+          {"value": 39, "label": "HDR Effect"},
+          {"value": 40, "label": "HDR Vivid"},
+          {"value": 41, "label": "HDR Standard"},
+          {"value": 42, "label": "HDR Game"},
+          {"value": 43, "label": "HDR Cinema"},
+          {"value": 44, "label": "Mono"},
+          {"value": 45, "label": "Gamer 1"},
+          {"value": 46, "label": "Gamer 2"},
+          {"value": 47, "label": "Pathology"},
+          {"value": 48, "label": "Cinema"},
+          {"value": 49, "label": "Vivid"},
+          {"value": 50, "label": "Rec.2020"},
+          {"value": 51, "label": "HDR P3-D65 PQ"},
+          {"value": 52, "label": "HDR BT.2100 PQ"},
+          {"value": 53, "label": "HDR BT.2100 HLG"},
+          {"value": 54, "label": "BT.709"},
+          {"value": 55, "label": "BT.2020"},
+          {"value": 56, "label": "P3-D65"},
+          {"value": 57, "label": "P3-D65 PQ"},
+          {"value": 58, "label": "BT.2100 PQ"},
+          {"value": 59, "label": "BT.2100 HLG"},
+          {"value": 64, "label": "Game"},
+          {"value": 65, "label": "Personalized Picture"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only modes whose bit is set in 4D/4E/4F/45"]
+      }
+    },
+    {
+      "address": "45",
+      "name": "Picture Mode Mask (48–63)",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "4D",
+      "name": "Picture Mode Mask (0–15)",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "4E",
+      "name": "Picture Mode Mask (16–31)",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "4F",
+      "name": "Picture Mode Mask (32–47)",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "69",
+      "name": "Manual Color Temperature",
+      "format": {"kind": "numeric", "unit": "K"},
+      "note": "Manual slider value is sent unchanged.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": [
+          "only while a Manual color preset is active",
+          "Manual 1: 5000-10000, ticks every 500 K up to 9000, then 9300, 10000",
+          "Manual 2/3: 4000-10000, ticks 4000, 4400-8900 in 300 K steps, 9300, 10000"
+        ]
+      }
+    },
+    {
+      "address": "6A",
+      "name": "Color Preset Mask",
+      "format": {
+        "kind": "flags",
+        "empty": "No presets advertised",
+        "labels": [
+          {"value": 1, "label": "Warm"},
+          {"value": 2, "label": "Medium"},
+          {"value": 4, "label": "Cool"},
+          {"value": 8, "label": "Custom"},
+          {"value": 16, "label": "6500K"},
+          {"value": 32, "label": "7500K"},
+          {"value": 64, "label": "9300K"},
+          {"value": 128, "label": "Manual 1"},
+          {"value": 256, "label": "Manual 2"},
+          {"value": 512, "label": "Manual 3"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "7A",
+      "name": "Gamma Preset Mask",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "A1",
+      "name": "Extended Monitor ID",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "unknown"}
+    },
+    {
+      "address": "AF",
+      "name": "Monitor Model Name",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "unknown"}
+    },
+    {
+      "address": "D7",
+      "name": "PIP/PBP Status",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 1, "label": "Off"}, {"value": 255, "label": "Off"}],
+        "fallback": "PIP/PBP Active"
+      },
+      "note": "Any other value means PIP/PBP active; software screen layouts are not wire values.",
+      "access": {"mode": "status", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "E0",
+      "name": "Eye Fine Window / G-Sync Access Sequence",
+      "note": "LG name EYE_FINE_WINDOW; E1 is DUAL_WEB_MODE",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "unknown",
+        "conditions": [
+          "G-Sync models require setup writes to E0/E1 before reading E2/E3/E4; a read-only tool cannot read them without writes."
+        ]
+      }
+    },
+    {"address": "E1", "name": "Dual Web Mode"},
+    {
+      "address": "E2",
+      "name": "HDR Status",
+      "note": "Values 1 and 2 seen; 2 likely means HDR active. HDR is selected via picture modes (15).",
+      "access": {
+        "mode": "status",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "conditions": ["G-Sync models require setup writes to E0/E1 before reading; see E0."]
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Smart Dual Monitor / ULMB",
+      "note": "ULMB use is model-specific (25GR75FG)",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["only 25GR75FG", "some G-Sync models require setup writes before reading; see E0"]
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Calibration / Response Time",
+      "note": "Response time only for the GSYNCR4 variant; otherwise a calibration command",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "destructive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "GSYNCR4 models use response time; setup writes are needed before reading, see E0.",
+          "all other models: calibration register; never write"
+        ]
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Read Gamma From Scaler",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "E6",
+      "name": "Write Gamma LUT",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "E7",
+      "name": "Write Color Matrix",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "E8",
+      "name": "Enable / Disable Scaler Block",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "E9",
+      "name": "Enable / Disable Scaler Pattern",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "EA",
+      "name": "Internal Scaler Pattern",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "EB",
+      "name": "Write New Color Matrix",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "EC",
+      "name": "Smart Resolution",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "ED",
+      "name": "PIP/PBP Mode (Enum Only)",
+      "note": "Enum only; not read or written.",
+      "access": {"mode": "unknown", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {"address": "EE", "name": "Screen Split OSD Menu"},
+    {
+      "address": "EF",
+      "name": "Display ID / Variant-Specific FreeSync",
+      "access": {"mode": "unknown", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "F0",
+      "name": "Heartbeat",
+      "format": {"kind": "enum", "labels": [{"value": 255, "label": "Heartbeat"}]},
+      "note": "Writes 0x00FF; not called by the host.",
+      "access": {"mode": "write_only", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {"address": "F1", "name": "F-Engine Brightness"},
+    {"address": "F2", "name": "F-Engine ACE"},
+    {"address": "F3", "name": "F-Engine RCM"},
+    {
+      "address": "F4",
+      "name": "Aspect Ratio Mask",
+      "note": "Bits 0-4 map to F5 values 0-4; bit 5 maps to 0xF1 (no label, never offered).",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "F5",
+      "name": "Aspect Ratio",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "1:1"},
+          {"value": 1, "label": "Wide"},
+          {"value": 2, "label": "Original"},
+          {"value": 3, "label": "Cinema1"},
+          {"value": 4, "label": "Cinema2"}
+        ]
+      },
+      "excluded_values": [241],
+      "note": "F4 advertises available ratios. 0xF1 has no known label",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F6",
+      "name": "Smart Energy Saving",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "Low"}, {"value": 2, "label": "High"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F7",
+      "name": "Response Time",
+      "note": "25GR75FG uses alternate values; GSYNCR4 uses E4",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Faster"},
+          {"value": 2, "label": "Fast"},
+          {"value": 3, "label": "Normal"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["25GR75FG uses 0x00/0x80/0x40/0x20", "GSYNCR4 models use E4 instead"]
+      }
+    },
+    {
+      "address": "F8",
+      "name": "FreeSync",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "On"},
+          {"value": 2, "label": "Basic"},
+          {"value": 3, "label": "Extended"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F9",
+      "name": "Black Stabilizer",
+      "note": "GSYNCR4 uses 2E",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["GSYNCR4 models use 0x2E instead"],
+        "documented_range": [1, 100]
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Motion Blur Reduction",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "On"}, {"value": 2, "label": "Off"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FB",
+      "name": "Scaler Firmware ISP Area",
+      "note": "never write",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "FC",
+      "name": "F-Engine Mode Select",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "FD",
+      "name": "Power Lamp Indicator / Focus View",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "unknown",
+        "conditions": [
+          "FOCUSVIEW models write 0x0000 or 0x0100 (Focus View) with up to 3 retries 150 ms apart; polarity unresolved."
+        ]
+      }
+    },
+    {
+      "address": "FE",
+      "name": "Image Gamma Preset (Enum Only)",
+      "note": "Enum only; not used.",
+      "access": {"mode": "unknown", "write_risk": "unknown", "data_kind": "unknown"}
+    }
+  ],
+  "overrides": [
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 3, "label": "Warm"},
+          {"value": 5, "label": "Medium"},
+          {"value": 9, "label": "Cool"},
+          {"value": 11, "label": "Custom"},
+          {"value": 13, "label": "6500K"},
+          {"value": 15, "label": "7500K"},
+          {"value": 19, "label": "9300K"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": [
+          "38GL950G (GSYNC2_PROFILE) swaps Warm=05 / Medium=03",
+          "only presets whose bit is set in 6A"
+        ]
+      },
+      "note": "Warm and Medium are swapped on 38GL950G (own layer). Internal manual-slot IDs are not VCP 14 values."
+    },
+    {
+      "address": "72",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 5120, "label": "Off"},
+          {"value": 10240, "label": "Gamma 0"},
+          {"value": 15360, "label": "Gamma 1"},
+          {"value": 20480, "label": "Gamma 2"},
+          {"value": 25600, "label": "Mode 1"},
+          {"value": 30720, "label": "Mode 2"},
+          {"value": 35840, "label": "Mode 3"},
+          {"value": 40960, "label": "Mode 4"},
+          {"value": 100, "label": "Gamma 1.8"},
+          {"value": 101, "label": "Gamma 2.0"},
+          {"value": 102, "label": "Gamma 2.2"},
+          {"value": 103, "label": "Gamma 2.4"},
+          {"value": 104, "label": "Gamma 2.6"},
+          {"value": 105, "label": "DICOM Curve"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only items listed by 7A"]
+      },
+      "note": "7A advertises the supported gamma indices"
+    }
+  ]
+}

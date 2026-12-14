@@ -1,0 +1,514 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "benq.zowie",
+    "match": [
+      {
+        "display_names": {
+          "brand": "BenQ",
+          "names": ["XL2411K", "XL2436K", "XL2540K", "XL2540KE", "XL2546K", "XL2566K", "XL2731K", "XL2746K"]
+        }
+      },
+      {
+        "display_names": {
+          "brand": "ZOWIE",
+          "names": ["XL2411K", "XL2436K", "XL2540K", "XL2540KE", "XL2546K", "XL2566K", "XL2731K", "XL2746K"]
+        }
+      },
+      {
+        "mfg": "BNQ",
+        "model_name_pattern": "(?i)^(?:XL2411K|XL2436K|XL2540K|XL2540KE|XL2546K|XL2566K|XL2731K|XL2746K)$"
+      }
+    ],
+    "product_line": "ZOWIE XL-K"
+  },
+  "registers": [
+    {
+      "address": "14",
+      "name": "Color temperature",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 4, "label": "5000K"},
+          {"value": 5, "label": "6500K"},
+          {"value": 8, "label": "9300K"},
+          {"value": 11, "label": "User"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "19",
+      "name": "Low Blue Light",
+      "note": "continuous; profiles use 0",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "60",
+      "name": "Input",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "VGA"},
+          {"value": 3, "label": "DVI"},
+          {"value": 15, "label": "DisplayPort"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"}
+        ]
+      },
+      "note": "Model profile advertises 03 0F 11 12 (same text on all models)",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "72",
+      "name": "Gamma",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 80, "label": "1.8"},
+          {"value": 100, "label": "2.0"},
+          {"value": 120, "label": "2.2"},
+          {"value": 140, "label": "2.4"},
+          {"value": 160, "label": "2.6"}
+        ]
+      },
+      "note": "Wait 150 ms",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "7A",
+      "name": "Black eQualizer",
+      "note": "continuous; profiles 0-20",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "86",
+      "name": "Display mode (scaling)",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "1:1"},
+          {"value": 2, "label": "Full"},
+          {"value": 5, "label": "Aspect"},
+          {"value": 11, "label": "17in 4:3"},
+          {"value": 12, "label": "19in 4:3"},
+          {"value": 13, "label": "19in 5:4 (XL27)"},
+          {"value": 14, "label": "19inW 16:10"},
+          {"value": 15, "label": "21.5in 16:9"},
+          {"value": 16, "label": "22inW 16:10"},
+          {"value": 17, "label": "23inW 16:9"},
+          {"value": 18, "label": "23.6inW 16:9 (XL27)"},
+          {"value": 19, "label": "24inW 16:9 (XL27)"}
+        ]
+      },
+      "note": "Wait 2000 ms, model profile 3000 ms",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "89",
+      "name": "Color Vibrance",
+      "note": "continuous; profiles 7-20",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "B5",
+      "name": "Source Color Coding",
+      "note": "Read-only in the XL-K model profiles",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "RGB"}, {"value": 1, "label": "YUV"}]},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "CD",
+      "name": "LED indicator",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Medium"},
+          {"value": 2, "label": "High"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "D2",
+      "name": "Serial number (indexed)",
+      "note": "Indexed private identification; there is no plain Get VCP path",
+      "access": {
+        "mode": "selector",
+        "write_risk": "destructive",
+        "data_kind": "selector",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "D5",
+      "name": "Instant Mode",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "note": "Wait 100 ms, model profile 350 ms",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "D9",
+      "name": "Save Gamer setting",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 24, "label": "Gamer1"},
+          {"value": 25, "label": "Gamer2"},
+          {"value": 26, "label": "Gamer3"}
+        ]
+      },
+      "note": "stores the current settings in the slot (overwrites it)",
+      "access": {
+        "mode": "action",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "Picture mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 3, "label": "Movie"},
+          {"value": 11, "label": "Photo"},
+          {"value": 12, "label": "sRGB"},
+          {"value": 14, "label": "ECO"},
+          {"value": 21, "label": "FPS1"},
+          {"value": 22, "label": "FPS2"},
+          {"value": 23, "label": "RTS"},
+          {"value": 24, "label": "Gamer1"},
+          {"value": 25, "label": "Gamer2"},
+          {"value": 26, "label": "Gamer3"}
+        ]
+      },
+      "note": "Model profile advertises 00 03 15-1A; wait 1000 ms, model profile 3000 ms",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E0",
+      "name": "Gain offset R (DyAc+ off)",
+      "note": "difference from the mode default; sign encoding unknown",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E1",
+      "name": "Gain offset G (DyAc+ off)",
+      "note": "difference from the mode default; sign encoding unknown",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Gain offset B (DyAc+ off)",
+      "note": "difference from the mode default; sign encoding unknown",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Gain offset R (DyAc+ on)",
+      "note": "difference from the mode default; sign encoding unknown",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Gain offset G (DyAc+ on)",
+      "note": "difference from the mode default; sign encoding unknown",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Gain offset B (DyAc+ on)",
+      "note": "difference from the mode default; sign encoding unknown",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Fast Response (DDC/CI)",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "On"}]},
+      "note": "Model profile: 0x01 on, else off. The writes 1 before CapabilitiesRequest and 0 after, so it is most likely a fast DDC/CI reply mode",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Dynamic Contrast",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Level 1"},
+          {"value": 2, "label": "Level 2"},
+          {"value": 3, "label": "Level 3"},
+          {"value": 4, "label": "Level 4"},
+          {"value": 5, "label": "Level 5"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EE",
+      "name": "RGB range",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "RGB 0-255"},
+          {"value": 1, "label": "RGB 16-235"},
+          {"value": 2, "label": "Auto"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F0",
+      "name": "AMA",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "High"},
+          {"value": 2, "label": "Premium"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F3",
+      "name": "Colour table copy",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "FPS1"},
+          {"value": 2, "label": "FPS2"},
+          {"value": 3, "label": "RTS"},
+          {"value": 4, "label": "Movie"}
+        ]
+      },
+      "note": "copies the colour background value of a preset into the current mode; values > 4 only when E8 == 0x0100. Restore not established",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "F5",
+      "name": "Brightness for DyAc off",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "F6",
+      "name": "Picture blanking",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "Blank"}]},
+      "note": "Blanks during preview and writes 0 afterwards",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F7",
+      "name": "Input auto switch",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 2, "label": "DP + HDMI"}]},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8",
+      "name": "Auto power off",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 10, "label": "10 min"},
+          {"value": 20, "label": "20 min"},
+          {"value": 30, "label": "30 min"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F9",
+      "name": "Brightness for DyAc Premium/High",
+      "note": "high byte Premium, low byte High (0x644B = 100/75)",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "bitfield"},
+      "format": {"kind": "packed_bytes", "low": {"name": "High"}, "high": {"name": "Premium"}}
+    },
+    {
+      "address": "FA",
+      "name": "Buzzer",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FB",
+      "name": "Smart Scaling",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "format": {"kind": "continuous"}
+    }
+  ],
+  "models": [
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2411K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2411K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2411K)$"}
+      ],
+      "metadata": {
+        "name": "XL2411K",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 78, "missing": ["E8", "ED"]}}
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2436K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2436K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2436K)$"}
+      ],
+      "metadata": {
+        "name": "XL2436K",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 78, "missing": ["E8", "ED"]}}
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2540K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2540K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2540K)$"}
+      ],
+      "metadata": {
+        "name": "XL2540K",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 77, "missing": ["4D", "E8", "ED"]}}
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2540KE"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2540KE"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2540KE)$"}
+      ],
+      "metadata": {
+        "name": "XL2540KE",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 77, "missing": ["4D", "E8", "ED"]}}
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2546K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2546K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2546K)$"}
+      ],
+      "metadata": {
+        "name": "XL2546K",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 78, "missing": ["E8", "ED"]}}
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2566K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2566K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2566K)$"}
+      ],
+      "metadata": {
+        "name": "XL2566K",
+        "details": {
+          "setting_profile": {
+            "modes": ["mode_3"],
+            "code_count": 56,
+            "missing": [
+              "4E",
+              "4F",
+              "5A",
+              "5B",
+              "5C",
+              "5D",
+              "5E",
+              "6C",
+              "6E",
+              "70",
+              "8A",
+              "90",
+              "9B",
+              "9C",
+              "9D",
+              "9E",
+              "9F",
+              "A0",
+              "E6",
+              "EF",
+              "F4",
+              "FD",
+              "FE",
+              "FF"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2731K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2731K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2731K)$"}
+      ],
+      "metadata": {
+        "name": "XL2731K",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 79, "missing": ["ED"]}}
+      }
+    },
+    {
+      "match": [
+        {"display_names": {"brand": "BenQ", "names": ["XL2746K"]}},
+        {"display_names": {"brand": "ZOWIE", "names": ["XL2746K"]}},
+        {"mfg": "BNQ", "model_name_pattern": "(?i)^(?:XL2746K)$"}
+      ],
+      "metadata": {
+        "name": "XL2746K",
+        "details": {"setting_profile": {"modes": ["mode_3"], "code_count": 79, "missing": ["ED"]}}
+      }
+    }
+  ]
+}

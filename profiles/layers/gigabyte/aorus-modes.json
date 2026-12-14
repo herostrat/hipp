@@ -1,0 +1,42 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "gigabyte-aorus-modes",
+    "match": [
+      {"mfg": "GBT", "product_code": 10019},
+      {"mfg": "GBT", "product_code": 10025},
+      {"mfg": "GBT", "product_code": 10039},
+      {"mfg": "GBT", "product_code": 12811},
+      {"mfg": "GBT", "product_code": 12820},
+      {"mfg": "GBT", "product_code": 12821},
+      {"mfg": "GBT", "product_code": 12824},
+      {"mfg": "GBT", "product_code": 13324},
+      {"mfg": "GBT", "product_code": 13325},
+      {"mfg": "GBT", "product_code": 18688}
+    ]
+  },
+  "registers": [
+    {
+      "address": "E7",
+      "name": "Picture mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "AORUS"},
+          {"value": 2, "label": "FPS"},
+          {"value": 3, "label": "RTS/RPG"},
+          {"value": 4, "label": "Movie"},
+          {"value": 5, "label": "Reader"},
+          {"value": 6, "label": "sRGB"},
+          {"value": 7, "label": "Custom 1"},
+          {"value": 8, "label": "Custom 2"},
+          {"value": 9, "label": "Custom 3"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    }
+  ]
+}

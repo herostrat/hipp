@@ -1,0 +1,72 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.g7",
+    "match": [
+      {
+        "mfg": "SAM",
+        "product_code": 28762,
+        "family_ids": ["samsung.legacy", "samsung.falcon", "samsung.syncmaster"]
+      }
+    ]
+  },
+  "model": "Samsung Odyssey G7 (LC32G7xT)",
+  "overrides": [
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 5, "label": "HDMI1"},
+          {"value": 6, "label": "HDMI2"},
+          {"value": 9, "label": "DP1"}
+        ]
+      },
+      "note": "DP1 ↔ DP2 switching via 60 did not work in reports."
+    },
+    {
+      "address": "87",
+      "format": {
+        "kind": "numeric",
+        "unit": "%",
+        "scale": {"numerator": 4, "denominator": 1},
+        "valid_raw": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "aoc", "match": [{"mfg": "AOC"}, {"mfg": "EPI"}]},
+  "registers": [
+    {
+      "address": "D6",
+      "name": "AOC Power Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "On"},
+          {"value": 2, "label": "Standby"},
+          {"value": 3, "label": "Suspend"},
+          {"value": 4, "label": "Sleep With No LED"},
+          {"value": 5, "label": "Sleep, Manual Power On"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "DC",
+      "name": "Display / Game Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 11, "label": "FPS"},
+          {"value": 12, "label": "RTS"},
+          {"value": 13, "label": "Racing"},
+          {"value": 14, "label": "Gamer 1"},
+          {"value": 15, "label": "Gamer 2"},
+          {"value": 16, "label": "Gamer 3"},
+          {"value": 128, "label": "Standard"},
+          {"value": 129, "label": "Text"},
+          {"value": 130, "label": "Reading"},
+          {"value": 131, "label": "Internet"},
+          {"value": 132, "label": "Movie"},
+          {"value": 133, "label": "Sports"},
+          {"value": 134, "label": "Photographer"},
+          {"value": 135, "label": "HDR Picture"},
+          {"value": 136, "label": "HDR Movie"},
+          {"value": 137, "label": "HDR Game"},
+          {"value": 138, "label": "PM FPS"},
+          {"value": 139, "label": "PM RTS"},
+          {"value": 140, "label": "PM Racing"},
+          {"value": 141, "label": "DMode"},
+          {"value": 142, "label": "Uniformity"},
+          {"value": 143, "label": "Reset Color"},
+          {"value": 144, "label": "HDR Off"},
+          {"value": 145, "label": "HDR Display"},
+          {"value": 146, "label": "HDR Picture"},
+          {"value": 147, "label": "HDR Movie"},
+          {"value": 148, "label": "HDR Game"},
+          {"value": 149, "label": "HDR Native"},
+          {"value": 176, "label": "Eco Mode"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F2",
+      "name": "Power LED",
+      "note": "Access is not established.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E2",
+      "name": "OP_E2_NULL",
+      "note": "Prefix for the extended E2 A0 xx items",
+      "access": {
+        "mode": "selector",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "selector"
+      }
+    },
+    {
+      "address": "E6",
+      "name": "OP_E6_NULL",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "F1",
+      "name": "OP_F1_NULL",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "F3",
+      "name": "OP_F3_NULL",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "F4",
+      "name": "OP_F4_NULL",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "F8",
+      "name": "OP_F8_NULL",
+      "note": "Prefix for the extended F8 E1 xx items",
+      "access": {
+        "mode": "selector",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "selector"
+      }
+    },
+    {
+      "address": "FE",
+      "name": "OP_FE_NULL",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "FF",
+      "name": "OP_FF_NULL",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "F8E100",
+      "allow_zero_item": true,
+      "name": "Extended-feature support mask",
+      "note": "DCB also covers Demo (26); Light FX names 61–68. ClearVision (14) has no flag. Capability-derived F8E1/E2A0 entries and mask entries are not merged; model profiles use one path.",
+      "format": {
+        "kind": "flags",
+        "empty": "No support flags set",
+        "labels": [
+          {"value": 1, "label": "ECO/Preset mode (11)"},
+          {"value": 2, "label": "Gamma (12)"},
+          {"value": 4, "label": "DCR (13)"},
+          {"value": 8, "label": "DCB Mode (08)"},
+          {"value": 16, "label": "Overdrive (51)"},
+          {"value": 32, "label": "HDR Mode (52)"},
+          {"value": 64, "label": "LED Color (53)"},
+          {"value": 128, "label": "LED Intensity (54)"},
+          {"value": 256, "label": "Low Input Lag (55)"},
+          {"value": 512, "label": "USB Charging (56)"},
+          {"value": 1024, "label": "Game Color (57)"},
+          {"value": 2048, "label": "Shadow Control (58)"},
+          {"value": 4096, "label": "Low Blue Mode (59)"},
+          {"value": 8192, "label": "Light FX (60)"},
+          {"value": 16384, "label": "Dial Point (5A)"},
+          {"value": 32768, "label": "Frame Counter (5B)"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "F8E108",
+      "allow_zero_item": true,
+      "name": "DCB Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 33, "label": "Full Enhance"},
+          {"value": 34, "label": "Nature Skin"},
+          {"value": 35, "label": "Sky Blue"},
+          {"value": 36, "label": "Green Field"},
+          {"value": 37, "label": "Auto Detect"}
+        ]
+      }
+    },
+    {
+      "address": "F8E111",
+      "allow_zero_item": true,
+      "name": "Preset / ECO Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Text"},
+          {"value": 2, "label": "Internet"},
+          {"value": 3, "label": "Game"},
+          {"value": 4, "label": "Movie"},
+          {"value": 5, "label": "Sport"},
+          {"value": 6, "label": "Reading"},
+          {"value": 7, "label": "Uniformity"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E112",
+      "allow_zero_item": true,
+      "name": "Gamma",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Gamma 1"},
+          {"value": 1, "label": "Gamma 2"},
+          {"value": 2, "label": "Gamma 3"},
+          {"value": 3, "label": "Gamma 4"},
+          {"value": 4, "label": "Gamma 5"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E113",
+      "allow_zero_item": true,
+      "name": "DCR",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E114",
+      "allow_zero_item": true,
+      "name": "ClearVision",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Weak"},
+          {"value": 2, "label": "Medium"},
+          {"value": 3, "label": "Strong"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {"address": "F8E126", "allow_zero_item": true, "name": "DCB Demo"},
+    {
+      "address": "F8E151",
+      "allow_zero_item": true,
+      "name": "Overdrive",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Weak"},
+          {"value": 2, "label": "Medium"},
+          {"value": 3, "label": "Strong"},
+          {"value": 4, "label": "Boost"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E152",
+      "allow_zero_item": true,
+      "name": "HDR Mode",
+      "format": {
+        "kind": "selected",
+        "selector": "maximum",
+        "cases": [
+          {
+            "value": [0, 1],
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "Disabled"}, {"value": 1, "label": "Auto"}]
+            }
+          },
+          {
+            "value": 3,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "HDR Picture"},
+                {"value": 2, "label": "HDR Movie"},
+                {"value": 3, "label": "HDR Game"}
+              ]
+            }
+          }
+        ],
+        "fallback": {
+          "kind": "enum",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "HDR Display"},
+            {"value": 2, "label": "HDR Picture"},
+            {"value": 3, "label": "HDR Movie"},
+            {"value": 4, "label": "HDR Game"},
+            {"value": 5, "label": "HDR Color"},
+            {"value": 6, "label": "HDR Peak"}
+          ]
+        }
+      },
+      "note": "Value table selected by the reported maximum; readback only.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E153",
+      "allow_zero_item": true,
+      "name": "LED Color",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Red"},
+          {"value": 1, "label": "Green"},
+          {"value": 2, "label": "Blue"}
+        ]
+      }
+    },
+    {
+      "address": "F8E154",
+      "allow_zero_item": true,
+      "name": "LED Intensity",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Low"},
+          {"value": 2, "label": "Medium"},
+          {"value": 3, "label": "Strong"}
+        ]
+      }
+    },
+    {"address": "F8E155", "allow_zero_item": true, "name": "Low Input Lag"},
+    {"address": "F8E156", "allow_zero_item": true, "name": "USB Charging"},
+    {
+      "address": "F8E157",
+      "allow_zero_item": true,
+      "name": "Game Color",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E158",
+      "allow_zero_item": true,
+      "name": "Shadow Control",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E159",
+      "allow_zero_item": true,
+      "name": "Low Blue Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Multimedia"},
+          {"value": 2, "label": "Internet"},
+          {"value": 3, "label": "Office"},
+          {"value": 4, "label": "Reading"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E15A",
+      "allow_zero_item": true,
+      "name": "Dial Point",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "On"},
+          {"value": 2, "label": "Dynamic"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E15B",
+      "allow_zero_item": true,
+      "name": "Frame Counter",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Top Right"},
+          {"value": 2, "label": "Bottom Right"},
+          {"value": 3, "label": "Bottom Left"},
+          {"value": 4, "label": "Top Left"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E160",
+      "allow_zero_item": true,
+      "name": "Light FX Intensity",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Low"},
+          {"value": 2, "label": "Medium"},
+          {"value": 3, "label": "Strong"}
+        ]
+      }
+    },
+    {
+      "address": "F8E161",
+      "allow_zero_item": true,
+      "name": "Light FX Mode",
+      "note": "Value table selected by maximum: 12/13/14/15 select the C/D/E/F table; other maxima give no option list.",
+      "format": {
+        "kind": "selected",
+        "selector": "maximum",
+        "cases": [
+          {
+            "value": 12,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Static"},
+                {"value": 1, "label": "Simple Shift"},
+                {"value": 2, "label": "Gradient Shift"},
+                {"value": 3, "label": "Simple Filling"},
+                {"value": 4, "label": "1-Way Filling"},
+                {"value": 5, "label": "2-Way Filling"},
+                {"value": 6, "label": "Breathing"},
+                {"value": 7, "label": "Motion Point"},
+                {"value": 8, "label": "Zoom"},
+                {"value": 9, "label": "Discolor"},
+                {"value": 10, "label": "Water Wave"},
+                {"value": 11, "label": "Flashing"},
+                {"value": 12, "label": "Demo"}
+              ]
+            }
+          },
+          {
+            "value": 13,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Audio"},
+                {"value": 1, "label": "Static"},
+                {"value": 2, "label": "Simple Shift"},
+                {"value": 3, "label": "Gradient Shift"},
+                {"value": 4, "label": "Simple Filling"},
+                {"value": 5, "label": "1-Way Filling"},
+                {"value": 6, "label": "2-Way Filling"},
+                {"value": 7, "label": "Breathing"},
+                {"value": 8, "label": "Motion Point"},
+                {"value": 9, "label": "Zoom"},
+                {"value": 10, "label": "Discolor"},
+                {"value": 11, "label": "Water Wave"},
+                {"value": 12, "label": "Flashing"},
+                {"value": 13, "label": "Demo"}
+              ]
+            }
+          },
+          {
+            "value": 14,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Audio 1"},
+                {"value": 1, "label": "Audio 2"},
+                {"value": 2, "label": "Static"},
+                {"value": 3, "label": "Dark Point Sweep"},
+                {"value": 4, "label": "Gradient Shift"},
+                {"value": 5, "label": "Spread Fill"},
+                {"value": 6, "label": "Drip Fill"},
+                {"value": 7, "label": "Spreading Drip Fill"},
+                {"value": 8, "label": "Breathing"},
+                {"value": 9, "label": "Light Point Sweep"},
+                {"value": 10, "label": "Zoom"},
+                {"value": 11, "label": "Rainbow"},
+                {"value": 12, "label": "Wave"},
+                {"value": 13, "label": "Flashing"},
+                {"value": 14, "label": "Demo"}
+              ]
+            }
+          },
+          {
+            "value": 15,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "LoL"},
+                {"value": 1, "label": "Audio 1"},
+                {"value": 2, "label": "Audio 2"},
+                {"value": 3, "label": "Static"},
+                {"value": 4, "label": "Dark Point Sweep"},
+                {"value": 5, "label": "Gradient Shift"},
+                {"value": 6, "label": "Spread Fill"},
+                {"value": 7, "label": "Drip Fill"},
+                {"value": 8, "label": "Spreading Drip Fill"},
+                {"value": 9, "label": "Breathing"},
+                {"value": 10, "label": "Light Point Sweep"},
+                {"value": 11, "label": "Zoom"},
+                {"value": 12, "label": "Rainbow"},
+                {"value": 14, "label": "Wave"},
+                {"value": 15, "label": "Flashing"},
+                {"value": 16, "label": "Demo"}
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "F8E162",
+      "allow_zero_item": true,
+      "name": "Light FX Pattern",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Red"},
+          {"value": 1, "label": "Green"},
+          {"value": 2, "label": "Blue"},
+          {"value": 3, "label": "Rainbow"},
+          {"value": 4, "label": "User-defined"}
+        ]
+      }
+    },
+    {"address": "F8E163", "allow_zero_item": true, "name": "Light FX Foreground Red"},
+    {"address": "F8E164", "allow_zero_item": true, "name": "Light FX Foreground Green"},
+    {"address": "F8E165", "allow_zero_item": true, "name": "Light FX Foreground Blue"},
+    {"address": "F8E166", "allow_zero_item": true, "name": "Light FX Background Red"},
+    {"address": "F8E167", "allow_zero_item": true, "name": "Light FX Background Green"},
+    {"address": "F8E168", "allow_zero_item": true, "name": "Light FX Background Blue"},
+    {
+      "address": "F8E169",
+      "allow_zero_item": true,
+      "name": "Resolution Notice",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E16A",
+      "allow_zero_item": true,
+      "name": "Smart Power",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "On"},
+          {"value": 4, "label": "Off With Recovery"},
+          {"value": 5, "label": "Off"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8E16C",
+      "allow_zero_item": true,
+      "name": "Input Auto Source",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "note": "Options are Off/On.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {"address": "F8E171", "allow_zero_item": true, "name": "Red Saturation"},
+    {"address": "F8E172", "allow_zero_item": true, "name": "Yellow Saturation"},
+    {"address": "F8E173", "allow_zero_item": true, "name": "Green Saturation"},
+    {"address": "F8E174", "allow_zero_item": true, "name": "Cyan Saturation"},
+    {"address": "F8E175", "allow_zero_item": true, "name": "Blue Saturation"},
+    {"address": "F8E176", "allow_zero_item": true, "name": "Magenta Saturation"},
+    {"address": "F8E178", "allow_zero_item": true, "name": "Red Hue"},
+    {"address": "F8E179", "allow_zero_item": true, "name": "Yellow Hue"},
+    {"address": "F8E17A", "allow_zero_item": true, "name": "Green Hue"},
+    {"address": "F8E17B", "allow_zero_item": true, "name": "Cyan Hue"},
+    {"address": "F8E17C", "allow_zero_item": true, "name": "Blue Hue"},
+    {"address": "F8E17D", "allow_zero_item": true, "name": "Magenta Hue"},
+    {
+      "address": "E2A006",
+      "allow_zero_item": true,
+      "name": "SharpShooter Size",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "1.0"},
+          {"value": 1, "label": "1.5"},
+          {"value": 2, "label": "2.0"},
+          {"value": 3, "label": "Off"}
+        ]
+      }
+    },
+    {
+      "address": "E2A012",
+      "allow_zero_item": true,
+      "name": "USB-C Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "USB 2.0"}, {"value": 1, "label": "USB 3.2"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E2A013",
+      "allow_zero_item": true,
+      "name": "USB Standby Mode",
+      "note": "Options follow the advertised values; Off/On.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+    },
+    {
+      "address": "E2A018",
+      "allow_zero_item": true,
+      "name": "Local Dimming",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "On"},
+          {"value": 2, "label": "Weak"},
+          {"value": 3, "label": "Medium"},
+          {"value": 4, "label": "Strong"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E2A020",
+      "allow_zero_item": true,
+      "name": "Color Space",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Panel Native"},
+          {"value": 1, "label": "NTSC"},
+          {"value": 2, "label": "sRGB"},
+          {"value": 3, "label": "Adobe RGB"},
+          {"value": 4, "label": "DCI-P3"},
+          {"value": 5, "label": "Rec.2020"},
+          {"value": 6, "label": "Rec.709"},
+          {"value": 7, "label": "Dmode"},
+          {"value": 8, "label": "Rec.2020 HDR"},
+          {"value": 9, "label": "DCI-P3 HDR"},
+          {"value": 10, "label": "Off"},
+          {"value": 11, "label": "On"},
+          {"value": 12, "label": "Adobe RGB D50"},
+          {"value": 13, "label": "DCI-P3 D50"},
+          {"value": 14, "label": "Display P3"},
+          {"value": 128, "label": "CMR sRGB"},
+          {"value": 129, "label": "CMR Display P3"},
+          {"value": 130, "label": "CMR Display DCI-P3"},
+          {"value": 131, "label": "CMR Display DCI-P3 D50"},
+          {"value": 132, "label": "CMR Adobe RGB"},
+          {"value": 133, "label": "CMR Adobe RGB D50"},
+          {"value": 134, "label": "CMR Rec.2020"},
+          {"value": 135, "label": "CMR Rec.709"},
+          {"value": 136, "label": "CMR Rec.2020 HDR"},
+          {"value": 137, "label": "CMR DCI-P3 HDR"},
+          {"value": 138, "label": "CMR Custom Mode"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E2A021",
+      "allow_zero_item": true,
+      "name": "Daisy Chain",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Clone"},
+          {"value": 2, "label": "Extend"}
+        ]
+      }
+    },
+    {
+      "address": "E2A034",
+      "allow_zero_item": true,
+      "name": "Pixel Orbiting",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Weak"},
+          {"value": 2, "label": "Medium"},
+          {"value": 3, "label": "Strong"},
+          {"value": 4, "label": "Strongest"}
+        ]
+      }
+    },
+    {
+      "address": "E2A035",
+      "allow_zero_item": true,
+      "name": "Screen Saver (OLED)",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "On"},
+          {"value": 2, "label": "Slow"},
+          {"value": 3, "label": "Fast"}
+        ]
+      },
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E2A036",
+      "allow_zero_item": true,
+      "name": "Pixel Refresh",
+      "note": "Options follow the advertised values; Off/On.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+    },
+    {
+      "address": "E2A040",
+      "allow_zero_item": true,
+      "name": "Adaptive Sync",
+      "note": "Read/write Off/On.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E2A043",
+      "allow_zero_item": true,
+      "name": "Auto Warning",
+      "note": "Options follow the advertised values; Off/On.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+    },
+    {
+      "address": "E2A045",
+      "allow_zero_item": true,
+      "name": "Shadow Boost",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Level 1"},
+          {"value": 2, "label": "Level 2"},
+          {"value": 3, "label": "Level 3"},
+          {"value": 4, "label": "Dynamic"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E2A046",
+      "allow_zero_item": true,
+      "name": "LEA",
+      "note": "Options follow the advertised values; Off/On.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]}
+    },
+    {
+      "address": "E2A04C",
+      "allow_zero_item": true,
+      "name": "Multi Logo Protection (OLED)",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E2A04D",
+      "allow_zero_item": true,
+      "name": "Boundary Dimmer (OLED)",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E2A04E",
+      "allow_zero_item": true,
+      "name": "Taskbar Dimmer (OLED)",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E2A04F",
+      "allow_zero_item": true,
+      "name": "Thermal Protection (OLED)",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E2A061",
+      "allow_zero_item": true,
+      "name": "Auto Pixel Refresh (OLED)",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "72",
+      "note": "Byte roles are swapped: SH is the mode and SL is the payload. The verified reply 0x0078 (SH=00, SL=78) decodes to gamma 2.2 with 1 + SL/100; other modes remain raw.",
+      "format": {
+        "kind": "selected",
+        "mask": 65280,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "numeric",
+              "part": "low_byte",
+              "scale": {"numerator": 1, "denominator": 100},
+              "offset": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "Native"},
+          {"value": 4, "label": "5000K"},
+          {"value": 5, "label": "6500K"},
+          {"value": 6, "label": "7500K"},
+          {"value": 7, "label": "8200K"},
+          {"value": 8, "label": "9300K"},
+          {"value": 10, "label": "11500K"},
+          {"value": 11, "label": "User RGB"},
+          {"value": 14, "label": "Adobe RGB"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 15, "label": "DP1"},
+          {"value": 16, "label": "DP2"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 19, "label": "HDMI3"},
+          {"value": 21, "label": "USB-C1"},
+          {"value": 22, "label": "USB-C2"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    }
+  ]
+}

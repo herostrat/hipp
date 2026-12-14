@@ -1,0 +1,30 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.g5",
+    "match": [
+      {
+        "mfg": "SAM",
+        "product_code": 28953,
+        "family_ids": ["samsung.legacy", "samsung.falcon", "samsung.syncmaster"]
+      }
+    ]
+  },
+  "model": "Samsung Odyssey G5 (SAM7119)",
+  "overrides": [
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 5, "label": "HDMI1"},
+          {"value": 6, "label": "HDMI2"},
+          {"value": 9, "label": "DP"}
+        ]
+      },
+      "note": "This table is specific to SAM7119; other Odyssey G5 units have reported different values"
+    }
+  ]
+}

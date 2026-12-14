@@ -1,0 +1,81 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "benq.rd280u",
+    "match": [{"display_names": {"brand": "BenQ", "names": ["RD280U", "RD280UA"]}}]
+  },
+  "model_settings": {
+    "enabled_registers": [
+      "10",
+      "12",
+      "14",
+      "16",
+      "18",
+      "19",
+      "1A",
+      "60",
+      "62",
+      "72",
+      "81",
+      "87",
+      "8A",
+      "8D",
+      "C9",
+      "CA",
+      "D0",
+      "D1",
+      "D6",
+      "D7",
+      "D9",
+      "DC",
+      "DF",
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "E9",
+      "FD"
+    ],
+    "picture_mode_register": "DC",
+    "picture_modes": [
+      {"value": 10, "label": "sRGB"},
+      {"value": 15, "label": "M-book"},
+      {"value": 18, "label": "User"},
+      {"value": 31, "label": "ePaper"},
+      {"value": 35, "label": "HDR"},
+      {"value": 48, "label": "Coding - Dark Theme"},
+      {"value": 49, "label": "Coding - Light Theme"},
+      {"value": 50, "label": "Cinema"}
+    ]
+  },
+  "overrides": [
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 15, "label": "DisplayPort"},
+          {"value": 17, "label": "HDMI"},
+          {"value": 19, "label": "USB-C"}
+        ]
+      }
+    },
+    {
+      "address": "E7",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 5, "label": "5 s", "measurement": {"value": 5, "unit": "s"}},
+          {"value": 10, "label": "10 s", "measurement": {"value": 10, "unit": "s"}},
+          {"value": 20, "label": "20 s", "measurement": {"value": 20, "unit": "s"}},
+          {"value": 30, "label": "30 s", "measurement": {"value": 30, "unit": "s"}},
+          {"value": 60, "label": "60 s", "measurement": {"value": 60, "unit": "s"}}
+        ]
+      }
+    }
+  ]
+}

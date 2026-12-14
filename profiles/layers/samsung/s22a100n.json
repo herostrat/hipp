@@ -1,0 +1,25 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.s22a100n",
+    "match": [{"mfg": "SAM", "product_code": 2152, "family_ids": ["samsung.syncmaster"]}]
+  },
+  "model": "Samsung SyncMaster S22A100N",
+  "overrides": [
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 3, "label": "Warm2"},
+          {"value": 4, "label": "Warm1"},
+          {"value": 7, "label": "Cool1"},
+          {"value": 8, "label": "Cool2"},
+          {"value": 11, "label": "Normal"}
+        ]
+      }
+    }
+  ]
+}

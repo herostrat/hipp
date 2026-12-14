@@ -1,0 +1,199 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "viewsonic-td",
+    "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD(?:2465|2265)$"}],
+    "product_line": "TD touch"
+  },
+  "registers": [
+    {
+      "address": "21",
+      "name": "Color Space",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Auto"},
+          {"value": 2, "label": "RGB(0-255)"},
+          {"value": 3, "label": "RGB(16-235)"},
+          {"value": 4, "label": "YCC(0-255)"},
+          {"value": 5, "label": "YCC(16-235)"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "25",
+      "name": "Response Time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "Advanced"},
+          {"value": 3, "label": "Ultra Fast"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "27",
+      "name": "Resolution Notice",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "2B",
+      "name": "Power Indicator",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "7D",
+      "name": "Auto Power Off",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "7F",
+      "name": "Boot Up Screen",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "DA",
+      "name": "Overscan",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "DB",
+      "name": "Aspect Ratio",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 1, "label": "Full Screen"}, {"value": 2, "label": "4 : 3"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E3",
+      "name": "ECO Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Optimize"},
+          {"value": 2, "label": "Conserve"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F7",
+      "name": "Sleep",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 30, "label": "30 Mins"},
+          {"value": 45, "label": "45 Mins"},
+          {"value": 60, "label": "60 Mins"},
+          {"value": 120, "label": "120 Mins"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FA",
+      "name": "Touch Disable",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "note": "touch disable",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "FB",
+      "name": "Single Point Touch",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "note": "single point touch",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FC",
+      "name": "Glove Touch Mode",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "note": "glove touch mode",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FD",
+      "name": "Water Resistant Touch Mode",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "note": "water resistant touch mode",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "FE",
+      "name": "Pen Touch Mode",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "note": "pen touch mode",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    }
+  ],
+  "models": [
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD2465$"}],
+      "metadata": {
+        "name": "TD2465",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD2465",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 21(01 02 03 04 05 FF) 25(01 02 03 FF) 27(01 02 FF) 2B(01 02 FF) 04 62 7D(01 02 FF) 7F(01 02 FF) DA(00 02 FF) DB(01 02 FF) E3(00 01 02 FF) F7(00 1E 2D 3C 78 FF) FA(01 02 FF) FB(01 02 FF) FC(01 02 FF) FD(01 02 FF) FE(01 02 FF))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD2265$"}],
+      "metadata": {
+        "name": "TD2265",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD2265",
+              "caps": "vcp(10 12 14(01 04 05 06 08 0B FF) 21(01 02 03 04 05 FF) 25(01 02 03 FF) 27(01 02 FF) 2B(01 02 FF) 04 62 7D(01 02 FF) 7F(01 02 FF) DA(00 02 FF) DB(01 02 FF) E3(00 01 02 FF) F7(00 1E 2D 3C 78 FF) FA(01 02 FF) FB(01 02 FF) FC(01 02 FF) FD(01 02 FF) FE(01 02 FF))"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "04",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 4, "label": "Warm"},
+          {"value": 5, "label": "Native"},
+          {"value": 6, "label": "Cool"},
+          {"value": 8, "label": "Bluish"},
+          {"value": 11, "label": "User"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    }
+  ]
+}

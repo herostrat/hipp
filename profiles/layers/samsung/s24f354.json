@@ -1,0 +1,107 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.s24f354",
+    "match": [{"mfg": "SAM", "product_code": 3360, "family_ids": ["samsung.syncmaster"]}]
+  },
+  "model": "Samsung S24F354FHU",
+  "registers": [
+    {
+      "address": "14",
+      "name": "Color preset",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 2, "label": "Normal"},
+          {"value": 3, "label": "Warm2"},
+          {"value": 4, "label": "Warm1"},
+          {"value": 7, "label": "Cool1"},
+          {"value": 8, "label": "Cool2"},
+          {"value": 11, "label": "Custom"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "MagicBright",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "Cinema"},
+          {"value": 6, "label": "Custom"},
+          {"value": 240, "label": "Dynamic Contrast"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Gamma",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Mode 1"},
+          {"value": 1, "label": "Mode 2"},
+          {"value": 2, "label": "Mode 3"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F3",
+      "name": "Response time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Faster"},
+          {"value": 2, "label": "Fastest"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F7",
+      "name": "Eco saving",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 2, "label": "Low"},
+          {"value": 3, "label": "High"},
+          {"value": 4, "label": "Auto"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

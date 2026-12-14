@@ -1,0 +1,129 @@
+{
+  "monitor": {
+    "mfg": "ACR",
+    "product_code": 767,
+    "firmware": "2.1"
+  },
+  "model_name": "G246HL",
+  "capabilities": "(prot(monitor)type(LCD)model(ACER)cmds(01 02 03 07 0C E3 F3)vcp(02 04 05 08 0B 10 12 14(05 08 0B) 16 18 1A 52 60(01 03 11) 6C 6E 70 AC AE B2 B6 C6 C8 C9 CC(01 02 03 04 05 06 08 09 0A 0C 0D 0E 14 16 1E) D6(01 05) DF)mswhql(1)asset_eep(40)mccs_ver(2.0))",
+  "complete": true,
+  "probe": false,
+  "advertised_only": true,
+  "readings": {
+    "02": {
+      "replies": [
+        "6E 88 02 00 02 00 00 02 00 01 B5 6E"
+      ]
+    },
+    "0B": {
+      "replies": [
+        "6E 88 02 00 0B 00 03 E8 01 F4 A1 6E"
+      ]
+    },
+    "10": {
+      "replies": [
+        "6E 88 02 00 10 00 00 64 00 00 C0 6E"
+      ]
+    },
+    "12": {
+      "replies": [
+        "6E 88 02 00 12 00 00 64 00 32 F0 6E"
+      ]
+    },
+    "14": {
+      "replies": [
+        "6E 88 02 00 14 00 00 0B 00 05 AE 6E"
+      ]
+    },
+    "16": {
+      "replies": [
+        "6E 88 02 00 16 00 00 64 00 64 A2 6E"
+      ]
+    },
+    "18": {
+      "replies": [
+        "6E 88 02 00 18 00 00 64 00 64 AC 6E"
+      ]
+    },
+    "1A": {
+      "replies": [
+        "6E 88 02 00 1A 00 00 64 00 64 AE 6E"
+      ]
+    },
+    "52": {
+      "replies": [
+        "6E 88 02 00 52 00 FF FF 00 00 E6 6E"
+      ]
+    },
+    "60": {
+      "replies": [
+        "6E 88 02 00 60 00 00 11 00 11 D4 6E"
+      ]
+    },
+    "6C": {
+      "replies": [
+        "6E 88 02 00 6C 00 00 64 00 32 8E 6E"
+      ]
+    },
+    "6E": {
+      "replies": [
+        "6E 88 02 00 6E 00 00 64 00 32 8C 6E"
+      ]
+    },
+    "70": {
+      "replies": [
+        "6E 88 02 00 70 00 00 64 00 32 92 6E"
+      ]
+    },
+    "AC": {
+      "replies": [
+        "6E 88 02 00 AC 00 00 01 08 10 01 6E"
+      ]
+    },
+    "AE": {
+      "replies": [
+        "6E 88 02 00 AE 00 FF FF 17 7A 77 6E"
+      ]
+    },
+    "B2": {
+      "replies": [
+        "6E 88 02 00 B2 00 00 02 00 01 05 6E"
+      ]
+    },
+    "B6": {
+      "replies": [
+        "6E 88 02 00 B6 00 00 05 00 03 04 6E"
+      ]
+    },
+    "C6": {
+      "replies": [
+        "6E 88 02 00 C6 00 FF FF 00 78 0A 6E"
+      ]
+    },
+    "C8": {
+      "replies": [
+        "6E 88 02 00 C8 00 00 24 83 09 D2 6E"
+      ]
+    },
+    "C9": {
+      "replies": [
+        "6E 88 02 00 C9 00 FF FF 02 01 7E 6E"
+      ]
+    },
+    "CC": {
+      "replies": [
+        "6E 88 02 00 CC 00 00 1E 00 02 64 6E"
+      ]
+    },
+    "D6": {
+      "replies": [
+        "6E 88 02 00 D6 00 00 05 00 01 66 6E"
+      ]
+    },
+    "DF": {
+      "replies": [
+        "6E 88 02 00 DF 00 FF FF 02 01 68 6E"
+      ]
+    }
+  }
+}

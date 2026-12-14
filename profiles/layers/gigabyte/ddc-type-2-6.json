@@ -1,0 +1,64 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "gigabyte-ddc-type-2-6",
+    "match": [
+      {"mfg": "GBT", "product_code": 10020},
+      {"mfg": "GBT", "product_code": 10028},
+      {"mfg": "GBT", "product_code": 10021},
+      {"mfg": "GBT", "product_code": 10027},
+      {"mfg": "GBT", "product_code": 10024},
+      {"mfg": "GBT", "product_code": 10031}
+    ],
+    "extends": "gigabyte-usb-bridge"
+  },
+  "registers": [
+    {
+      "address": "E6",
+      "name": "FreeSync / Adaptive Sync",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["E1 = 0 or 1 uses the type 0 route; E1 = 2 keeps type 2."],
+        "read_when": {"register": "E1", "values": [0, 1]}
+      }
+    },
+    {
+      "address": "FC",
+      "name": "Refresh rate display",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["E1 = 0 or 1 uses the type 0 route; E1 = 2 keeps type 2."],
+        "read_when": {"register": "E1", "values": [0, 1]}
+      }
+    },
+    {
+      "address": "FE",
+      "name": "Crosshair",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "off"},
+          {"value": 1, "label": "type 1"},
+          {"value": 2, "label": "type 2"},
+          {"value": 3, "label": "type 3"},
+          {"value": 4, "label": "type 4"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["E1 = 0 or 1 uses the type 0 route; E1 = 2 keeps type 2."],
+        "read_when": {"register": "E1", "values": [0, 1]}
+      }
+    }
+  ]
+}

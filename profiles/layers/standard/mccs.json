@@ -1,0 +1,1440 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "standard", "id": "mccs"},
+  "registers": [
+    {
+      "address": "00",
+      "name": "VCP Code Page",
+      "note": "Table operation in MCCS 2.2a; undefined in earlier versions and MCCS 3.0.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "table"
+      }
+    },
+    {
+      "address": "01",
+      "name": "Degauss",
+      "note": "CRT degauss action.",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "02",
+      "name": "New Control Value",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "No new control values"},
+          {"value": 2, "label": "New control values saved"},
+          {"value": 255, "label": "No user controls"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "03",
+      "name": "Soft Controls",
+      "note": "MCCS 2.2a Table 8-13: SL is the event; ML reports the number of definable buttons.",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "No button active"},
+          {"value": 1, "label": "Button 1 active"},
+          {"value": 2, "label": "Button 2 active"},
+          {"value": 3, "label": "Button 3 active"},
+          {"value": 4, "label": "Button 4 active"},
+          {"value": 5, "label": "Button 5 active"},
+          {"value": 6, "label": "Button 6 active"},
+          {"value": 7, "label": "Button 7 active"},
+          {"value": 8, "label": "Button 8 active"},
+          {"value": 9, "label": "Button 9 active"},
+          {"value": 10, "label": "Button 10 active"},
+          {"value": 11, "label": "Button 11 active"},
+          {"value": 12, "label": "Button 12 active"},
+          {"value": 13, "label": "Button 13 active"},
+          {"value": 14, "label": "Button 14 active"},
+          {"value": 15, "label": "Button 15 active"},
+          {"value": 16, "label": "Power"},
+          {"value": 17, "label": "Brightness up"},
+          {"value": 18, "label": "Brightness down"},
+          {"value": 19, "label": "Left"},
+          {"value": 20, "label": "Right"},
+          {"value": 21, "label": "Up"},
+          {"value": 22, "label": "Down"},
+          {"value": 23, "label": "Menu"},
+          {"value": 24, "label": "Enter"},
+          {"value": 25, "label": "Back"},
+          {"value": 64, "label": "Volume up"},
+          {"value": 65, "label": "Volume down"},
+          {"value": 66, "label": "Channel up"},
+          {"value": 67, "label": "Channel down"},
+          {"value": 68, "label": "Input select up"},
+          {"value": 69, "label": "Input select down"},
+          {"value": 70, "label": "Mute audio"},
+          {"value": 255, "label": "FIFO overrun"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "04",
+      "name": "Restore Factory Defaults",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "05",
+      "name": "Restore Brightness and Contrast Defaults",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "06",
+      "name": "Restore Geometry Defaults",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "08",
+      "name": "Restore Color Defaults",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "0A",
+      "name": "Restore Factory TV Defaults",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "scalar"}
+    },
+    {
+      "address": "0B",
+      "name": "Color Temperature Increment",
+      "format": {"kind": "numeric", "unit": "K"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "0C",
+      "name": "Color Temperature Request",
+      "note": "Requested temperature in kelvin = 3000 + this value times the VCP 0B increment. This is a request, not the active preset or a measured temperature.",
+      "format": {"kind": "numeric", "unit": "steps (see 0B)"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "0E",
+      "name": "Clock",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "10",
+      "name": "Brightness",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "11",
+      "name": "Flesh Tone Enhancement",
+      "note": "MCCS 2.2a Table 8-4: SH has one active bit; MH is the supported-mode mask. SL and ML are reserved.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 32768, "label": "No enhancement"},
+          {"value": 16384, "label": "Enhancement excluding skin tones"},
+          {"value": 8192, "label": "Enhancement including skin tones"},
+          {"value": 4096, "label": "Demo mode"},
+          {"value": 2048, "label": "User mode"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "12",
+      "name": "Contrast",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "13",
+      "name": "Backlight Control (deprecated)",
+      "note": "Deprecated in MCCS 2.2a; replaced by 6B, 6D, 6F and 71.",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "14",
+      "name": "Color Preset",
+      "note": "MCCS 2.2a Table 8-4: MH = 0 selects a relative scale. MH = 1–10 gives the tolerance in percent for nominal color temperatures. SL selects the preset.",
+      "format": {
+        "kind": "selected",
+        "selector": "maximum",
+        "mask": 65280,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "sRGB"},
+                {"value": 2, "label": "Display native"},
+                {"value": 3, "label": "Relative preset 1/8 (warmest)"},
+                {"value": 4, "label": "Relative preset 2/8"},
+                {"value": 5, "label": "Relative preset 3/8"},
+                {"value": 6, "label": "Relative preset 4/8"},
+                {"value": 7, "label": "Relative preset 5/8"},
+                {"value": 8, "label": "Relative preset 6/8"},
+                {"value": 9, "label": "Relative preset 7/8"},
+                {"value": 10, "label": "Relative preset 8/8 (coolest)"},
+                {"value": 11, "label": "User 1"},
+                {"value": 12, "label": "User 2"},
+                {"value": 13, "label": "User 3"}
+              ]
+            }
+          },
+          {
+            "value": [256, 2560],
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "sRGB"},
+                {"value": 2, "label": "Display native"},
+                {"value": 3, "label": "4000 K"},
+                {"value": 4, "label": "5000 K"},
+                {"value": 5, "label": "6500 K"},
+                {"value": 6, "label": "7500 K"},
+                {"value": 7, "label": "8200 K"},
+                {"value": 8, "label": "9300 K"},
+                {"value": 9, "label": "10000 K"},
+                {"value": 10, "label": "11500 K"},
+                {"value": 11, "label": "User 1"},
+                {"value": 12, "label": "User 2"},
+                {"value": 13, "label": "User 3"}
+              ]
+            }
+          }
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "16",
+      "name": "Red Video Gain",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "17",
+      "name": "User Color Vision Compensation",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "18",
+      "name": "Green Video Gain",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "1A",
+      "name": "Blue Video Gain",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "1C",
+      "name": "Focus",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "1E",
+      "name": "Auto Setup",
+      "note": "The standard defines a status read; automatic setup is excluded by the live read policy.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "1F",
+      "name": "Auto Color Setup",
+      "note": "The standard defines a status read; automatic color setup is excluded by the live read policy.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "20",
+      "name": "Horizontal Position (Phase)",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "22",
+      "name": "Horizontal Size",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "24",
+      "name": "Horizontal Pincushion",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "26",
+      "name": "Horizontal Pincushion Balance",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "28",
+      "name": "Horizontal Convergence R/B",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "29",
+      "name": "Horizontal Convergence M/G",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "2A",
+      "name": "Horizontal Linearity",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "2C",
+      "name": "Horizontal Linearity Balance",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "2E",
+      "name": "Gray Scale Expansion",
+      "note": "MCCS 2.2a Table 8-4: independent expansion levels in SH and SL.",
+      "format": {
+        "kind": "packed_bytes",
+        "high": {
+          "name": "Near white",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "Level 1"},
+            {"value": 2, "label": "Level 2"},
+            {"value": 3, "label": "Level 3"}
+          ]
+        },
+        "low": {
+          "name": "Near black",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "Level 1"},
+            {"value": 2, "label": "Level 2"},
+            {"value": 3, "label": "Level 3"}
+          ]
+        }
+      },
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "30",
+      "name": "Vertical Position (Phase)",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "32",
+      "name": "Vertical Size",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "34",
+      "name": "Vertical Pincushion",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "36",
+      "name": "Vertical Pincushion Balance",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "38",
+      "name": "Vertical Convergence R/B",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "39",
+      "name": "Vertical Convergence M/G",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "3A",
+      "name": "Vertical Linearity",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "3C",
+      "name": "Vertical Linearity Balance",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "3E",
+      "name": "Clock Phase",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "40",
+      "name": "Horizontal Parallelogram",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "41",
+      "name": "Vertical Parallelogram",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "42",
+      "name": "Horizontal Keystone",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "43",
+      "name": "Vertical Keystone",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "44",
+      "name": "Rotation",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "46",
+      "name": "Top Corner Flare",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "48",
+      "name": "Top Corner Hook",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "4A",
+      "name": "Bottom Corner Flare",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "4C",
+      "name": "Bottom Corner Hook",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "52",
+      "name": "Active Control",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [{"value": 0, "label": "No pending changes"}],
+        "fallback": "Changed feature code in SL"
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "54",
+      "name": "Performance Preservation",
+      "note": "MCCS 2.2a: MH/ML report supported features; SH/SL report active features.",
+      "format": {
+        "kind": "flags",
+        "empty": "No active features",
+        "labels": [
+          {"value": 32768, "label": "Image orbiting"},
+          {"value": 16384, "label": "Low luminance"},
+          {"value": 8192, "label": "Static-image dimming"},
+          {"value": 4096, "label": "Inactivity dimming"},
+          {"value": 128, "label": "Moving white bar"},
+          {"value": 64, "label": "White screen"},
+          {"value": 32, "label": "Moving black bar"},
+          {"value": 16, "label": "Reverse video"},
+          {"value": 8, "label": "Video blanked"},
+          {"value": 4, "label": "Moving grayscale pattern"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "56",
+      "name": "Horizontal Moiré",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "58",
+      "name": "Vertical Moiré",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "59",
+      "name": "Six-Axis Saturation: Red",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5A",
+      "name": "Six-Axis Saturation: Yellow",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5B",
+      "name": "Six-Axis Saturation: Green",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5C",
+      "name": "Six-Axis Saturation: Cyan",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5D",
+      "name": "Six-Axis Saturation: Blue",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "5E",
+      "name": "Six-Axis Saturation: Magenta",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "60",
+      "name": "Input Source",
+      "note": "scalar in MCCS 2.x; table in MCCS 3.0; switching drops the picture on the current input",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"}
+    },
+    {
+      "address": "62",
+      "name": "Speaker Volume",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "63",
+      "name": "Speaker Pair Select",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "FL/FR"},
+          {"value": 1, "label": "SL/SR"},
+          {"value": 2, "label": "RL/RR"},
+          {"value": 3, "label": "FC/LFE"},
+          {"value": 4, "label": "RC"},
+          {"value": 5, "label": "FLC/FRC"},
+          {"value": 6, "label": "RLC/RRC"},
+          {"value": 7, "label": "FLW/FRW"},
+          {"value": 8, "label": "FLH/FRH"},
+          {"value": 9, "label": "TC"},
+          {"value": 10, "label": "FCH"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "64",
+      "name": "Microphone Volume",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "65",
+      "name": "Audio Jack Connection Status",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "66",
+      "name": "Ambient Light Sensor",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "6B",
+      "name": "White Backlight Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "6C",
+      "name": "Red Video Black Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "6D",
+      "name": "Red Backlight Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "6E",
+      "name": "Green Video Black Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "6F",
+      "name": "Green Backlight Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "70",
+      "name": "Blue Video Black Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "71",
+      "name": "Blue Backlight Level",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "72",
+      "name": "Gamma",
+      "note": "MCCS absolute gamma is 1 + SH/100; SL 0x00–0x03 selects white/red/green/blue. SL 0x04 selects a relative adjustment and SL 0x05 disables correction. Reserved SL values remain raw.",
+      "format": {
+        "kind": "selected",
+        "mask": 255,
+        "cases": [
+          {
+            "value": [0, 3],
+            "format": {
+              "kind": "numeric",
+              "part": "high_byte",
+              "scale": {"numerator": 1, "denominator": 100},
+              "offset": 1
+            }
+          },
+          {
+            "value": 4,
+            "format": {
+              "kind": "enum",
+              "part": "high_byte",
+              "labels": [
+                {"value": 0, "label": "Display default gamma"},
+                {"value": 1, "label": "Default gamma - 0.1"},
+                {"value": 2, "label": "Default gamma - 0.2"},
+                {"value": 3, "label": "Default gamma - 0.3"},
+                {"value": 4, "label": "Default gamma - 0.4"},
+                {"value": 5, "label": "Default gamma - 0.5"},
+                {"value": 6, "label": "Default gamma - 0.6"},
+                {"value": 7, "label": "Default gamma - 0.7"},
+                {"value": 8, "label": "Default gamma - 0.8"},
+                {"value": 9, "label": "Default gamma - 0.9"},
+                {"value": 10, "label": "Default gamma - 1.0"},
+                {"value": 17, "label": "Default gamma + 0.1"},
+                {"value": 18, "label": "Default gamma + 0.2"},
+                {"value": 19, "label": "Default gamma + 0.3"},
+                {"value": 20, "label": "Default gamma + 0.4"},
+                {"value": 21, "label": "Default gamma + 0.5"},
+                {"value": 22, "label": "Default gamma + 0.6"},
+                {"value": 23, "label": "Default gamma + 0.7"},
+                {"value": 24, "label": "Default gamma + 0.8"},
+                {"value": 25, "label": "Default gamma + 0.9"},
+                {"value": 26, "label": "Default gamma + 1.0"},
+                {"value": 32, "label": "Gamma correction disabled"}
+              ]
+            }
+          },
+          {
+            "value": 5,
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 5, "label": "Gamma correction disabled"}]
+            }
+          }
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "73",
+      "name": "LUT Size",
+      "note": "table describes RGB LUT sizes and bit depths",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "table"}
+    },
+    {
+      "address": "74",
+      "name": "Single-Point LUT Operation",
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "lookup_table"}
+    },
+    {
+      "address": "75",
+      "name": "Block LUT Operation",
+      "access": {"mode": "read_write", "write_risk": "destructive", "data_kind": "lookup_table"}
+    },
+    {
+      "address": "76",
+      "name": "Remote Procedure Call",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "table"
+      }
+    },
+    {
+      "address": "78",
+      "name": "Display Identification Data Operation",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "table"}
+    },
+    {
+      "address": "7C",
+      "name": "Adjust Zoom",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "82",
+      "name": "Horizontal Mirror",
+      "note": "Write-only in MCCS 2.0.",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [{"value": 0, "label": "Normal"}, {"value": 1, "label": "Mirrored horizontally"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "84",
+      "name": "Vertical Mirror",
+      "note": "Write-only in MCCS 2.0.",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [{"value": 0, "label": "Normal"}, {"value": 1, "label": "Mirrored vertically"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "86",
+      "name": "Display Scaling",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "No scaling"},
+          {"value": 2, "label": "Max image, keep aspect ratio"},
+          {"value": 3, "label": "Max vertical, keep aspect ratio"},
+          {"value": 4, "label": "Max horizontal, keep aspect ratio"},
+          {"value": 5, "label": "Max vertical, stretch aspect ratio"},
+          {"value": 6, "label": "Max horizontal, stretch aspect ratio"},
+          {"value": 7, "label": "Linear horizontal scaling"},
+          {"value": 8, "label": "Linear horizontal and vertical scaling"},
+          {"value": 9, "label": "Squeeze mode"},
+          {"value": 10, "label": "Non-linear scaling"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "87",
+      "name": "Sharpness",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "format": {"kind": "continuous"}
+    },
+    {
+      "address": "88",
+      "name": "Velocity Scan Modulation",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "8A",
+      "name": "Color Saturation",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "8B",
+      "name": "TV Channel Up / Down",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "8C",
+      "name": "TV Sharpness",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "8D",
+      "name": "Audio Mute / Screen Blank",
+      "note": "The low byte is audio mute. MCCS 2.2 also uses the high byte for screen blanking; this decoder only interprets the audio field.",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [{"value": 1, "label": "Audio muted"}, {"value": 2, "label": "Audio unmuted"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "8E",
+      "name": "TV Contrast",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "8F",
+      "name": "Audio Treble",
+      "note": "MCCS 2.2a defines a non-continuous field with a continuous subrange.",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "90",
+      "name": "Hue",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "91",
+      "name": "Audio Bass",
+      "note": "MCCS 2.2a defines a non-continuous field with a continuous subrange.",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "92",
+      "name": "TV Black Level / Luminance",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "93",
+      "name": "Audio Balance",
+      "note": "MCCS 2.2a defines a non-continuous field with a continuous subrange.",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "94",
+      "name": "Audio Processor Mode",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "Audio processing unsupported"},
+          {"value": 1, "label": "Mono"},
+          {"value": 2, "label": "Stereo"},
+          {"value": 3, "label": "Expanded stereo"},
+          {"value": 17, "label": "SRS 2.0"},
+          {"value": 18, "label": "SRS 2.1"},
+          {"value": 19, "label": "SRS 3.1"},
+          {"value": 20, "label": "SRS 4.1"},
+          {"value": 21, "label": "SRS 5.1"},
+          {"value": 22, "label": "SRS 6.1"},
+          {"value": 23, "label": "SRS 7.1"},
+          {"value": 33, "label": "Dolby 2.0"},
+          {"value": 34, "label": "Dolby 2.1"},
+          {"value": 35, "label": "Dolby 3.1"},
+          {"value": 36, "label": "Dolby 4.1"},
+          {"value": 37, "label": "Dolby 5.1"},
+          {"value": 38, "label": "Dolby 6.1"},
+          {"value": 39, "label": "Dolby 7.1"},
+          {"value": 49, "label": "THX 2.0"},
+          {"value": 50, "label": "THX 2.1"},
+          {"value": 51, "label": "THX 3.1"},
+          {"value": 52, "label": "THX 4.1"},
+          {"value": 53, "label": "THX 5.1"},
+          {"value": 54, "label": "THX 6.1"},
+          {"value": 55, "label": "THX 7.1"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "95",
+      "name": "Window Position: Top Left X",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "96",
+      "name": "Window Position: Top Left Y",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "97",
+      "name": "Window Position: Bottom Right X",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "98",
+      "name": "Window Position: Bottom Right Y",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "9A",
+      "name": "Window Background",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "9B",
+      "name": "Six-Axis Hue: Red",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "9C",
+      "name": "Six-Axis Hue: Yellow",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "9D",
+      "name": "Six-Axis Hue: Green",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "9E",
+      "name": "Six-Axis Hue: Cyan",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "9F",
+      "name": "Six-Axis Hue: Blue",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "A0",
+      "name": "Six-Axis Hue: Magenta",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "A2",
+      "name": "Auto Setup On / Off",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "A4",
+      "name": "Window Mask Control",
+      "note": "Table operation in MCCS 2.2a and 3.0; earlier versions use a non-table command.",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "table"}
+    },
+    {
+      "address": "A5",
+      "name": "Window Select",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "selector"}
+    },
+    {
+      "address": "A6",
+      "name": "Window Size",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "A7",
+      "name": "Window Transparency",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "AA",
+      "name": "Screen Orientation",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "0°"},
+          {"value": 2, "label": "90°"},
+          {"value": 3, "label": "180°"},
+          {"value": 4, "label": "270°"},
+          {"value": 255, "label": "Not reported"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "AC",
+      "name": "Horizontal Frequency",
+      "format": {
+        "kind": "numeric",
+        "include_ml": true,
+        "unit": "kHz",
+        "scale": {"numerator": 1, "denominator": 1000},
+        "unavailable_bytes": [[0, 0, 0, 0], [255, 255, 255, 255]]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "AE",
+      "name": "Vertical Frequency",
+      "format": {
+        "kind": "numeric",
+        "unit": "Hz",
+        "scale": {"numerator": 1, "denominator": 100},
+        "unavailable_bytes": [[255, 255, 255, 255]]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "B0",
+      "name": "Settings Save / Restore",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "B2",
+      "name": "Flat Panel Sub-Pixel Layout",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "Layout not defined"},
+          {"value": 1, "label": "RGB vertical stripes"},
+          {"value": 2, "label": "RGB horizontal stripes"},
+          {"value": 3, "label": "BGR vertical stripes"},
+          {"value": 4, "label": "BGR horizontal stripes"},
+          {"value": 5, "label": "Quad pixel, red top left"},
+          {"value": 6, "label": "Quad pixel, red bottom left"},
+          {"value": 7, "label": "Delta (triad)"},
+          {"value": 8, "label": "Mosaic"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "B4",
+      "name": "Source Timing Mode",
+      "note": "Table operation in MCCS 2.2a and 3.0; MCCS 2.1 uses a non-table command.",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "table"}
+    },
+    {
+      "address": "B5",
+      "name": "Source Color Coding",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "B6",
+      "name": "Display Technology Type",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "CRT (shadow mask)"},
+          {"value": 2, "label": "CRT (aperture grille)"},
+          {"value": 3, "label": "LCD (active matrix)"},
+          {"value": 4, "label": "LCoS"},
+          {"value": 5, "label": "Plasma"},
+          {"value": 6, "label": "OLED"},
+          {"value": 7, "label": "Electroluminescent"},
+          {"value": 8, "label": "MEM (dynamic)"},
+          {"value": 9, "label": "MEM (static)"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "B7",
+      "name": "DPVL Display Status",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 1,
+            "field": {
+              "name": "Mode",
+              "labels": [{"value": 0, "label": "Raster scan"}, {"value": 1, "label": "DPVL"}]
+            }
+          },
+          {
+            "mask": 2,
+            "field": {
+              "name": "Next packet",
+              "labels": [{"value": 0, "label": "Ready"}, {"value": 1, "label": "Not ready"}]
+            }
+          },
+          {
+            "mask": 4,
+            "field": {
+              "name": "Last header",
+              "labels": [{"value": 0, "label": "No error"}, {"value": 1, "label": "Error detected"}]
+            }
+          }
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "B8",
+      "name": "DPVL Packet Count",
+      "format": {"kind": "numeric"},
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "B9",
+      "name": "DPVL Display X Origin",
+      "format": {"kind": "numeric"},
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "BA",
+      "name": "DPVL Display Y Origin",
+      "format": {"kind": "numeric"},
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "BB",
+      "name": "DPVL Header CRC Error Count",
+      "format": {"kind": "numeric"},
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "BC",
+      "name": "DPVL Body CRC Error Count",
+      "format": {"kind": "numeric"},
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "BD",
+      "name": "DPVL Client ID",
+      "format": {"kind": "hex"},
+      "note": "FFFF is reserved for broadcast.",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "BE",
+      "name": "DPVL Link Control",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "Link shutdown disabled"},
+          {"value": 1, "label": "Link shutdown enabled"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "C0",
+      "name": "Display Usage Time",
+      "note": "Accumulated active display time in hours; MCCS 2.2a uses ML/SH/SL.",
+      "format": {"kind": "numeric", "include_ml": true, "unit": "h"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "C2",
+      "name": "Display Descriptor Length",
+      "format": {"kind": "numeric", "unit": "bytes"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "C3",
+      "name": "Transmit Display Descriptor",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "table"}
+    },
+    {
+      "address": "C4",
+      "name": "Enable Display of Display Descriptor",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [{"value": 1, "label": "Enabled"}, {"value": 2, "label": "Disabled"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "C6",
+      "name": "Application Enable Key",
+      "note": "never write",
+      "format": {"kind": "hex"},
+      "access": {"mode": "read_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "C8",
+      "name": "Display Controller ID",
+      "note": "SL identifies the manufacturer; MH/ML/SH hold the manufacturer-specific chip ID.",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "Conexant"},
+          {"value": 2, "label": "Genesis"},
+          {"value": 3, "label": "Macronix"},
+          {"value": 4, "label": "IDT"},
+          {"value": 5, "label": "MStar"},
+          {"value": 6, "label": "Myson"},
+          {"value": 7, "label": "Philips"},
+          {"value": 8, "label": "Pixelworks"},
+          {"value": 9, "label": "Realtek"},
+          {"value": 10, "label": "Sage"},
+          {"value": 11, "label": "Silicon Image"},
+          {"value": 12, "label": "SmartASIC"},
+          {"value": 13, "label": "STMicroelectronics"},
+          {"value": 14, "label": "Topro"},
+          {"value": 15, "label": "Trumpion"},
+          {"value": 16, "label": "Welltrend"},
+          {"value": 17, "label": "Samsung"},
+          {"value": 18, "label": "Novatek"},
+          {"value": 19, "label": "STK"},
+          {"value": 20, "label": "Silicon Optics"},
+          {"value": 21, "label": "Texas Instruments"},
+          {"value": 22, "label": "Analogix"},
+          {"value": 23, "label": "Quantum Data"},
+          {"value": 24, "label": "NXP Semiconductors"},
+          {"value": 25, "label": "Chrontel"},
+          {"value": 26, "label": "Parade Technologies"},
+          {"value": 27, "label": "THine Electronics"},
+          {"value": 28, "label": "Trident"},
+          {"value": 29, "label": "Micros"},
+          {"value": 255, "label": "Vendor-defined controller"}
+        ]
+      },
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "C9",
+      "name": "Firmware Level",
+      "format": {"kind": "version"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "CA",
+      "name": "OSD",
+      "note": "Decodes the common OSD state in SL without interpreting MCCS-version-specific button fields.",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "OSD disabled"},
+          {"value": 2, "label": "OSD enabled"},
+          {"value": 255, "label": "Not reported"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "CC",
+      "name": "OSD Language",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "Traditional Chinese"},
+          {"value": 2, "label": "English"},
+          {"value": 3, "label": "French"},
+          {"value": 4, "label": "German"},
+          {"value": 5, "label": "Italian"},
+          {"value": 6, "label": "Japanese"},
+          {"value": 7, "label": "Korean"},
+          {"value": 8, "label": "Portuguese (Portugal)"},
+          {"value": 9, "label": "Russian"},
+          {"value": 10, "label": "Spanish"},
+          {"value": 11, "label": "Swedish"},
+          {"value": 12, "label": "Turkish"},
+          {"value": 13, "label": "Simplified Chinese"},
+          {"value": 14, "label": "Portuguese (Brazil)"},
+          {"value": 15, "label": "Arabic"},
+          {"value": 16, "label": "Bulgarian"},
+          {"value": 17, "label": "Croatian"},
+          {"value": 18, "label": "Czech"},
+          {"value": 19, "label": "Danish"},
+          {"value": 20, "label": "Dutch"},
+          {"value": 21, "label": "Estonian"},
+          {"value": 22, "label": "Finnish"},
+          {"value": 23, "label": "Greek"},
+          {"value": 24, "label": "Hebrew"},
+          {"value": 25, "label": "Hindi"},
+          {"value": 26, "label": "Hungarian"},
+          {"value": 27, "label": "Latvian"},
+          {"value": 28, "label": "Lithuanian"},
+          {"value": 29, "label": "Norwegian"},
+          {"value": 30, "label": "Polish"},
+          {"value": 31, "label": "Romanian"},
+          {"value": 32, "label": "Serbian"},
+          {"value": 33, "label": "Slovak"},
+          {"value": 34, "label": "Slovenian"},
+          {"value": 35, "label": "Thai"},
+          {"value": 36, "label": "Ukrainian"},
+          {"value": 37, "label": "Vietnamese"},
+          {"value": 38, "label": "Persian"},
+          {"value": 39, "label": "Indonesian"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "CD",
+      "name": "Status Indicators",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "bitfield"}
+    },
+    {
+      "address": "CE",
+      "name": "Auxiliary Display Size",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "CF",
+      "name": "Auxiliary Display Data",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "table"
+      }
+    },
+    {
+      "address": "D0",
+      "name": "Output Selection",
+      "note": "Non-table in MCCS 2.x; table operation in MCCS 3.0.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "D2",
+      "name": "Asset Tag",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "table"}
+    },
+    {
+      "address": "D4",
+      "name": "Stereo Video Mode",
+      "format": {
+        "kind": "flags",
+        "empty": "No stereo mode indicated",
+        "labels": [
+          {"value": 1, "label": "Side-by-side interleaved"},
+          {"value": 2, "label": "4-way interleaved, buffer 1 (odd lines)"},
+          {"value": 4, "label": "4-way interleaved, buffer 0 (even lines)"},
+          {"value": 8, "label": "2-way interleaved, left eye first"},
+          {"value": 16, "label": "2-way interleaved, right eye first"},
+          {"value": 32, "label": "Field-sequential, left eye first"},
+          {"value": 64, "label": "Field-sequential, right eye first"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "D6",
+      "name": "Power Mode",
+      "note": "can turn the monitor off",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"}
+    },
+    {
+      "address": "D7",
+      "name": "Auxiliary Power Output",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [{"value": 1, "label": "Disabled"}, {"value": 2, "label": "Enabled"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "DA",
+      "name": "Scan Mode",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "Normal scan"},
+          {"value": 1, "label": "Underscan"},
+          {"value": 2, "label": "Overscan"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "DB",
+      "name": "Image Mode",
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 0, "label": "No effect"},
+          {"value": 1, "label": "Full"},
+          {"value": 2, "label": "Zoom"},
+          {"value": 3, "label": "Squeeze"},
+          {"value": 4, "label": "Variable"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "scalar"}
+    },
+    {
+      "address": "DC",
+      "name": "Display Mode",
+      "note": "values are vendor specific",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "DE",
+      "name": "Scratch Pad",
+      "note": "MCCS 2.2a scratch pad; MCCS 2.0 used the address for a write-only operation mode.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "DF",
+      "name": "VCP Version",
+      "format": {"kind": "version"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.ls27r350",
+    "match": [{"mfg": "SAM", "product_code": 4179, "family_ids": ["samsung.legacy"]}]
+  },
+  "model": "Samsung LS27R350",
+  "overrides": [
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 5, "label": "6500 K"},
+          {"value": 6, "label": "7500 K"},
+          {"value": 8, "label": "9300 K"},
+          {"value": 11, "label": "User 1"}
+        ]
+      },
+      "note": "MCCS color presets used by this model"
+    }
+  ]
+}

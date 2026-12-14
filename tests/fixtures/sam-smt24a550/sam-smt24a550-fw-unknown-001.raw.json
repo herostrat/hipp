@@ -1,0 +1,39 @@
+{
+  "monitor": {
+    "mfg": "SAM",
+    "product_code": 1973,
+    "firmware": "unknown"
+  },
+  "model_name": "SMT24A550",
+  "capabilities": "(prot(monitor)type(LCD)model(HD)mccs_ver(2.0)vcp(04 08 10 12 14(02 03 05 0A) B6 DF)mswhql(1))",
+  "complete": true,
+  "probe": false,
+  "advertised_only": true,
+  "readings": {
+    "10": {
+      "replies": [
+        "6E 88 02 00 10 00 00 64 00 00 C0 00"
+      ]
+    },
+    "12": {
+      "replies": [
+        "6E 88 02 00 12 00 00 64 00 32 F0 00"
+      ]
+    },
+    "14": {
+      "replies": [
+        "6E 88 02 00 14 00 00 0A 00 02 A8 00"
+      ]
+    },
+    "B6": {
+      "replies": [
+        "6E 88 02 00 B6 00 00 00 00 03 01 00"
+      ]
+    },
+    "DF": {
+      "replies": [
+        "6E 88 02 00 DF 00 00 00 02 00 69 00"
+      ]
+    }
+  }
+}

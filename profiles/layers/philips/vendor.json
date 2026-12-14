@@ -1,0 +1,246 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "philips", "match": [{"mfg": "PHL"}]},
+  "registers": [
+    {
+      "address": "A5",
+      "name": "PIP/PBP Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 256, "label": "PIP"},
+          {"value": 512, "label": "PBP1"},
+          {"value": 1024, "label": "PBP2"},
+          {"value": 2048, "label": "PBP3"}
+        ]
+      },
+      "note": "Valid modes depend on capability F7",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["only the modes allowed by caps F7 (unknown F7 -> 42 set)"]
+      }
+    },
+    {
+      "address": "DC",
+      "name": "SmartImage",
+      "excluded_values": [225, 226, 227, 228],
+      "note": "The last advertised DC value selects the E1–E4 table. Without capabilities, keep the value raw",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": [
+          "table E1/E2/E3/E4 chosen by the LAST value of caps DC(..) (default E1); that marker value is never written",
+          "only advertised values"
+        ]
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Resolution Notifier",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 2, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EC",
+      "name": "PIP Size / Position",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "Size",
+          "labels": [
+            {"value": 1, "label": "Small"},
+            {"value": 2, "label": "Medium"},
+            {"value": 3, "label": "Large"}
+          ]
+        },
+        "high": {
+          "name": "Position",
+          "labels": [
+            {"value": 1, "label": "Top Right"},
+            {"value": 2, "label": "Bottom Right"},
+            {"value": 3, "label": "Top Left"},
+            {"value": 4, "label": "Bottom Left"}
+          ]
+        }
+      },
+      "note": "low byte size 1 Small 2 Medium 3 Large; high byte position 1 top-right 2 bottom-right 3 top-left 4 bottom-left (GetPIPPBPInfo: byte0 -> Size, byte1 -> Location)",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only while A5 is PIP/PBP"]
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Input Auto Source",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F2",
+      "name": "Power LED",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [0, 4]
+      }
+    },
+    {
+      "address": "F6",
+      "name": "PIP/PBP Swap",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Swap"}]},
+      "access": {
+        "mode": "action",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["only while A5 is PIP/PBP"]
+      }
+    },
+    {
+      "address": "F7",
+      "name": "PIP/PBP Support Type",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 2, "label": "PBP1"},
+          {"value": 3, "label": "PBP1–2"},
+          {"value": 4, "label": "PBP1–3"},
+          {"value": 64, "label": "PIP"},
+          {"value": 66, "label": "PIP + PBP1"},
+          {"value": 67, "label": "PIP + PBP1–2"},
+          {"value": 68, "label": "PIP + PBP1–3"}
+        ]
+      },
+      "note": "Value comes from the capabilities string.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "F8",
+      "name": "HDR (Enum Only)",
+      "note": "Unused; access unknown.",
+      "access": {"mode": "unknown", "write_risk": "unknown", "data_kind": "unknown"}
+    }
+  ],
+  "overrides": [
+    {"address": "CC", "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}},
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "Native"},
+          {"value": 4, "label": "5000K"},
+          {"value": 5, "label": "6500K"},
+          {"value": 6, "label": "7500K"},
+          {"value": 7, "label": "8200K"},
+          {"value": 8, "label": "9300K"},
+          {"value": 10, "label": "11500K"},
+          {"value": 11, "label": "User1"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["16/18/1A gains apply to User1"]
+      }
+    },
+    {
+      "address": "60",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"},
+      "note": "Sub-window input occupies the high byte"
+    },
+    {
+      "address": "72",
+      "format": {
+        "kind": "numeric",
+        "scale": {"numerator": 1, "denominator": 100},
+        "offset": 1,
+        "valid_raw": [80, 100, 120, 140, 160]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "86",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "1:1"},
+          {"value": 2, "label": "4:3"},
+          {"value": 4, "label": "16:9"},
+          {"value": 8, "label": "Wide"},
+          {"value": 33, "label": "Movie1"},
+          {"value": 34, "label": "Movie2"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "A4",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "Hide"}, {"value": 65535, "label": "Show All Windows"}]
+      },
+      "access": {"mode": "action", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "Writes only 0xFFFF after every A5/60 change; enum member 0x88 is unused."
+    },
+    {
+      "address": "D6",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "On"},
+          {"value": 4, "label": "Off With Recovery"},
+          {"value": 5, "label": "Off"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "same values as AOC F8E1:6A"
+    },
+    {
+      "address": "0E",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["analog (VGA) input only"]
+      }
+    },
+    {
+      "address": "20",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["analog (VGA) input only"]
+      }
+    },
+    {
+      "address": "30",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["analog (VGA) input only"]
+      }
+    },
+    {
+      "address": "3E",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["analog (VGA) input only"]
+      }
+    }
+  ]
+}

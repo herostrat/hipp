@@ -1,0 +1,892 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "acer-projector-candidate",
+    "match": [
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?V6520$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?G550$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?H6531BD$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?P1655$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?X1627H$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?WVGA\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?SVGA\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?XGA\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?720P\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?WXGA\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?1080P\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?WUXGA\\ PJ$"
+      },
+      {
+        "mfg": "ACR",
+        "model_name_pattern": "(?i)^(?:Acer\\s+)?4K\\ PJ$"
+      }
+    ],
+    "product_line": "Acer projector candidate"
+  },
+  "registers": [
+    {
+      "address": "59",
+      "name": "6-axis Saturation R/Y/G/C/B/M (R)",
+      "note": "59 R, 5A Y, 5B G, 5C C, 5D B, 5E M",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "5A",
+      "name": "6-axis Saturation R/Y/G/C/B/M (Y)",
+      "note": "59 R, 5A Y, 5B G, 5C C, 5D B, 5E M",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "5B",
+      "name": "6-axis Saturation R/Y/G/C/B/M (G)",
+      "note": "59 R, 5A Y, 5B G, 5C C, 5D B, 5E M",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "5C",
+      "name": "6-axis Saturation R/Y/G/C/B/M (C)",
+      "note": "59 R, 5A Y, 5B G, 5C C, 5D B, 5E M",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "5D",
+      "name": "6-axis Saturation R/Y/G/C/B/M (B)",
+      "note": "59 R, 5A Y, 5B G, 5C C, 5D B, 5E M",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "5E",
+      "name": "6-axis Saturation R/Y/G/C/B/M (M)",
+      "note": "59 R, 5A Y, 5B G, 5C C, 5D B, 5E M",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "9B",
+      "name": "6-axis Hue R/Y/G/C/B/M (R)",
+      "note": "MCCS 6-axis hue codes",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "9C",
+      "name": "6-axis Hue R/Y/G/C/B/M (Y)",
+      "note": "MCCS 6-axis hue codes",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "9D",
+      "name": "6-axis Hue R/Y/G/C/B/M (G)",
+      "note": "MCCS 6-axis hue codes",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "9E",
+      "name": "6-axis Hue R/Y/G/C/B/M (C)",
+      "note": "MCCS 6-axis hue codes",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "9F",
+      "name": "6-axis Hue R/Y/G/C/B/M (B)",
+      "note": "MCCS 6-axis hue codes",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "A0",
+      "name": "6-axis Hue R/Y/G/C/B/M (M)",
+      "note": "MCCS 6-axis hue codes",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Display Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Standard"
+          },
+          {
+            "value": 1,
+            "label": "REC709"
+          },
+          {
+            "value": 2,
+            "label": "Movie"
+          },
+          {
+            "value": 3,
+            "label": "Game Dark"
+          },
+          {
+            "value": 4,
+            "label": "Game Bright"
+          },
+          {
+            "value": 5,
+            "label": "Football"
+          },
+          {
+            "value": 6,
+            "label": "User1"
+          },
+          {
+            "value": 7,
+            "label": "User2"
+          },
+          {
+            "value": 8,
+            "label": "User3"
+          },
+          {
+            "value": 9,
+            "label": "Dark Cinema"
+          },
+          {
+            "value": 10,
+            "label": "Game"
+          },
+          {
+            "value": 11,
+            "label": "Sports"
+          },
+          {
+            "value": 12,
+            "label": "Silent"
+          },
+          {
+            "value": 13,
+            "label": "User"
+          },
+          {
+            "value": 14,
+            "label": "Bright"
+          },
+          {
+            "value": 15,
+            "label": "Presentation"
+          },
+          {
+            "value": 16,
+            "label": "sRGB"
+          },
+          {
+            "value": 17,
+            "label": "EcoPro"
+          },
+          {
+            "value": 18,
+            "label": "Game Auto"
+          },
+          {
+            "value": 19,
+            "label": "Dark FPS"
+          },
+          {
+            "value": 20,
+            "label": "Bright FPS"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "offer only modes reported by EA",
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E1",
+      "name": "LumiSense",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 1,
+            "label": "Normal"
+          },
+          {
+            "value": 2,
+            "label": "Boost"
+          },
+          {
+            "value": 3,
+            "label": "DB"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Bluelight Shield",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 1,
+            "label": "Low"
+          },
+          {
+            "value": 2,
+            "label": "Medium"
+          },
+          {
+            "value": 3,
+            "label": "High"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Color Profile",
+      "note": "Values not named in",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Gamma",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "1.3"
+          },
+          {
+            "value": 1,
+            "label": "1.8"
+          },
+          {
+            "value": 2,
+            "label": "2.0"
+          },
+          {
+            "value": 3,
+            "label": "2.2"
+          },
+          {
+            "value": 4,
+            "label": "2.2 S-curve"
+          },
+          {
+            "value": 5,
+            "label": "2.2 BE1"
+          },
+          {
+            "value": 6,
+            "label": "2.2 BE2"
+          },
+          {
+            "value": 7,
+            "label": "2.2 WE"
+          },
+          {
+            "value": 8,
+            "label": "2.2 CE"
+          },
+          {
+            "value": 9,
+            "label": "2.4"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "offer only gammas reported by EB",
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E5",
+      "name": "ECO",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 1,
+            "label": "On"
+          },
+          {
+            "value": 2,
+            "label": "Pro"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Pro only when EF reports EcoPro",
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E6",
+      "name": "3D Function",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 1,
+            "label": "DLP-Link"
+          },
+          {
+            "value": 2,
+            "label": "VESA"
+          },
+          {
+            "value": 3,
+            "label": "DLP 3D 120"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E7",
+      "name": "3D Format",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Auto"
+          },
+          {
+            "value": 1,
+            "label": "Frame Packing"
+          },
+          {
+            "value": 2,
+            "label": "SBS Half"
+          },
+          {
+            "value": 3,
+            "label": "SBS Full"
+          },
+          {
+            "value": 4,
+            "label": "Top-Bottom"
+          },
+          {
+            "value": 5,
+            "label": "Frame Sequential"
+          },
+          {
+            "value": 6,
+            "label": "Field Sequential"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E8",
+      "name": "3D Invert",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "invert"
+          }
+        ]
+      },
+      "access": {
+        "mode": "action",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Source Input",
+      "note": "Values not named in",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Supported Display Modes",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Supported Gamma",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "EC",
+      "name": "Supported 3D Functions",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Supported Input Sources",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    },
+    {
+      "address": "EE",
+      "name": "Projector ID",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 2766,
+            "label": "Acer projector"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EF",
+      "name": "EcoPro Support",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden",
+        "conditions": [
+          "Projector map is only a candidate until EE returns 0x0ACE"
+        ]
+      }
+    }
+  ],
+  "models": [
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?V6520$"
+        }
+      ],
+      "metadata": {
+        "name": "V6520",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?G550$"
+        }
+      ],
+      "metadata": {
+        "name": "G550",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?H6531BD$"
+        }
+      ],
+      "metadata": {
+        "name": "H6531BD",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?P1655$"
+        }
+      ],
+      "metadata": {
+        "name": "P1655",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?X1627H$"
+        }
+      ],
+      "metadata": {
+        "name": "X1627H",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?WVGA\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "WVGA PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?SVGA\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "SVGA PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?XGA\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "XGA PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?720P\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "720P PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?WXGA\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "WXGA PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?1080P\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "1080P PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?WUXGA\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "WUXGA PJ",
+        "details": {}
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "ACR",
+          "model_name_pattern": "(?i)^(?:Acer\\s+)?4K\\ PJ$"
+        }
+      ],
+      "metadata": {
+        "name": "4K PJ",
+        "details": {}
+      }
+    }
+  ]
+}

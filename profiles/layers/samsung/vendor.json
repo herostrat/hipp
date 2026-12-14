@@ -1,0 +1,147 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "samsung", "match": [{"mfg": "SAM"}]},
+  "fallback_family_id": "samsung.unclassified",
+  "registers": [
+    {
+      "address": "01",
+      "name": "Unidentified Samsung control 01",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "02",
+      "name": "Unidentified Samsung control 02",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "03",
+      "name": "Unidentified Samsung control 03",
+      "access": {"mode": "unknown", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "07",
+      "name": "Possible six-axis color reset",
+      "access": {"mode": "write_only", "write_risk": "destructive", "data_kind": "unknown"}
+    },
+    {
+      "address": "0B",
+      "name": "Unidentified Samsung control 0B",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "60",
+      "name": "Input source",
+      "note": "Use a platform or exact model readback table. On non-LEMON Samsung monitors, vcp(60) values may differ from actual readback, which may itself differ from setter values",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "B0",
+      "name": "Possible settings store",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "C6",
+      "name": "Possible six-axis color reset",
+      "note": "Set VCP C6 and Samsung's private DDC/CI command C6 are separate operations",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "DB",
+      "name": "Image size",
+      "note": "Reported encodings differ by model",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "Display mode",
+      "note": "MagicBright and other Samsung models use incompatible value tables",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Unidentified Samsung control E7",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Unidentified Samsung control EB",
+      "note": "On LEMON this is a write-then-read selector that can return private information",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "EE",
+      "name": "Possible Samsung action",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Unidentified Samsung control FD",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "data_kind": "unknown",
+        "direct_read_blocked": true
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "14",
+      "note": "Non-LEMON Samsung models use MCCS values with Samsung OSD names: 02 Display native = Normal, low relative presets (03, 04, 05) = Warm, high ones (07-0A) = Cool, 0B User 1 = Custom. Model layers override only proven deviations (for example S22A100N: 0B = Normal); LEMON defines its own table",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

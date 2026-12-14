@@ -1,0 +1,24 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "samsung.legacy",
+    "match": [{"mfg": "SAM", "capabilities_exclude": "LEMON"}]
+  },
+  "registers": [
+    {
+      "address": "F3",
+      "name": "Possible response time",
+      "note": "Confirmed on individual models such as C49RG9x. Prefer an exact EDID product-code table",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Faster"},
+          {"value": 2, "label": "Fastest"}
+        ]
+      }
+    }
+  ]
+}

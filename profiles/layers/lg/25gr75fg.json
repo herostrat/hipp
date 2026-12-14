@@ -1,0 +1,24 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "lg.25gr75fg",
+    "match": [{"mfg": "GSM", "model_name_pattern": "(?i)^(?:LG\\s+)?25GR75FG$"}]
+  },
+  "overrides": [
+    {
+      "address": "F7",
+      "note": "Separate response-time table for 25GR75FG.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 128, "label": "Faster"},
+          {"value": 64, "label": "Fast"},
+          {"value": 32, "label": "Normal"}
+        ]
+      }
+    }
+  ]
+}

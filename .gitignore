@@ -1,0 +1,8 @@
+/target/
+/*.raw.json
+/*.expected.json
+/caps.txt
+*.log
+.env
+__pycache__/
+*.pyc

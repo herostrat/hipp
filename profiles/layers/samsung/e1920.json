@@ -1,0 +1,120 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.e1920",
+    "match": [{"mfg": "SAM", "product_code": 1699, "family_ids": ["samsung.syncmaster"]}]
+  },
+  "model": "Samsung SyncMaster E1920",
+  "registers": [
+    {
+      "address": "DB",
+      "name": "Image size",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Auto"}, {"value": 4, "label": "Wide"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "MagicBright",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "Game"},
+          {"value": 3, "label": "Cinema"},
+          {"value": 6, "label": "Custom"},
+          {"value": 240, "label": "Dynamic Contrast"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Color preset",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Custom"},
+          {"value": 1, "label": "Warm"},
+          {"value": 2, "label": "Cool"},
+          {"value": 3, "label": "Normal"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EC",
+      "name": "MagicAngle",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Lean back 1"},
+          {"value": 2, "label": "Lean back 2"},
+          {"value": 3, "label": "Standing"},
+          {"value": 4, "label": "Side"},
+          {"value": 5, "label": "Custom"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Gamma",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Mode 1"},
+          {"value": 1, "label": "Mode 2"},
+          {"value": 2, "label": "Mode 3"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F7",
+      "name": "Eco saving",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Low"},
+          {"value": 2, "label": "Middle"},
+          {"value": 3, "label": "High"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

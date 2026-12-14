@@ -1,0 +1,425 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "gigabyte-paged",
+    "match": [
+      {"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO27Q28G$"},
+      {"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO27Q24G$"},
+      {"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO32U24G$"},
+      {"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO27Q54G$"}
+    ]
+  },
+  "registers": [
+    {
+      "address": "E1",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: DDC version (read only)",
+          "Page 2: Crosshair color adapt / Night Vision v2 (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Aim Stabilizer (read write); 0x00 = off, 0x01 = on",
+          "Page 1: HUD switch (read write)"
+        ]
+      }
+    },
+    {
+      "address": "E3",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Black Equalizer (read write)", "Page 1: Capture H start (write only)"]
+      }
+    },
+    {
+      "address": "E4",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Super Resolution (read write)", "Page 1: Capture V start (write only)"]
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Overdrive (read write)", "Page 1: H size (write only)"]
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Picture mode (read write)", "Page 1: V size (write only)"]
+      }
+    },
+    {
+      "address": "E8",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Color Vibrance (read write)", "Page 1: Display H start (write only)"]
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Gamma (read write)", "Page 1: Display V start (write only)"]
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Color Temperature (read write)", "Page 1: Overlay transparency (read write)"]
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Refresh rate display (read write); 0x00 = off, 0x01 = on",
+          "Page 1: Map reset (write only)"
+        ]
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: FreeSync (read write); 0x00 = off, 0x01 = on",
+          "Page 1: AI sensor (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "EE",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Low Blue Light (read write)",
+          "Page 1: Adaptive light (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "EF",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Crosshair (read write)"]
+      }
+    },
+    {
+      "address": "F0",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Input (read write)", "Page 1: Adaptive light adjust (read write)"]
+      }
+    },
+    {
+      "address": "F1",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Eagle Eye (DDC v1/v2) (read write); 0x00 = off, 0x01 = on",
+          "Page 1: Privacy alert (DDC v1/v2) (read write)"
+        ]
+      }
+    },
+    {
+      "address": "F2",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: OSD display time (read write)",
+          "Page 1: Eye care reminder (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "F3",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: OSD transparency (read write)",
+          "Page 1: OLED care auto awake (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "F4",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Quick switch up (read write)",
+          "Page 1: OLED care auto awake adjust (read write)"
+        ]
+      }
+    },
+    {
+      "address": "F5",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": ["Page 0: Quick switch down (read write)", "Page 1: OLED care status (read only)"]
+      }
+    },
+    {
+      "address": "F6",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Quick switch left (read write)",
+          "Page 1: OLED pixel clean start (read write)"
+        ]
+      }
+    },
+    {
+      "address": "F7",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Quick switch right (read write)",
+          "Page 1: OLED static control (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Page select",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "page 0"},
+          {"value": 1, "label": "page 1"},
+          {"value": 2, "label": "page 2"}
+        ]
+      },
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "data_kind": "selector",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Gaming timer direction (read write); 0x00 = off, 0x01 = up, 0x02 = down",
+          "Page 1: OLED pixel shift (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Gaming timer pause/continue (read write); 0x00 = pause, 0x01 = continue",
+          "Page 1: OLED APL stabilize (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "FB",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Gaming timer (read write)",
+          "Page 1: OLED sub-logo dim (read write); 0x00 = off, 0x01 = on",
+          "Page 2: Eagle Eye (DDC v3) (read write); 0x00 = off, 0x01 = on"
+        ]
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Monitor Utility paged register",
+      "note": "Every page access requires an F8 selector write",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown",
+        "direct_read_blocked": true,
+        "conditions": [
+          "Page 0: Info location (read write); 0x00 = left top, 0x01 = left center, 0x02 = left bottom, 0x100 = right top, 0x101 = right center, 0x102 = right bottom",
+          "Page 1: OLED corner dim (read write); 0x00 = off, 0x01 = on",
+          "Page 2: Privacy alert (DDC v3) (read write)"
+        ]
+      }
+    }
+  ],
+  "models": [
+    {
+      "match": [{"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO27Q28G$"}],
+      "metadata": {"name": "FO27Q28G", "details": {"transport": "paged_ddc_ci"}}
+    },
+    {
+      "match": [{"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO27Q24G$"}],
+      "metadata": {"name": "FO27Q24G", "details": {"transport": "paged_ddc_ci"}}
+    },
+    {
+      "match": [{"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO32U24G$"}],
+      "metadata": {"name": "FO32U24G", "details": {"transport": "paged_ddc_ci"}}
+    },
+    {
+      "match": [{"mfg": "GBT", "model_name_pattern": "(?i)^(?:AORUS\\s+)?(?:ELITE\\s+)?FO27Q54G$"}],
+      "metadata": {"name": "FO27Q54G", "details": {"transport": "paged_ddc_ci"}}
+    }
+  ]
+}

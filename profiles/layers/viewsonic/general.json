@@ -1,0 +1,1956 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "viewsonic-general",
+    "match": [
+      {
+        "mfg": "VSC",
+        "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?(?:VG|VX|VA|TD16).+$"
+      },
+      {
+        "mfg": "VSC",
+        "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD2231$"
+      },
+      {
+        "mfg": "VSC",
+        "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD2431$"
+      }
+    ],
+    "product_line": "VG / VX / VA / TD16"
+  },
+  "registers": [
+    {
+      "address": "2B",
+      "name": "Power Indicator",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Unsupported"
+          },
+          {
+            "value": 1,
+            "label": "Off"
+          },
+          {
+            "value": 2,
+            "label": "On"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "33",
+      "name": "Video Signal Auto Detect",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Unsupported"
+          },
+          {
+            "value": 1,
+            "label": "Off"
+          },
+          {
+            "value": 2,
+            "label": "On"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "35",
+      "name": "Intelligent Sensing Information",
+      "note": "Intelligent Sensing (presence sensor) information",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "61",
+      "name": "Signal Source List",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "65",
+      "name": "Display Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "Mirror"
+          },
+          {
+            "value": 2,
+            "label": "Extend"
+          },
+          {
+            "value": 3,
+            "label": "Full Screen Mode"
+          },
+          {
+            "value": 4,
+            "label": "Dual Source Mode"
+          }
+        ]
+      },
+      "note": "display mode of the dual-input portable models",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "6A",
+      "name": "MIC NR Effect",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Unsupported"
+          },
+          {
+            "value": 1,
+            "label": "Off"
+          },
+          {
+            "value": 2,
+            "label": "On"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "A9",
+      "name": "Moving Picture Response Time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Unsupported"
+          },
+          {
+            "value": 1,
+            "label": "Off"
+          },
+          {
+            "value": 2,
+            "label": "On"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Black Stabilization",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "0"
+          },
+          {
+            "value": 1,
+            "label": "1"
+          },
+          {
+            "value": 2,
+            "label": "2"
+          },
+          {
+            "value": 3,
+            "label": "3"
+          },
+          {
+            "value": 4,
+            "label": "4"
+          },
+          {
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "value": 8,
+            "label": "8"
+          },
+          {
+            "value": 9,
+            "label": "9"
+          },
+          {
+            "value": 10,
+            "label": "10"
+          }
+        ]
+      },
+      "note": "Black Stabilization 0-10; hotkey step 2",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E1",
+      "name": "Advanced DCR",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Advanced DCR Off"
+          },
+          {
+            "value": 25,
+            "label": "Advanced DCR level 1"
+          },
+          {
+            "value": 50,
+            "label": "Advanced DCR level 2"
+          },
+          {
+            "value": 75,
+            "label": "Advanced DCR level 3"
+          },
+          {
+            "value": 100,
+            "label": "Advanced DCR level 4"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E2",
+      "name": "Blue Light Filter",
+      "note": "no value list: range 0 to the maximum the monitor returns for Get VCP E2; hotkey step 10",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E7",
+      "name": "HDR",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 1,
+            "label": "Display HDR"
+          },
+          {
+            "value": 2,
+            "label": "Cinematic HDR"
+          },
+          {
+            "value": 3,
+            "label": "Gameplay HDR"
+          },
+          {
+            "value": 4,
+            "label": "HDR10"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EC",
+      "name": "Battery Information",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Not in charging"
+          },
+          {
+            "value": 1,
+            "label": "In charging"
+          }
+        ]
+      },
+      "note": "battery (portable VG16 models)",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "not_applicable",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F5",
+      "name": "Energy Saving",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Unsupported"
+          },
+          {
+            "value": 1,
+            "label": "Energy Saving Off"
+          },
+          {
+            "value": 2,
+            "label": "Energy Saving On"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Audio Input",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "Type C1"
+          },
+          {
+            "value": 2,
+            "label": "Type C2"
+          }
+        ]
+      },
+      "note": "audio input of the USB-C models",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    }
+  ],
+  "models": [
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG1457$"
+        }
+      ],
+      "metadata": {
+        "name": "VG1457",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG1457",
+              "caps": "vcp(02 04 05 08 10 12 52 60(17 18 20) 61 62 65(01 02 03 04 05) C9 DC(00 34 35 36) DF E2 FA(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG1655$"
+        }
+      ],
+      "metadata": {
+        "name": "VG1655",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG1655",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(01 04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG1656$"
+        }
+      ],
+      "metadata": {
+        "name": "VG1656",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG1656",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 FF) 2B(01 02) 33(01 02) 41 42 52 60(17 18) 61 62 87 8D(01 02) AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) D6(01 02 03 04 05) DC(00 03 30 31 32 33 34 35 36 3E) DF E2 EC)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG1656N$"
+        }
+      ],
+      "metadata": {
+        "name": "VG1656N",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG1656N",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 FF) 2B(01 02) 41 42 52 60(17 1E 1F) 61 62 87 8D(01 02) AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) D6(01 02 03 04 05) DC(00 03 30 31 32 33 34 35 36 3E) DF E2 EC)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG1656\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG1656-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG1656-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 FF) 2B(01 02) 41 42 52 60(17 18) 61 62 87 8D(01 02) AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) D6(01 02 03 04 05) DC(00 03 30 31 32 33 34 35 36 3E) DF E2 EC)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2240$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2240",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2240",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2240\\-VSE$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2240-VSE",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2240-VSE",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2242$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2242",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2242",
+              "caps": "vcp(02 04 05 08 10 12 14(01 04 05 06 08 0B) 16 18 1A 20 21(01 02 03 04 05 06 07 08 09) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 30 31(01 02) 33(01 02) 52 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) C9 CA(01 02 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 05 34 35 36 3E) E3(00 01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2248$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2248",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2248",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2440$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2440",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2440",
+              "caps": "vcp(02 04 05 08 0B 0C 0E 10 12 14(01 04 05 06 08 0B) 16 18 1A 1E 20 2B(01 02) 30 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 11 0F) 61 62 87 8D(01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2440V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2440V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2440V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 2B(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 11 0F) 61 62 87 8D(01 02 03 04) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2440\\-1B$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2440-1B",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2440-1B",
+              "caps": "vcp(02 04 05 08 0B 0C 0E 10 12 14(01 04 05 06 08 0B) 16 18 1A 1E 20 2B(01 02) 30 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 11 0F) 61 62 87 8D(01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2441V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2441V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2441V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 60(11 0F 17) 61 62 87 8D(03 04 05 06) AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16 25) D6(01 04 05) DA(00 02) DC(00 03 05 34 35 36 3E) DF E1(00 19 32 4B 64) E3(00 01 02) ED(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2448$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2448",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2448",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2448A$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2448A",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2448A",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            },
+            {
+              "model": "VG2448a",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2448a\\-2$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2448a-2",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2448a-2",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2448a\\-2B$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2448a-2B",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2448a-2B",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2448\\-PF$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2448-PF",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2448-PF",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2448_H$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2448_H",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2448_H",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2452$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2452",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2452",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(11 0F 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2455$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2455",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2455",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2455\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2455-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2455-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC ED(01 02) EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2455_H$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2455_H",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2455_H",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2456$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2456",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2456",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 03) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2456a$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2456a",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2456a",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 03) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2456V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2456V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2456V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 69(01 02 03 04) 6A(01 02 03) 72(50 64 78 8C A0 B4) 79(01 02) 7A(01 02 03) 7B(01 02 03) 87 8D 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 03 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F1 F4(01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2457V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2457V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2457V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 03) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 72(50 64 78 8C A0 B4) 79(01 02) 7A(01 02 03) 7B(01 02 03) 87 8D 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 03 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) EA EB EC ED(01 02) EF(01 02) F1 F5(01 02 05 06) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2458$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2458",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2458",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(11 0F 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) F5(01 02 10 20) F7(00 3C 1E 2D))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2458V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2458V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2458V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05 06 07 08 09) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 03 04 05) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 6A(01 02) 72(50 64 78 8C A0 B4) 7D(01 02) 87 8D(01 02 03 04 05 06 07 08) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E0(00 01 02 03 04 05 06 07 08 09 0A) E1(00 19 32 4B 64) E3(00 01 02) ED(01 02) F4(01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG245$"
+        }
+      ],
+      "metadata": {
+        "name": "VG245",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG245",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2451$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2451",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2451",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 11 0F) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2451\\-PF$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2451-PF",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2451-PF",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 1E(01) 20 21(01 02 03 04 05 06 07 08 09) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 30 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 7D(01 02) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E0 E1(00 19 32 4B 64) E3(00 01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2740V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2740V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2740V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 2B(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 11 0F) 61 62 87 8D(01 02 04 08) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2741V$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2741V",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2741V",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 60(11 0F 17) 61 62 87 8D(03 04 05 06) AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16 25) D6(01 04 05) DA(00 02) DC(00 03 05 34 35 36 3E) DF E1(00 19 32 4B 64) E3(00 01 02) ED(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2741V\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2741V-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2741V-2K",
+              "caps": "vcp(01 02 03 07 0C E3 F3)vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 60(11 0F 17) 61 62 87 8D(03 04 05 06) AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DC(00 03 05 34 35 36 3E) DF E0(00 01 02 03 04 05 06 07 08 09 0A) E1(00 19 32 4B 64) E3(00 01 02) ED(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2748$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2748",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2748",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2748A$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2748A",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2748A",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            },
+            {
+              "model": "VG2748a",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2748a\\-2$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2748a-2",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2748a-2",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2748A\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2748A-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2748A-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 35 52 59 5A 5B 5C 5D 5E 60(01 0F 11) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) EA EB EC ED(01 02) EF(01 02) F4(01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2748N$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2748N",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2748N",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 20 21(01 02 03 04 05 06 07 08 09) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 30 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 0F 11 1E 1F) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 03 04) AB(01 02 03 04 05 06 07) C9 CA(01 02) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) E1(00 19 32 4B 64) E3(00 01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2751$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2751",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2751",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 11 0F) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2752\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2752-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2752-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(11 0F 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2755$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2755",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2755",
+              "caps": "vcp(02 04 05 06 08 0B 0C 0E 10 12 14(04 05 06 08 0B) 16 18 1A 1E 1F 20 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 3E 52 59 5A 5B 5C 5D 5E 60(01 0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2755\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2755-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2755-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC ED(01 02) EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2756\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2756-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2756-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 03) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F1 F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2756\\-4K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2756-4K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2756-4K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 12 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F1 F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2756V\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2756V-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2756V-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 69(01 02 03 04) 6A(01 02 03) 72(50 64 78 8C A0 B4) 79(01 02) 7A(01 02 03) 7B(01 02 03) 87 8D 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 03 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F1 F4(01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG275$"
+        }
+      ],
+      "metadata": {
+        "name": "VG275",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG275",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(01 0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC EF(01 02) F4(01 02))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2756a\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2756a-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2756a-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 03) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 80 81 82 3E) DF E1(00 19 32 4B 64) E2 E3(00 01 02) EA EB EC ED(01 02) EF(01 02) F1)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2757V\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2757V-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2757V-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 03 04 05) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 72(50 64 78 8C A0 B4) 79(01 02) 7A(01 02 03) 7B(01 02 03) 87 8D 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 03 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) EA EB EC ED(01 02) EF(01 02) F1 F5(01 02 05 06) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2758\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2758-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2758-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(11 0F 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E3(00 01 02) F5(01 02 10 20) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG2758V\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "VG2758V-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG2758V-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05 06 07 08 09) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 03 04 05) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 17) 61 62 6A(01 02) 72(50 64 78 8C A0 B4) 7D(01 02) 87 8D(01 02 03 04 05 06 07 08) 9B 9C 9D 9E 9F A0 AA(01 02 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E0(00 01 02 03 04 05 06 07 08 09 0A) E1(00 19 32 4B 64) E3(00 01 02) ED(01 02) F4(01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VX2429$"
+        }
+      ],
+      "metadata": {
+        "name": "VX2429",
+        "details": {
+          "profiles": [
+            {
+              "model": "VX2429",
+              "caps": "vcp(02 04 05 08 10 12 14(01 04 05 06 08 0b) 16 18 1a 21(01 02 03 04 05) 25(01 02 03) 2b(01 02) 31(01 02) 33(01 02) 52 61 87 a9(01 02)c9 ca(01 02) cc( 02 03 04 0a 05 09 0c 07 01 0d 16 06 0b 12 25) da(00 02) dc(00 03 30 32 33 34 35 3e) e1(00 19 32 4b 64) e2 e3(00 01 02) e7(00 04) f5(01 02) f7(00 1e 2d 3c 78) 60( 11 12 0f) 62 )"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VX2729$"
+        }
+      ],
+      "metadata": {
+        "name": "VX2729",
+        "details": {
+          "profiles": [
+            {
+              "model": "VX2729",
+              "caps": "vcp(02 04 05 08 10 12 14(01 04 05 06 08 0b) 16 18 1a 21(01 02 03 04 05) 25(01 02 03) 2b(01 02) 31(01 02) 33(01 02) 52 61 87 a9(01 02)c9 ca(01 02) cc( 02 03 04 0a 05 09 0c 07 01 0d 16 06 0b 12 25) da(00 02) dc(00 03 30 32 33 34 35 3e) e1(00 19 32 4b 64) e2 e3(00 01 02) e7(00 04) f5(01 02) f7(00 1e 2d 3c 78) 60( 11 12 0f) 62 )"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3419C\\-2$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3419C-2",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3419C-2",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 31(01 02) 33(01 02) 52 59 62 5A 5B 5C 5D 5E 60(11 0F 17) 61 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 02 03 04 05) DA(00 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E0(00 01 02 03 04 05 06 07 08 09 0a) E1(00 19 32 4b 64) E2 E3(00 01 02) E5(01 02 03) E7(00 04) ED(01 02) F4(01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3442CV$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3442CV",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3442CV",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05 06 07 08 09) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02 04) 31(01 02) 33(01 02) 52 59 5A 5B 5C 5D 5E 60(0F 11 12 17) 61 62 6A(01 02) 72(50 64 78 8C A0 B4) 7D(01 02) 87 8D(01 02 03 04 05 06 07 08) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02 06) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E0(00 01 02 03 04 05 06 07 08 09 0A) E1(00 19 32 4B 64) E3(00 01 02) ED(01 02) F4(01 02) F5(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3448$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3448",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3448",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B)16 18 1A 2B(00 01 02) 31(00 01 02) 33(00 01 02) 52 59 5A 5B 5C 5D 5E 60(11 12 0F 15) 61 62 6C 6E 70 72(50 64 78 8C A0 B4) 87 8D(00 01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E9(00 02) EB(00 01 02 03) F0(00 01) FD FF)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3457CV$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3457CV",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3457CV",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2F(01 02) 31(01 02) 33(01 02) 41 42 52 59 5A 5B 5C 5D 5E 60(11 12 0F 17) 61 62 72(50 64 78 8C A0 B4) 79(01 02) 7A(01 02 03) 7B(01 02 03) 87 8D(01 02 04 08) 9B 9C 9D 9E 9F A0 AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 02 03 04 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E3(00 01 02) EA EB EC F4(01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3456$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3456",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3456",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 2B(00 01 02) 31(00 01 02) 33(00 01 02) 52 59 5A 5B 5C 5D 5E 60(11 12 0F 17) 61 62 6C 6E 70 72(50 64 78 8C A0 B4) 87 8D(00 01) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E9(00 02) EB(00 01 02 03) F0(00 01) FD FF)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3456a$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3456a",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3456a",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 2B(00 01 02) 31(00 01 02) 33(00 01 02) 52 59 5A 5B 5C 5D 5E 60(11 12 0F 17) 62 61 6C 6E 70 72(50 64 78 8C A0 B4) 87 8D(00 01) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E9(00 02) EB(00 01 02 03) F0(00 01) FD FF)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3456C$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3456C",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3456C",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 0B) 16 18 1A 21(00 01 02 03 04 05) 23(00 01 02) 25(00 01 02 03) 27(00 01 02) 2B(00 01 02) 2D(00 01 02) 31(00 01 02) 33(00 01 02) 52 59 5A 5B 5C 5D 5E 60(11 12 0F 17) 62 72(50 64 78 8C A0 B4) 87 8D(00 01 02) 9B 9C 9D 9E 9F A0 AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 04 05) DA(00 02) DB(00 01 02 03) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E1(00 19 32 4B 64) E2 E3(00 01 02) ED(00 01 02) EF(00 01 02) F4(00 01 02) F5(00 01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VG3456CA$"
+        }
+      ],
+      "metadata": {
+        "name": "VG3456CA",
+        "details": {
+          "profiles": [
+            {
+              "model": "VG3456CA",
+              "caps": "vcp(02 04 05 08 10 12 14(04 05 06 08 0B) 16 18 1A 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 59  5A 5B 5C 5D 5E 60(11 12 0F 17) 61 62 72(50 64 78 8C A0 B4) 87 8D(01 02) 9B 9C 9D 9E 9F A0 AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 08) CC(01 02 03 04 05 06 07 09 0A 0B 0C 0D 12 16) D6(01 02 03 04 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E 80 81 82) DF E3(00 01 02) F4(01 02) F5(01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD1607$"
+        }
+      ],
+      "metadata": {
+        "name": "TD1607",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD1607",
+              "caps": "vcp(02 04 05 08 10 12 14(01 04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05 06 07 08 09) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 60(11 17) 61 62 7D(01 02) 7F(01 02) 87 8D(01 02) AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 02 05) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E) DF E1(00 19 32 4B 64) E2 E3(00 01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD1656\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "TD1656-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD1656-2K",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(04 05 06 08 FF) 2B(01 02) 41 42 52 60(17 18) 61 62 87 8D(01 02) AA(01 02 03 04) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) D6(01 02 03 04 05) DC(00 03 30 31 32 33 34 35 36 3E) DF E2 EC)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD1617A\\-2K$"
+        }
+      ],
+      "metadata": {
+        "name": "TD1617A-2K",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD1617A-2K",
+              "caps": "vcp(02 04 05 08 10 12 14(01 04 05 06 08 0B) 16 18 1A 21(01 02 03 04 05 06 07 08 09) 25(01 02 03) 27(01 02) 2B(01 02) 31(01 02) 33(01 02) 52 60(11 17) 61 62 8D(01 02)  87 AC AE B2 B6 C0 C6 C8 C9 CA(01 02) CC(01 02 03 04 05 06 09 12 14 0A 0B 0C 0D 1E 1F 23 25 26) D6(01 02 03 04 05)  DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E) DF E1(00 19 32 4B 64) E2 E3(00 01 02) F7(00 3C 1E 2D 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD2231$"
+        }
+      ],
+      "metadata": {
+        "name": "TD2231",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD2231",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 20 21(01 02 03 04 05 06 07 08 09) 25(01 02 03) 27(01 02) 2B(01 02) 30 31(01 02) 33(01 02) 52 60(01 0F 11) 61 62 7D(01 02) 7F(01 02) 87 8D(01 02) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 0A 0B 0C 0D 12 14 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E) DF E1(00 19 32 4B 64) E2 E3(00 01 02) E7(00 04) F0(00 01) F4(01 02) F7(00 1E 2D 3C 78))"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "VSC",
+          "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?TD2431$"
+        }
+      ],
+      "metadata": {
+        "name": "TD2431",
+        "details": {
+          "profiles": [
+            {
+              "model": "TD2431",
+              "caps": "vcp(02 04 05 08 0B 0C 10 12 14(01 04 05 06 08 0B) 16 18 1A 20 21(01 02 03 04 05 06 07 08 09) 23(01 02) 25(01 02 03) 27(01 02) 2B(01 02) 2D(01 02) 30 33(01 02) 52 60(01 11 0F) 61 62 6C 6E 70 7D(01 02) 7F(01 02) 87 8D(01 02) AC AE B2 B6 C0 C6 C8 C9 CA(01 02 04 05 06 07 08) CC(01 02 03 04 05 06 09 12 14 0A 0B 0C 0D 1E 1F 23 25 26) D6(01 04 05) DA(00 02) DB(01 02) DC(00 03 30 31 32 33 34 35 36 3E) DF E3(00 01 02) F4(01 02) F7(00 78 1E 2D 3C) FA(01 02))"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "04",
+      "access": {
+        "mode": "write_only",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 1,
+            "label": "sRGB"
+          },
+          {
+            "value": 2,
+            "label": "Panel Default"
+          },
+          {
+            "value": 4,
+            "label": "Warm"
+          },
+          {
+            "value": 5,
+            "label": "Native"
+          },
+          {
+            "value": 6,
+            "label": "Cool"
+          },
+          {
+            "value": 8,
+            "label": "Bluish"
+          },
+          {
+            "value": 11,
+            "label": "User"
+          },
+          {
+            "value": 12,
+            "label": "USER 2"
+          },
+          {
+            "value": 13,
+            "label": "USER 3"
+          },
+          {
+            "value": 17,
+            "label": "REC 709"
+          },
+          {
+            "value": 18,
+            "label": "DICOM SIM"
+          },
+          {
+            "value": 19,
+            "label": "DCI-P3"
+          },
+          {
+            "value": 21,
+            "label": "Color Calibration: CAL 1"
+          },
+          {
+            "value": 22,
+            "label": "Color Calibration: CAL 2"
+          },
+          {
+            "value": 23,
+            "label": "Color Calibration: CAL 3"
+          },
+          {
+            "value": 27,
+            "label": "D63"
+          },
+          {
+            "value": 28,
+            "label": "HDR"
+          },
+          {
+            "value": 29,
+            "label": "HDR_M"
+          },
+          {
+            "value": 30,
+            "label": "HDR_H"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      },
+      "note": "value list is the union; each model offers the subset in its capability string"
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "D-Sub 1"
+          },
+          {
+            "value": 15,
+            "label": "DisplayPort 1 (DisplayPort)"
+          },
+          {
+            "value": 17,
+            "label": "Digital Video (TMDS) 3 HDMI 1"
+          },
+          {
+            "value": 18,
+            "label": "Digital Video (TMDS) 3 HDMI 2"
+          },
+          {
+            "value": 21,
+            "label": "DisplayPort 4 (miniDP)"
+          },
+          {
+            "value": 23,
+            "label": "Type C1"
+          },
+          {
+            "value": 24,
+            "label": "Type C2"
+          },
+          {
+            "value": 32,
+            "label": "Type C1 + C2"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "8D",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 1,
+            "label": "Mute the audio"
+          },
+          {
+            "value": 2,
+            "label": "Un-Mute the audio"
+          },
+          {
+            "value": 3,
+            "label": "Mute the MIC and audio"
+          },
+          {
+            "value": 4,
+            "label": "Un-Mute the MIC and mute the audio"
+          },
+          {
+            "value": 5,
+            "label": "Mute the MIC and un-mute the audio"
+          },
+          {
+            "value": 6,
+            "label": "Un-Mute the MIC and un-mute the audio"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {
+            "value": 0,
+            "label": "Off"
+          },
+          {
+            "value": 3,
+            "label": "Movie"
+          },
+          {
+            "value": 5,
+            "label": "Game"
+          },
+          {
+            "value": 48,
+            "label": "Game: FPS1"
+          },
+          {
+            "value": 49,
+            "label": "Game: FPS2"
+          },
+          {
+            "value": 50,
+            "label": "Game: RTS"
+          },
+          {
+            "value": 51,
+            "label": "Game: MOBA"
+          },
+          {
+            "value": 52,
+            "label": "Web"
+          },
+          {
+            "value": 53,
+            "label": "Text"
+          },
+          {
+            "value": 54,
+            "label": "MAC"
+          },
+          {
+            "value": 55,
+            "label": "Designer: CAD/CAM"
+          },
+          {
+            "value": 56,
+            "label": "Designer: Animation"
+          },
+          {
+            "value": 57,
+            "label": "Designer: Video Edit"
+          },
+          {
+            "value": 58,
+            "label": "Retro"
+          },
+          {
+            "value": 59,
+            "label": "Photographer/Photo"
+          },
+          {
+            "value": 60,
+            "label": "Landscape"
+          },
+          {
+            "value": 61,
+            "label": "Portrait"
+          },
+          {
+            "value": 62,
+            "label": "Mono"
+          },
+          {
+            "value": 128,
+            "label": "Custom1"
+          },
+          {
+            "value": 129,
+            "label": "Custom2"
+          },
+          {
+            "value": 130,
+            "label": "Custom3"
+          }
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

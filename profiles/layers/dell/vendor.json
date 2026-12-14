@@ -1,0 +1,482 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "dell", "match": [{"mfg": "DEL"}]},
+  "registers": [
+    {
+      "address": "60",
+      "name": "Dell Input Source",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "unknown"},
+      "format": {
+        "kind": "enum",
+        "part": "low_byte",
+        "labels": [
+          {"value": 1, "label": "VGA1"},
+          {"value": 2, "label": "VGA2"},
+          {"value": 3, "label": "DVI1"},
+          {"value": 4, "label": "DVI2"},
+          {"value": 15, "label": "DP1"},
+          {"value": 16, "label": "mDP1"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 19, "label": "DP2"},
+          {"value": 20, "label": "mDP2"},
+          {"value": 21, "label": "HDMI3"},
+          {"value": 22, "label": "HDMI4"},
+          {"value": 23, "label": "DP3"},
+          {"value": 24, "label": "mDP3"},
+          {"value": 25, "label": "Thunderbolt1"},
+          {"value": 26, "label": "Thunderbolt2"},
+          {"value": 27, "label": "USB-C1"},
+          {"value": 28, "label": "USB-C2"},
+          {"value": 29, "label": "USB-C3"},
+          {"value": 30, "label": "USB-C4"},
+          {"value": 128, "label": "USB comm from USB-B port 1"},
+          {"value": 129, "label": "USB comm from USB-B port 2"},
+          {"value": 130, "label": "USB comm from USB-C1"},
+          {"value": 131, "label": "USB comm from USB-C2"},
+          {"value": 132, "label": "USB comm from USB-C3"},
+          {"value": 133, "label": "USB comm from USB-C4"}
+        ]
+      }
+    },
+    {
+      "address": "62",
+      "name": "Speaker Settings",
+      "note": "Packed status, enable and mute fields",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "66",
+      "name": "Ambient Light Sensor Bitfield",
+      "note": "bits1-0 auto brightness (2 on/1 off), bit4 auto color temp, bit5 sync primary, bits7-6 range",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["enables auto brightness only while HDR is off"]
+      }
+    },
+    {
+      "address": "69",
+      "name": "Audio Profile",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 32, "label": "Standard"},
+          {"value": 33, "label": "Voice"},
+          {"value": 34, "label": "Movie"},
+          {"value": 35, "label": "Game"},
+          {"value": 36, "label": "Music"},
+          {"value": 47, "label": "Custom"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "8D",
+      "name": "Microphone Mute",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 1, "label": "Mute"}, {"value": 2, "label": "Unmute"}],
+        "part": "low_byte"
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "DC",
+      "name": "Dell Preset (Base)",
+      "note": "Uses DC, F0 or 14 for presets; E2 reports a separate readback index",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"},
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 2, "label": "Multimedia"},
+          {"value": 3, "label": "Movie"},
+          {"value": 4, "label": "Nature"},
+          {"value": 5, "label": "Game / Game1"},
+          {"value": 6, "label": "Sport"}
+        ]
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Idle / Energy Bitfield",
+      "note": "Supported bits are model-dependent and advertised in capabilities",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "bitfield",
+        "conditions": ["only bits within the advertised mask (caps 03 or 0F)"]
+      }
+    },
+    {
+      "address": "E1",
+      "name": "Suspend Monitor",
+      "access": {"mode": "action", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "E2",
+      "name": "Active Preset Readback",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Standard"},
+          {"value": 1, "label": "Multimedia"},
+          {"value": 2, "label": "Movie"},
+          {"value": 3, "label": "Nature"},
+          {"value": 4, "label": "Game / Game1"},
+          {"value": 5, "label": "Sport"},
+          {"value": 6, "label": "Text"},
+          {"value": 7, "label": "Adobe RGB"},
+          {"value": 8, "label": "xvMode"},
+          {"value": 9, "label": "DICOM"},
+          {"value": 10, "label": "CAL1"},
+          {"value": 11, "label": "sRGB"},
+          {"value": 12, "label": "5000K"},
+          {"value": 13, "label": "5700K"},
+          {"value": 14, "label": "Warm"},
+          {"value": 15, "label": "6500K"},
+          {"value": 16, "label": "7500K"},
+          {"value": 17, "label": "9300K"},
+          {"value": 18, "label": "Cool"},
+          {"value": 19, "label": "10000K"},
+          {"value": 20, "label": "Custom Color"},
+          {"value": 21, "label": "CAL2"},
+          {"value": 22, "label": "CAL3"},
+          {"value": 24, "label": "Metro"},
+          {"value": 25, "label": "Paper"},
+          {"value": 26, "label": "Rec. 709"},
+          {"value": 27, "label": "DCI-P3"},
+          {"value": 28, "label": "Rec.2020"},
+          {"value": 29, "label": "ComfortView"},
+          {"value": 30, "label": "Game2"},
+          {"value": 31, "label": "Game3"},
+          {"value": 32, "label": "FPS"},
+          {"value": 33, "label": "RTS"},
+          {"value": 34, "label": "RPG"},
+          {"value": 35, "label": "Movie HDR"},
+          {"value": 36, "label": "Game HDR"},
+          {"value": 37, "label": "Standard HDR"},
+          {"value": 38, "label": "Vivid HDR"},
+          {"value": 39, "label": "Desktop"},
+          {"value": 40, "label": "Reference"},
+          {"value": 41, "label": "Multiscreen Match"},
+          {"value": 42, "label": "Adobe RGB 1 (D65)"},
+          {"value": 43, "label": "Adobe RGB 2 (D50)"},
+          {"value": 44, "label": "Custom 1"},
+          {"value": 45, "label": "Custom 2"},
+          {"value": 46, "label": "Custom 3"},
+          {"value": 47, "label": "Sports Game"},
+          {"value": 48, "label": "Custom Color HDR"},
+          {"value": 49, "label": "HDR Peak 1000"},
+          {"value": 58, "label": "DisplayHDR"},
+          {"value": 59, "label": "HDR10"},
+          {"value": 60, "label": "HLG"},
+          {"value": 61, "label": "Display P3"},
+          {"value": 62, "label": "Dark"},
+          {"value": 63, "label": "Game"},
+          {"value": 64, "label": "Bright"},
+          {"value": 65, "label": "HDR Preview"},
+          {"value": 127, "label": "Presets Disabled"}
+        ]
+      },
+      "note": "7F = presets disabled; write presets via DC/F0/14",
+      "access": {"mode": "status", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "E3",
+      "name": "Dark Stabilizer / SpectraView Engine",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "E4",
+      "name": "Uniformity Compensation",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "On / High"},
+          {"value": 2, "label": "Low"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "E5",
+      "name": "PIP/PBP Video Swap",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 61441, "label": "Swap main with sub-window 1"},
+          {"value": 61442, "label": "Swap main with sub-window 2"},
+          {"value": 61443, "label": "Swap main with sub-window 3"}
+        ]
+      },
+      "access": {
+        "mode": "action",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["effective only while E9 is a PIP/PBP mode"]
+      }
+    },
+    {
+      "address": "E7",
+      "name": "USB Upstream Association",
+      "note": "SwapUSB command moves the keyboard and mouse to the next USB upstream port",
+      "format": {"kind": "enum", "labels": [{"value": 65280, "label": "Switch to next USB upstream"}]},
+      "access": {"mode": "action", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "E8",
+      "name": "PIP/PBP Sub-Window Inputs",
+      "note": "Three five-bit sub-window input codes using Dell's VCP 60 input table",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {"mask": 31, "field": {"name": "Sub-window 1 input code"}},
+          {"mask": 992, "field": {"name": "Sub-window 2 input code"}},
+          {"mask": 31744, "field": {"name": "Sub-window 3 input code"}}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "bitfield",
+        "conditions": ["only while E9 is a PIP/PBP mode"]
+      }
+    },
+    {
+      "address": "E9",
+      "name": "PIP/PBP Mode",
+      "note": "PxPModeNames table. 0x01 and 0x02 are PIP toggle commands. Switching mode may briefly interrupt DDC/CI",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Toggle PIP size"},
+          {"value": 2, "label": "Toggle PIP position"},
+          {"value": 33, "label": "PIP Small"},
+          {"value": 34, "label": "PIP Large"},
+          {"value": 35, "label": "PBP 2H"},
+          {"value": 36, "label": "PBP 2H Fill"},
+          {"value": 37, "label": "PBP 2H 30/70"},
+          {"value": 38, "label": "PBP 2H 70/30"},
+          {"value": 39, "label": "PBP 2H 20/80"},
+          {"value": 40, "label": "PBP 2H 80/20"},
+          {"value": 41, "label": "PBP 2H 25/75"},
+          {"value": 42, "label": "PBP 2H 75/25"},
+          {"value": 43, "label": "PBP 2H 26/74"},
+          {"value": 44, "label": "PBP 2H 74/26"},
+          {"value": 45, "label": "PBP 2H 33/67"},
+          {"value": 46, "label": "PBP 2H 67/33"},
+          {"value": 47, "label": "PBP 2V"},
+          {"value": 49, "label": "PBP 3 Windows L1R2"},
+          {"value": 50, "label": "PBP 3 Windows L2R1"},
+          {"value": 51, "label": "PBP 3 Windows T1B2"},
+          {"value": 52, "label": "PBP 3 Columns"},
+          {"value": 53, "label": "PBP 3 Windows T2B1"},
+          {"value": 65, "label": "PBP Quad"},
+          {"value": 66, "label": "PBP 4 Columns"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "EA",
+      "name": "Dell Customize",
+      "note": "Multiplexed by selectors advertised in EA capabilities. No selector transactions are implemented",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "data_kind": "selector",
+        "conditions": [
+          "only selectors listed in the caps EA(..)",
+          "xx0E = function disabled in the current state (greyed)"
+        ],
+        "selectors": {
+          "F6": {
+            "name": "Dolby Vision",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 62976, "label": "Off"},
+                {"value": 62977, "label": "On"},
+                {"value": 62990, "label": "Disabled"}
+              ]
+            }
+          },
+          "F8": {
+            "name": "USB-C prioritisation / dual resolution",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 63488, "label": "High Resolution"},
+                {"value": 63489, "label": "High Data Speed"},
+                {"value": 63504, "label": "FHD"},
+                {"value": 63505, "label": "4K"}
+              ]
+            }
+          },
+          "FA": {
+            "name": "Privacy/presence",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 64000, "label": "Off"},
+                {"value": 64001, "label": "Level1"},
+                {"value": 64002, "label": "Level2"},
+                {"value": 64003, "label": "Level3"},
+                {"value": 64255, "label": "Always On"}
+              ]
+            }
+          },
+          "FE": {
+            "name": "Smart HDR",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 65024, "label": "Off"},
+                {"value": 65025, "label": "On"},
+                {"value": 65038, "label": "Disabled"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "EB",
+      "name": "Accessory Module Command",
+      "note": "Enum name only; no known read or write path.",
+      "access": {"mode": "unknown", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "EC",
+      "name": "Game Eye / Vision Engine",
+      "note": "Low nibble is active mode; high byte is support bitmask",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "unknown",
+        "conditions": ["only modes whose bit is set in the high byte"]
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Vision Engine Adjustment",
+      "note": "Enum name only; no known read or write path.",
+      "access": {"mode": "unknown", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "EE",
+      "name": "USB Uplink Ports",
+      "note": "One four-bit code per port",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "unknown"}
+    },
+    {
+      "address": "EF",
+      "name": "Multi-Monitor Sync",
+      "access": {"mode": "read_write", "write_risk": "unknown", "data_kind": "unknown"}
+    },
+    {
+      "address": "F0",
+      "name": "Dell Preset (Extended / HDR)",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "unknown"}
+    },
+    {
+      "address": "F1",
+      "name": "Feature Support Bits",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "F2",
+      "name": "Feature and Status Bits",
+      "note": "bit6 HDR, bit7 monitor busy, bit8 iMST",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "bitfield"}
+    },
+    {
+      "address": "F4",
+      "name": "Gaming Features",
+      "note": "Multiplexed by value range; supported values are model-dependent",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "selector",
+        "conditions": ["only advertised values", "Dolby query: write 4F, read 4E = active"]
+      }
+    },
+    {
+      "address": "F6",
+      "name": "Webcam Settings",
+      "note": "Multiplexed; only for models with a built-in camera",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "data_kind": "selector",
+        "selectors": {
+          "FC": {
+            "name": "Webcam state",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 64512, "label": "Enable"}, {"value": 64513, "label": "Disable"}]
+            }
+          },
+          "FD": {
+            "name": "Webcam blur",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 64768, "label": "Off"},
+                {"value": 64769, "label": "Portrait blur"},
+                {"value": 64770, "label": "Standard blur"}
+              ]
+            }
+          },
+          "FE": {
+            "name": "Background-blur settings",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "note": "Read-only two-step read (F6=FEFF) when capabilities list FE. Blur controls belong to USB webcams, not VCP."
+          }
+        }
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Dell Firmware Version",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "unknown"}
+    },
+    {
+      "address": "FE",
+      "name": "ISP Firmware Version",
+      "note": "firmware path; never write",
+      "access": {"mode": "read_only", "write_risk": "destructive", "data_kind": "unknown"}
+    }
+  ],
+  "overrides": [
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "Display Native"},
+          {"value": 3, "label": "4000K"},
+          {"value": 4, "label": "5000K"},
+          {"value": 5, "label": "6500K"},
+          {"value": 6, "label": "7500K"},
+          {"value": 7, "label": "8200K"},
+          {"value": 8, "label": "9300K"},
+          {"value": 9, "label": "10000K"},
+          {"value": 10, "label": "11500K"},
+          {"value": 11, "label": "5700K / Warm"},
+          {"value": 12, "label": "Custom Color 1"},
+          {"value": 13, "label": "Custom Color 2"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[package]
+name = "hipp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Read-only DDC/CI monitor register reader with a layered JSON register catalog"
+license = "MIT"
+readme = "README.md"
+keywords = ["ddc", "ddc-ci", "monitor", "mccs", "linux"]
+categories = ["command-line-utilities", "hardware-support"]
+include = [
+    "/src/**",
+    "/profiles/**",
+    "/docs/**",
+    "/tests/**",
+    "/build.rs",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/README.md",
+    "/LICENSE",
+]
+
+[dependencies]
+cap-fs-ext = "4"
+cap-std = "4"
+clap = { version = "4.5", features = ["derive"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

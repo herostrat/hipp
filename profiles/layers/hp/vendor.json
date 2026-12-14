@@ -1,0 +1,2889 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "hp", "match": [{"mfg": "HPN"}, {"mfg": "HWP"}]},
+  "read_advertisement": {"ranges": [[20, 20], [220, 220], [229, 231], [234, 234], [240, 240], [243, 243]]},
+  "registers": [
+    {
+      "address": "14",
+      "name": "Select Color Preset",
+      "note": "Includes 0E Reading, 0F Night and 12/13 DICOM; 11 is an enum collision.",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "ScpsRGB"},
+          {"value": 2, "label": "ScpDisplayNative"},
+          {"value": 3, "label": "ScpFourK"},
+          {"value": 4, "label": "ScpFiveK"},
+          {"value": 5, "label": "ScpSixFiveK"},
+          {"value": 8, "label": "ScpNineThreeK"},
+          {"value": 9, "label": "ScpTenK"},
+          {"value": 10, "label": "ScpElevenFiveK"},
+          {"value": 11, "label": "ScpFirstUser"},
+          {"value": 12, "label": "ScpSecondUser"},
+          {"value": 13, "label": "ScpThirdUser"},
+          {"value": 14, "label": "Reading"},
+          {"value": 15, "label": "TrNight"},
+          {"value": 17, "label": "TheftPinChangeFail"},
+          {"value": 18, "label": "TrDicom0"},
+          {"value": 19, "label": "TrDicom2"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "DC",
+      "name": "HP viewing mode selector",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "destructive",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Viewing modes",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "FullNative"},
+                {"value": 1, "label": "sRGBD65"},
+                {"value": 2, "label": "BT709D65"},
+                {"value": 3, "label": "AdobeRGBD65"},
+                {"value": 4, "label": "BT601"},
+                {"value": 5, "label": "P3D65"},
+                {"value": 6, "label": "BT2020"},
+                {"value": 7, "label": "EPD"},
+                {"value": 8, "label": "sRGBD50"},
+                {"value": 9, "label": "AdobeRGBD50"},
+                {"value": 10, "label": "DICOM"},
+                {"value": 11, "label": "SDRCustom1"},
+                {"value": 12, "label": "SDRCustom2"},
+                {"value": 13, "label": "SDRCustom3"},
+                {"value": 14, "label": "SDRCustom4"},
+                {"value": 15, "label": "SDRCustom5"},
+                {"value": 16, "label": "SDRLowBlueLight"},
+                {"value": 17, "label": "ReadingMode"},
+                {"value": 18, "label": "Night"},
+                {"value": 19, "label": "Warm"},
+                {"value": 20, "label": "Cool"},
+                {"value": 21, "label": "Neutral"},
+                {"value": 22, "label": "Standard"},
+                {"value": 23, "label": "Gaming"},
+                {"value": 24, "label": "Vivid"},
+                {"value": 25, "label": "Movie"},
+                {"value": 26, "label": "Cinema"},
+                {"value": 27, "label": "Multimedia"},
+                {"value": 28, "label": "Photo"},
+                {"value": 29, "label": "HPEnhance"},
+                {"value": 30, "label": "CustomRGB"},
+                {"value": 31, "label": "DesignforwebsRGBD65"},
+                {"value": 32, "label": "DesignforprintsRGBD50"},
+                {"value": 33, "label": "PhotographyP3D65"},
+                {"value": 34, "label": "HDvideoBT709"},
+                {"value": 42, "label": "GameRemasterMode"},
+                {"value": 43, "label": "ColorMatch"},
+                {"value": 44, "label": "ECO"},
+                {"value": 45, "label": "FPS"},
+                {"value": 46, "label": "RPG"},
+                {"value": 47, "label": "RTS"},
+                {"value": 48, "label": "PQHDR10"},
+                {"value": 49, "label": "HLG"},
+                {"value": 51, "label": "DisplayP3"},
+                {"value": 52, "label": "SRGB"},
+                {"value": 53, "label": "AdobeRGB"},
+                {"value": 54, "label": "BT709"},
+                {"value": 80, "label": "UserCalib1"},
+                {"value": 81, "label": "UserCalib2"},
+                {"value": 82, "label": "UserCalib3"},
+                {"value": 83, "label": "UserCalib4"},
+                {"value": 84, "label": "UserCalib5"},
+                {"value": 85, "label": "UserCalib6"},
+                {"value": 86, "label": "UserCalib7"},
+                {"value": 87, "label": "UserCalib8"},
+                {"value": 88, "label": "UserCalib9"},
+                {"value": 89, "label": "UserCalib10"},
+                {"value": 90, "label": "UserCalib11"},
+                {"value": 91, "label": "UserCalib12"},
+                {"value": 92, "label": "UserCalib13"},
+                {"value": 93, "label": "UserCalib14"},
+                {"value": 94, "label": "UserCalib15"},
+                {"value": 95, "label": "UserCalib16"}
+              ]
+            }
+          },
+          "06": {
+            "name": "Reset menu to unity values",
+            "access": "action",
+            "write_risk": "destructive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 1, "label": "RGBDownStreamResetMenuToUnityValues"}]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "E0",
+      "name": "HP subcode register E0",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Aspect Ratio",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "FillToSourceAspectRatio"},
+                {"value": 1, "label": "FillToScreenWidth"},
+                {"value": 2, "label": "FillToScreenHeight"},
+                {"value": 3, "label": "FillTo16By9"},
+                {"value": 4, "label": "Fillto1Point85By1"},
+                {"value": 5, "label": "FillTo2Point39By1"},
+                {"value": 6, "label": "FillTo4By3"},
+                {"value": 7, "label": "FillTo21By9"},
+                {"value": 8, "label": "FillTo32By9"},
+                {"value": 9, "label": "FillToTopAndSide"},
+                {"value": 11, "label": "PixelForPixel"},
+                {"value": 12, "label": "True2kPixelMapping"},
+                {"value": 13, "label": "FillToScreen"},
+                {"value": 14, "label": "FillTo3By4"}
+              ]
+            }
+          },
+          "01": {
+            "name": "True Pixel Scaling Current Setting Or",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "TruePixelScalingOff"},
+                {"value": 1, "label": "TruePixelScalingOn"}
+              ]
+            }
+          },
+          "02": {
+            "name": "Video Levels",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ForceLimitedRange"},
+                {"value": 1, "label": "ForceFullRange"},
+                {"value": 2, "label": "VideoLevelAuto"},
+                {"value": 3, "label": "ContentControlled"}
+              ]
+            }
+          },
+          "03": {
+            "name": "Display Port1 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "DisplayPort1Workstation1"},
+                {"value": 1, "label": "DisplayPort1Workstation2"},
+                {"value": 2, "label": "DisplayPort1Laptop"},
+                {"value": 3, "label": "DisplayPort1WindowsSystem"},
+                {"value": 4, "label": "DisplayPort1LinuxSystem"},
+                {"value": 5, "label": "DisplayPort1macOSSystem"},
+                {"value": 6, "label": "DisplayPort1Master"},
+                {"value": 7, "label": "DisplayPort1Playback"},
+                {"value": 8, "label": "DisplayPort1Client"},
+                {"value": 9, "label": "DisplayPort1UserCustom"}
+              ]
+            }
+          },
+          "04": {
+            "name": "Display Port2 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "DisplayPort1Workstation1"},
+                {"value": 1, "label": "DisplayPort1Workstation2"},
+                {"value": 2, "label": "DisplayPort1Laptop"},
+                {"value": 3, "label": "DisplayPort1WindowsSystem"},
+                {"value": 4, "label": "DisplayPort1LinuxSystem"},
+                {"value": 5, "label": "DisplayPort1macOSSystem"},
+                {"value": 6, "label": "DisplayPort1UserCustom"},
+                {"value": 7, "label": "DisplayPort1Master"},
+                {"value": 8, "label": "DisplayPort1Playback"},
+                {"value": 9, "label": "DisplayPort1Client"}
+              ]
+            }
+          },
+          "05": {
+            "name": "HDMI1 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HDMI1Workstation1"},
+                {"value": 1, "label": "HDMI1Workstation2"},
+                {"value": 2, "label": "HDMI1Laptop"},
+                {"value": 3, "label": "HDMI1WindowsSystem"},
+                {"value": 4, "label": "HDMI1LinuxSystem"},
+                {"value": 5, "label": "HDMI1macOSSystem"},
+                {"value": 6, "label": "HDMI1Master"},
+                {"value": 7, "label": "HDMI1Playback"},
+                {"value": 8, "label": "HDMI1Client"},
+                {"value": 9, "label": "HDMI1UserCustom"}
+              ]
+            }
+          },
+          "06": {
+            "name": "HDMI2 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HDMI2Workstation1"},
+                {"value": 2, "label": "HDMI2Laptop"},
+                {"value": 3, "label": "HDMI2WindowsSystem"},
+                {"value": 4, "label": "HDMI2LinuxSystem"},
+                {"value": 5, "label": "HDMI2macOSSystem"},
+                {"value": 6, "label": "HDMI2Master"},
+                {"value": 7, "label": "HDMI2Playback"},
+                {"value": 8, "label": "HDMI2Client"},
+                {"value": 9, "label": "HDMI2UserCustom"}
+              ]
+            }
+          },
+          "07": {
+            "name": "HDMI3 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HDMI3Workstation1"},
+                {"value": 1, "label": "HDMI3Workstation2"},
+                {"value": 2, "label": "HDMI3Laptop"},
+                {"value": 3, "label": "HDMI3WindowsSystem"},
+                {"value": 4, "label": "HDMI3LinuxSystem"},
+                {"value": 5, "label": "HDMI3macOSSystem"},
+                {"value": 6, "label": "HDMI3UserCustom"}
+              ]
+            }
+          },
+          "08": {
+            "name": "USBC1 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "USBC1Workstation1"},
+                {"value": 1, "label": "USBC1Workstation2"},
+                {"value": 2, "label": "USBC1Laptop"},
+                {"value": 3, "label": "USBC1WindowsSystem"},
+                {"value": 4, "label": "USBC1LinuxSystem"},
+                {"value": 5, "label": "USBC1macOSSystem"},
+                {"value": 6, "label": "USBC1AndroidDevice"},
+                {"value": 7, "label": "USBC1IOSDevice"},
+                {"value": 8, "label": "USBC1UserCustom"}
+              ]
+            }
+          },
+          "09": {
+            "name": "USBC2 Name",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "USBC2Workstation1"},
+                {"value": 1, "label": "USBC2Workstation2"},
+                {"value": 2, "label": "USBC2Laptop"},
+                {"value": 3, "label": "USBC2WindowsSystem"},
+                {"value": 4, "label": "USBC2LinuxSystem"},
+                {"value": 5, "label": "USBC2macOSSystem"},
+                {"value": 6, "label": "USBC2AndroidDevice"},
+                {"value": 7, "label": "USBC2IOSDevice"},
+                {"value": 8, "label": "USBC2UserCustom"}
+              ]
+            }
+          },
+          "0A": {
+            "name": "x",
+            "write_risk": "disruptive",
+            "note": "USB auto-detect labels; KVM Off/On also map to 0/1.",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "USBAutoDetect"},
+                {"value": 1, "label": "UseUSB1Only"},
+                {"value": 2, "label": "UseUSB2Only"},
+                {"value": 3, "label": "UseUSB3Only"},
+                {"value": 4, "label": "BindUSBPortstoSpecificInput"}
+              ]
+            }
+          },
+          "0B": {
+            "name": "USB1 Bind",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BindUSB1toDisplayPort1"},
+                {"value": 1, "label": "BindUSB1toDisplayPort2"},
+                {"value": 2, "label": "BindUSB1toHDMI1"},
+                {"value": 3, "label": "BindUSB1toHDMI2"},
+                {"value": 4, "label": "BindUSB1toHDMI3"},
+                {"value": 5, "label": "BindUSB1toUSBC1"},
+                {"value": 6, "label": "BindUSB1toUSBC2"}
+              ]
+            }
+          },
+          "0C": {
+            "name": "USB2 Bind",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BindUSB2toDisplayPort1"},
+                {"value": 1, "label": "BindUSB2toDisplayPort2"},
+                {"value": 2, "label": "BindUSB2toHDMI1"},
+                {"value": 3, "label": "BindUSB2toHDMI2"},
+                {"value": 4, "label": "BindUSB2toHDMI3"},
+                {"value": 5, "label": "BindUSB2toUSBC1"},
+                {"value": 6, "label": "BindUSB2toUSBC2"}
+              ]
+            }
+          },
+          "0D": {
+            "name": "USB3 Bind",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BindUSB3toDisplayPort1"},
+                {"value": 1, "label": "BindUSB3toDisplayPort2"},
+                {"value": 2, "label": "BindUSB3toHDMI1"},
+                {"value": 3, "label": "BindUSB3toHDMI2"},
+                {"value": 4, "label": "BindUSB3toHDMI3"},
+                {"value": 5, "label": "BindUSB3toUSBC1"},
+                {"value": 6, "label": "BindUSB3toUSBC2"},
+                {"value": 7, "label": "SwitchInputtoUSB1Binding"},
+                {"value": 8, "label": "SwitchInputtoUSB2Binding"},
+                {"value": 9, "label": "SwitchInputtoUSB3Binding"}
+              ]
+            }
+          },
+          "0E": {
+            "name": "Show Blue Channel",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 2, "label": "ShowBlueChannelOnly"},
+                {"value": 3, "label": "ShowBlueChannelOnlyOff"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "E1",
+      "name": "HP subcode register E1",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "destructive",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Local Dimming",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "LocalDimmingOff"},
+                {"value": 1, "label": "LocalDimmingOn"},
+                {"value": 2, "label": "ToggleLocalDimmingonoff"}
+              ]
+            }
+          },
+          "01": {
+            "name": "Variable Backlight Mode",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "VariableBacklightModeGaming"},
+                {"value": 1, "label": "VariableBacklightModeHybrid"},
+                {"value": 2, "label": "VariableBacklightModeDesktop"}
+              ]
+            }
+          },
+          "02": {
+            "name": "Multi Monitor Align",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MultiMonitorAlignOff"},
+                {"value": 1, "label": "MultiMonitorAlignOn"}
+              ]
+            }
+          },
+          "03": {
+            "name": "Multi Monitor Align Current Color Setting",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MultiMonitorAlignColorWhite"},
+                {"value": 1, "label": "MultiMonitorAlignColorRed"},
+                {"value": 2, "label": "MultiMonitorAlignColorGreen"},
+                {"value": 3, "label": "MultiMonitorAlignColorBlue"},
+                {"value": 4, "label": "MultiMonitorAlignColorYellow"},
+                {"value": 5, "label": "MultiMonitorAlignColorPurple"},
+                {"value": 6, "label": "MultiMonitorAlignColorLightBlue"},
+                {"value": 7, "label": "MultiMonitorAlignColorOrange"},
+                {"value": 8, "label": "MultiMonitorAlignColorBlack"}
+              ]
+            }
+          },
+          "04": {
+            "name": "DDCCI",
+            "write_risk": "destructive",
+            "note": "00 turns DDC/CI off (the host loses control until re-enabled on the OSD); 02-0C open OSD menus / switch inputs",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "DDCCIOff"},
+                {"value": 1, "label": "DDCCIOn"},
+                {"value": 2, "label": "DDCCIMagicOncommand"},
+                {"value": 3, "label": "OpenColormenu"},
+                {"value": 4, "label": "OpenBrightnessmenuinadjustmode"},
+                {"value": 5, "label": "OpenContrastmenuinadjustmode"},
+                {"value": 6, "label": "OpenInformationwindow"},
+                {"value": 7, "label": "SwitchtoNextInput"},
+                {"value": 8, "label": "SwitchtoNextACTIVEInput"},
+                {"value": 9, "label": "SwapPowerModes"},
+                {"value": 10, "label": "OpenVolumeAdjMenu"},
+                {"value": 11, "label": "OpenRegulatoryMenuWindow"},
+                {"value": 12, "label": "RegulatoryMenuWindowNextpage"}
+              ]
+            }
+          },
+          "05": {
+            "name": "Wireless Charging",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "WirelessChargingOff"},
+                {"value": 1, "label": "WirelessChargingOn"}
+              ]
+            }
+          },
+          "06": {
+            "name": "USB Hub",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "USBHubOff"}, {"value": 1, "label": "USBHubOn"}]
+            }
+          },
+          "07": {
+            "name": "Wireless Video",
+            "write_risk": "destructive",
+            "note": "02 reset / 03 recovery of the wireless video module",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "WirelessVideoOffDisable"},
+                {"value": 1, "label": "WirelessVideoOnEnable"},
+                {"value": 2, "label": "WirelessVideoReset"},
+                {"value": 3, "label": "WirelessVideoRecovery"}
+              ]
+            }
+          },
+          "08": {
+            "name": "USB Camera",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "USBCameraOffdisable"},
+                {"value": 1, "label": "USBCameraOnenable"}
+              ]
+            }
+          },
+          "09": {
+            "name": "Card Reader",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CardReaderOffdisable"},
+                {"value": 1, "label": "CardReaderOnenable"}
+              ]
+            }
+          },
+          "0B": {
+            "name": "Custom Logo Support",
+            "write_risk": "destructive",
+            "note": "custom boot logo upload path",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CustomLogoSupport"},
+                {"value": 1, "label": "CustomLogoAddress"}
+              ]
+            }
+          },
+          "0C": {
+            "name": "Power Delivery",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "PowerDeliveryOff"}, {"value": 1, "label": "PowerDeliveryOn"}]
+            }
+          },
+          "0D": {
+            "name": "Initiate Internal Speaker Self Test",
+            "format": {"kind": "raw"},
+            "write_risk": "disruptive"
+          },
+          "0E": {
+            "name": "Hot Plug Initiate",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HotPlugInitiateOff"},
+                {"value": 1, "label": "HotPlugInitiateOn"}
+              ]
+            }
+          },
+          "0F": {
+            "name": "Auto Sleep Mode",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SetAutoSleepModeOff"},
+                {"value": 1, "label": "SetAutoSleepModeOn"}
+              ]
+            }
+          },
+          "10": {
+            "name": "Power On Recall",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SetPowerOnRecallOff"},
+                {"value": 1, "label": "SetPowerOnRecallOn"}
+              ]
+            }
+          },
+          "11": {
+            "name": "PIPPBPQPIP",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "TurnPIPPBPQPIPOff"},
+                {"value": 1, "label": "TurnPIPPBPQPIPOn"}
+              ]
+            }
+          },
+          "12": {
+            "name": "Current PIP Pb P Mode",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SelectPIPModePIP"},
+                {"value": 1, "label": "SelectPIPModePBP"},
+                {"value": 2, "label": "SelectPIPModeQuadPIP"}
+              ]
+            }
+          },
+          "13": {
+            "name": "PIP Size",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "EnlargePIPSize"},
+                {"value": 1, "label": "ReducePIPSize"},
+                {"value": 2, "label": "PIPMaximumSize"},
+                {"value": 3, "label": "PIPMinimumSize"},
+                {"value": 4, "label": "PIPSizeDefaultvalue"},
+                {"value": 32, "label": "PIPSizeStep0"},
+                {"value": 33, "label": "PIPSizeStep1"},
+                {"value": 34, "label": "PIPSizeStep2"},
+                {"value": 35, "label": "PIPSizeStep3"},
+                {"value": 36, "label": "PIPSizeStep4"},
+                {"value": 37, "label": "PIPSizeStep5"},
+                {"value": 38, "label": "PIPSizeStep6"},
+                {"value": 39, "label": "PIPSizeStep7"}
+              ]
+            }
+          },
+          "14": {
+            "name": "PIP Position",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "PIPtopleftposition"},
+                {"value": 1, "label": "PIPtoprightposition"},
+                {"value": 2, "label": "PIPbottomleftposition"},
+                {"value": 3, "label": "PIPbottomrightposition"}
+              ]
+            }
+          },
+          "15": {"name": "Current Fine Tune PIP Horiz Position", "format": {"kind": "continuous"}},
+          "16": {"name": "Current Fine Tune PIP Vert Position", "format": {"kind": "continuous"}},
+          "17": {
+            "name": "Current PIP Primary Input Setting",
+            "format": {"kind": "raw"},
+            "write_risk": "disruptive"
+          },
+          "18": {
+            "name": "Current PIP Secondary Input Setting",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "TogglePIPPrimarySecondaryinputs"},
+                {"value": 1, "label": "ResetALLPIPsettingsPIPmenureset"},
+                {"value": 2, "label": "OpenPIPOSDmenu"}
+              ]
+            }
+          },
+          "19": {
+            "name": "Screen Conditioner",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SetScreenConditionerOff"},
+                {"value": 1, "label": "SetScreenConditionerOn"},
+                {"value": 2, "label": "StartScreenConditioner"},
+                {"value": 3, "label": "SelectImageCycleoption"},
+                {"value": 4, "label": "SelectImageSweepoption"},
+                {"value": 5, "label": "SelectFullWhiteoption"},
+                {"value": 6, "label": "SelectRandomizePixelsoption"},
+                {"value": 7, "label": "SetNoSignalActivationOff"},
+                {"value": 8, "label": "SetNoSignalActivationOn"},
+                {"value": 9, "label": "ResetScreenConditionermenu"}
+              ]
+            }
+          },
+          "1A": {
+            "name": "Daily Timer",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "SetDailyTimerOff"}, {"value": 1, "label": "SetDailyTimerOn"}]
+            }
+          },
+          "1B": {
+            "name": "Dark Screen Mode",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SetDarkScreenModeOff"},
+                {"value": 1, "label": "SetDarkScreenModeOn"}
+              ]
+            }
+          },
+          "1C": {"name": "Current Day Value", "format": {"kind": "continuous"}},
+          "1D": {"name": "Current Time Value HH", "format": {"kind": "continuous"}},
+          "1E": {"name": "Current Time Value MM", "format": {"kind": "continuous"}},
+          "1F": {"name": "Current Off Time HH", "format": {"kind": "continuous"}},
+          "21": {"name": "Current Off Time MM", "format": {"kind": "continuous"}},
+          "22": {
+            "name": "Screen Saver On Off",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "ScreenSaverOff"}, {"value": 1, "label": "ScreenSaverOn"}]
+            }
+          },
+          "23": {
+            "name": "Continue After Interrupt",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "ContinueAfterInterruptvalue"}],
+              "part": "low_byte"
+            }
+          },
+          "26": {
+            "name": "Gama Current",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Gammapanelnative"},
+                {"value": 1, "label": "Gamma18"},
+                {"value": 2, "label": "Gamma20"},
+                {"value": 3, "label": "Gamma22"},
+                {"value": 4, "label": "Gamma24"},
+                {"value": 5, "label": "GammaBT1886"},
+                {"value": 6, "label": "GammaST2086PQ"},
+                {"value": 7, "label": "Gamma2084PQclip"}
+              ]
+            }
+          },
+          "27": {
+            "name": "Reset",
+            "write_risk": "destructive",
+            "note": "menu resets incl. 0A MasterReset; FF closes OSD",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ResetGamingMenu"},
+                {"value": 1, "label": "ResetColorMenu"},
+                {"value": 2, "label": "ResetImageMenu"},
+                {"value": 3, "label": "ResetInputMenu"},
+                {"value": 4, "label": "ResetPowerMenu"},
+                {"value": 5, "label": "ResetMenuOSDMenu"},
+                {"value": 6, "label": "ResetAudioMenu"},
+                {"value": 7, "label": "ResetManagementMenu"},
+                {"value": 8, "label": "ResetUSBConfigurationMenu"},
+                {"value": 9, "label": "ResetBrightnessMenu"},
+                {"value": 10, "label": "MasterReset"},
+                {"value": 255, "label": "ExitMainMenuorAllMenus"}
+              ]
+            }
+          },
+          "28": {
+            "name": "HDR",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HDROff"},
+                {"value": 1, "label": "HDROn"},
+                {"value": 2, "label": "HDRAuto"},
+                {"value": 3, "label": "HDRAutoOn"},
+                {"value": 4, "label": "HDRAutoOff"}
+              ]
+            }
+          },
+          "29": {
+            "name": "Bluetooth",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BluetoothOffdisable"},
+                {"value": 1, "label": "BluetoothOnenable"}
+              ]
+            }
+          },
+          "2A": {
+            "name": "Bluetooth Pen",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BluetoothPenOffdisable"},
+                {"value": 1, "label": "BluetoothPenOnenable"}
+              ]
+            }
+          },
+          "2B": {
+            "name": "FW Auto Update",
+            "write_risk": "destructive",
+            "note": "firmware auto update",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "FWAutoUpdateOffdisable"},
+                {"value": 1, "label": "FWAutoUpdateOnenable"}
+              ]
+            }
+          },
+          "2C": {
+            "name": "RGB Gain Control",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "RGBGainAdjustDisabled"},
+                {"value": 1, "label": "RGBGainAdjustEnabled"}
+              ]
+            }
+          },
+          "2D": {
+            "name": "Audio Follows Video",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AudioFollowsVideoOffdisable"},
+                {"value": 1, "label": "AudioFollowsVideoOnenable"}
+              ]
+            }
+          },
+          "2E": {
+            "name": "PC Analog Audio",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "PCAnalogAudioOffdisable"},
+                {"value": 1, "label": "PCAnalogAudioOnenable"}
+              ]
+            }
+          },
+          "2F": {
+            "name": "RGB Bias Control",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "RGBBiasAdjustDisabled"},
+                {"value": 1, "label": "RGBBiasAdjustEnabled"}
+              ]
+            }
+          },
+          "30": {
+            "name": "DP Audio",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "DPAudioOffdisable"}, {"value": 1, "label": "DPAudioOnenable"}]
+            }
+          },
+          "31": {
+            "name": "HDMI Audio",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HDMIAudioOffdisable"},
+                {"value": 1, "label": "HDMIAudioOnenable"}
+              ]
+            }
+          },
+          "32": {
+            "name": "USBC Audio",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "USBCAudioOffdisable"},
+                {"value": 1, "label": "USBCAudioOnenable"}
+              ]
+            }
+          },
+          "33": {
+            "name": "Stereo",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "StereoOffdisable"}, {"value": 1, "label": "StereoOnenable"}]
+            }
+          },
+          "34": {
+            "name": "Bang Olufsen",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BangOlufsenOffdisable"},
+                {"value": 1, "label": "BangOlufsenOnenable"}
+              ]
+            }
+          },
+          "35": {
+            "name": "Display Port Mode",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "DisplayPort11"},
+                {"value": 1, "label": "DisplayPort12"},
+                {"value": 2, "label": "DisplayPort14"},
+                {"value": 3, "label": "DisplayPort20"},
+                {"value": 4, "label": "DisplayPort21"},
+                {"value": 15, "label": "DisplayPortModeAuto"}
+              ]
+            }
+          },
+          "36": {
+            "name": "Power Mode",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "PowerSaverMode"},
+                {"value": 1, "label": "PerformanceMode"},
+                {"value": 2, "label": "BalancedMode"},
+                {"value": 3, "label": "CustomMode"}
+              ]
+            }
+          },
+          "39": {
+            "name": "USBC Configuration",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "USB3840216060HzUSB20"},
+                {"value": 1, "label": "USB3840216030HzUSB30"},
+                {"value": 2, "label": "USB2560144060HzUSB20"},
+                {"value": 3, "label": "USB2560144060HzUSB30"},
+                {"value": 4, "label": "USB34401440100HzUSB20"},
+                {"value": 5, "label": "USB3440144060HzUSB30"},
+                {"value": 6, "label": "USB1920120060HzUSB20"},
+                {"value": 7, "label": "USB1920120060HzUSB30"},
+                {"value": 8, "label": "USBCVIDEOUSB20"},
+                {"value": 9, "label": "USBCVIDEOUSB30"},
+                {"value": 10, "label": "USB5120216060HzUSB20"},
+                {"value": 11, "label": "USB5120216060HzUSB30"},
+                {"value": 12, "label": "USB3840216060HzUSB30"},
+                {"value": 14, "label": "USBCVIDEOUSB32"},
+                {"value": 15, "label": "USBCAUTO"}
+              ]
+            }
+          },
+          "3A": {
+            "name": "Menu Size",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MenuSizeAuto"},
+                {"value": 1, "label": "MenuSizeNormal"},
+                {"value": 2, "label": "MenuSizeLarge"}
+              ]
+            }
+          },
+          "3B": {"name": "Menu Horizontal Position", "format": {"kind": "continuous"}},
+          "3C": {"name": "Menu Vertical Position", "format": {"kind": "continuous"}},
+          "3D": {
+            "name": "Menu Transparency",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Level1"},
+                {"value": 2, "label": "Level2"},
+                {"value": 3, "label": "Level3"},
+                {"value": 4, "label": "Level4"},
+                {"value": 5, "label": "Level5"},
+                {"value": 6, "label": "Level6"},
+                {"value": 7, "label": "Level7"}
+              ]
+            }
+          },
+          "3E": {"name": "Menu Timeout", "format": {"kind": "continuous"}},
+          "3F": {
+            "name": "Menu Rotation",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AutoRotationOff"},
+                {"value": 1, "label": "AutoRotationOn"},
+                {"value": 2, "label": "Landscape0"},
+                {"value": 3, "label": "Portrait90"},
+                {"value": 4, "label": "LandscapeFlipped180"},
+                {"value": 5, "label": "PortraitFlipped270"}
+              ]
+            }
+          },
+          "40": {
+            "name": "Monitor Status Window",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MonitorStatusOff"},
+                {"value": 1, "label": "Top"},
+                {"value": 2, "label": "Middle"},
+                {"value": 3, "label": "Bottom"}
+              ]
+            }
+          },
+          "41": {
+            "name": "OSD Messages Color Preset Change",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesColorPresetChangeOff"},
+                {"value": 1, "label": "OSDMessagesColorPresetChangeOn"}
+              ]
+            }
+          },
+          "42": {
+            "name": "OSD Messages Power On Logo",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesPowerOnLogoOff"},
+                {"value": 1, "label": "OSDMessagesPowerOnLogoOn"}
+              ]
+            }
+          },
+          "43": {
+            "name": "OSD Messages No Input Signal Warning",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesNoInputSignalWarningOff"},
+                {"value": 1, "label": "OSDMessagesNoInputSignalWarningOn"}
+              ]
+            }
+          },
+          "44": {
+            "name": "OSD Messages Power Mode Message",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesPowerModeMessageOff"},
+                {"value": 1, "label": "OSDMessagesPowerModeMessageOn"}
+              ]
+            }
+          },
+          "45": {
+            "name": "OSD Messages Power Mode Change",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesPowerModeChangeOff"},
+                {"value": 1, "label": "OSDMessagesPowerModeChangeOn"}
+              ]
+            }
+          },
+          "46": {
+            "name": "OSD Messages USB Host Detection",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesUSBHostDetectionOff"},
+                {"value": 1, "label": "OSDMessagesUSBHostDetectionOn"}
+              ]
+            }
+          },
+          "47": {
+            "name": "OSD Messages Confirm USB Host Switch",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesConfirmUSBHostSwitchOff"},
+                {"value": 1, "label": "OSDMessagesConfirmUSBHostSwitchOn"}
+              ]
+            }
+          },
+          "48": {
+            "name": "OSD Messages USB Host Selected",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesUSBHostSelectedOff"},
+                {"value": 1, "label": "OSDMessagesUSBHostSelectedOn"}
+              ]
+            }
+          },
+          "49": {
+            "name": "OSD Messages USBCMSOS Messages",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesUSBCMicrosoftOSMessagesOff"},
+                {"value": 1, "label": "OSDMessagesUSBCMicrosoftOSMessagesOn"}
+              ]
+            }
+          },
+          "4A": {
+            "name": "OSD Messages Confirm Change Message",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OSDMessagesConfirmChangeMessageOff"},
+                {"value": 1, "label": "OSDMessagesConfirmChangeMessageOn"}
+              ]
+            }
+          },
+          "4B": {
+            "name": "USB Host",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AutoUSBHostisOn"},
+                {"value": 1, "label": "AutoUSBHostisOff"},
+                {"value": 2, "label": "SettoUSBCHost"},
+                {"value": 3, "label": "SettoUSB30Host"}
+              ]
+            }
+          },
+          "4C": {
+            "name": "User Burninmode",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "UserBurninmodeOff"},
+                {"value": 1, "label": "UserBurningmodeOn"}
+              ]
+            }
+          },
+          "4D": {
+            "name": "Quick Brightness",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "QuickBrightnessmodeOff"},
+                {"value": 1, "label": "QuickBrightnessmodeOn"},
+                {"value": 2, "label": "ToggleQuickBrightnessmodeOnOff"},
+                {"value": 3, "label": "OpenBrightnessMenuinQuickAdjustMode"}
+              ]
+            }
+          },
+          "4E": {
+            "name": "Screen",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "FullScreenBlack"},
+                {"value": 1, "label": "FullScreen50Gray"},
+                {"value": 2, "label": "FullScreenWhite"},
+                {"value": 3, "label": "FullScreenRed"},
+                {"value": 4, "label": "FullScreenGreen"},
+                {"value": 5, "label": "FullScreenBlue"},
+                {"value": 6, "label": "FullFieldColorBars"},
+                {"value": 7, "label": "GrayscaleLinearRamp"},
+                {"value": 8, "label": "Checkerboard"}
+              ]
+            }
+          },
+          "4F": {
+            "name": "Anti Aliasing",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AntiAliasingOff"},
+                {"value": 1, "label": "AntiAliasingOn"},
+                {"value": 2, "label": "AntiAliasingLevel1"},
+                {"value": 3, "label": "AntiAliasingLevel2"},
+                {"value": 4, "label": "AntiAliasingLevel3"}
+              ]
+            }
+          },
+          "50": {
+            "name": "Color Blind Mode",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ColorBlindOff"},
+                {"value": 1, "label": "Protanopia"},
+                {"value": 2, "label": "Deuteranopia"},
+                {"value": 3, "label": "Tritanopia"}
+              ]
+            }
+          },
+          "51": {
+            "name": "Input Switch Time",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "InputSwitchTwentySeconds"},
+                {"value": 1, "label": "InputSwitchFifteenSeconds"},
+                {"value": 2, "label": "InputSwitchTenSeconds"},
+                {"value": 3, "label": "InputSwitchFiveSeconds"},
+                {"value": 4, "label": "InputSwitchThreeSeconds"}
+              ]
+            }
+          },
+          "52": {
+            "name": "Swift Pairing",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SwiftPairingModeOff"},
+                {"value": 1, "label": "StartSwiftPairingOn"}
+              ]
+            }
+          },
+          "53": {
+            "name": "Brightness Quick Full",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BrightnessQuickFullOff"},
+                {"value": 1, "label": "BrightnessQuickFullOn"},
+                {"value": 2, "label": "ToggleBrightnessQuickFullOnOff"}
+              ]
+            }
+          },
+          "54": {
+            "name": "Brightness Quick Restore",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BrightnessQuickRestoreOff"},
+                {"value": 1, "label": "BrightnessQuickRestoreOn"},
+                {"value": 2, "label": "ToggleBrightnessQuickRestoreOnOff"}
+              ]
+            }
+          },
+          "55": {"name": "Configure Quick Adjust", "format": {"kind": "continuous"}},
+          "5B": {
+            "name": "Device Bridge File Transfer",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "DeviceBridgeFileTransferOff"},
+                {"value": 1, "label": "DeviceBridgeFileTransferOn"}
+              ]
+            }
+          },
+          "6B": {
+            "name": "Audio Preset",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MusicAudioPreset"},
+                {"value": 1, "label": "MovieAudioPreset"},
+                {"value": 2, "label": "VoiceAudioPreset"},
+                {"value": 6, "label": "MediaAudioPreset"},
+                {"value": 7, "label": "HyperXGamingAudioPreset"},
+                {"value": 8, "label": "CustomAudioPreset"},
+                {"value": 9, "label": "DTSMusicAudioPreset"},
+                {"value": 10, "label": "DTSVideoAudioPreset"}
+              ]
+            }
+          },
+          "6C": {
+            "name": "Microphone Noise Cancellation",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MicrophoneNoiseCancellationOff"},
+                {"value": 1, "label": "MicrophoneNoiseCancellationOn"}
+              ]
+            }
+          },
+          "6E": {
+            "name": "Audio Dsp Mfr",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "AudioSynaptec"}, {"value": 1, "label": "AudioRealtek"}]
+            }
+          },
+          "73": {
+            "name": "Audio Menu",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AudioMenuDisabled"},
+                {"value": 1, "label": "AudioMenuEnabled"}
+              ]
+            }
+          },
+          "75": {
+            "name": "IT Device Bridge File Transfer",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ITDeviceBridgeFileTransferOff"},
+                {"value": 1, "label": "ITDeviceBridgeFileTransferOn"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "E2",
+      "name": "HP subcode register E2",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Zone1",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone1CurrentStatusOff"},
+                {"value": 1, "label": "Zone1CurrentStatusOn"},
+                {"value": 2, "label": "Zone1HotKeyToggleOnOff"},
+                {"value": 3, "label": "ResetAllZoneLightingMenus"},
+                {"value": 4, "label": "ResetZone1LightingMenu"}
+              ]
+            }
+          },
+          "01": {
+            "name": "Color Cycle",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "ColorCycleOff"}, {"value": 1, "label": "ColorCycleOn"}]
+            }
+          },
+          "02": {
+            "name": "Screen Glow",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "ScreenGlowOff"}, {"value": 1, "label": "ScreenGlowOn"}]
+            }
+          },
+          "03": {
+            "name": "Breathing",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "BreathingOff"}, {"value": 1, "label": "BreathingOn"}],
+              "part": "low_byte"
+            }
+          },
+          "04": {
+            "name": "Breathing Speed",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BreathingSpeedSlow"},
+                {"value": 1, "label": "BreathingSpeedMedium"},
+                {"value": 2, "label": "BreathingSpeedFast"}
+              ]
+            }
+          },
+          "05": {
+            "name": "Task Light",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "TaskLightOff"}, {"value": 1, "label": "TaskLightOn"}],
+              "part": "low_byte"
+            }
+          },
+          "06": {
+            "name": "Static Menu Current Color",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "StaticMenuWhite"},
+                {"value": 1, "label": "StaticMenuRed"},
+                {"value": 2, "label": "StaticMenuGreen"},
+                {"value": 3, "label": "StaticMenuBlue"},
+                {"value": 4, "label": "StaticMenuYellow"},
+                {"value": 5, "label": "StaticMenuPurple"},
+                {"value": 6, "label": "StaticMenuLightBlue"},
+                {"value": 7, "label": "StaticMenuOrange"},
+                {"value": 8, "label": "StaticMenuCustom"},
+                {"value": 9, "label": "StaticMenuBlack"}
+              ]
+            }
+          },
+          "07": {
+            "name": "Random Menu Current Time",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "RandomMenuTenSeconds"},
+                {"value": 1, "label": "RandomMenuThirtySeconds"},
+                {"value": 2, "label": "RandomMenuOneMinute"},
+                {"value": 3, "label": "RandomMenuFiveMinutes"},
+                {"value": 4, "label": "RandomMenuTenMinutes"},
+                {"value": 5, "label": "RandomMenuTwentyMinutes"},
+                {"value": 6, "label": "RandomMenuThirtyMinutes"},
+                {"value": 7, "label": "RandomMenuFortyFiveMinutes"},
+                {"value": 8, "label": "RandomMenuOneHour"},
+                {"value": 9, "label": "RandomMenuTwoHours"},
+                {"value": 10, "label": "RandomMenuThreeHours"},
+                {"value": 11, "label": "RandomMenuFourHours"},
+                {"value": 12, "label": "RandomMenuOneSecond"},
+                {"value": 14, "label": "RandomMenuFiveSecond"},
+                {"value": 15, "label": "RandomMenuFortyFiveSecond"}
+              ]
+            }
+          },
+          "08": {
+            "name": "Current LED Brightness",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "StepOne"},
+                {"value": 2, "label": "StepTwo"},
+                {"value": 3, "label": "StepThree"},
+                {"value": 4, "label": "StepFour"},
+                {"value": 5, "label": "StepFive"},
+                {"value": 6, "label": "StepSix"},
+                {"value": 7, "label": "StepSeven"},
+                {"value": 8, "label": "StepEight"},
+                {"value": 9, "label": "StepNine"},
+                {"value": 10, "label": "StepTen"}
+              ]
+            }
+          },
+          "09": {"name": "LED Red Gain", "format": {"kind": "continuous"}},
+          "0A": {"name": "LED Green Gain", "format": {"kind": "continuous"}},
+          "0B": {"name": "LED Blue Gain", "format": {"kind": "continuous"}},
+          "0C": {
+            "name": "Applyto All Zones",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ApplytoAllZonesOff"},
+                {"value": 1, "label": "ApplytoAllZonesOn"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "E3",
+      "name": "HP subcode register E3",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Zone2",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2CurrentStatusOff"},
+                {"value": 1, "label": "Zone2CurrentStatusOn"},
+                {"value": 2, "label": "Zone2HotKeyToggleOnOff"},
+                {"value": 3, "label": "ResetZone2LightingMenu"}
+              ]
+            }
+          },
+          "01": {
+            "name": "Zone2 Color Cycle",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2ColorCycleOff"},
+                {"value": 1, "label": "Zone2ColorCycleOn"}
+              ]
+            }
+          },
+          "02": {
+            "name": "Zone2 Screen Glow",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2ScreenGlowOff"},
+                {"value": 1, "label": "Zone2ScreenGlowO"}
+              ]
+            }
+          },
+          "03": {
+            "name": "Zone2 Breathing",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2BreathingOff"},
+                {"value": 1, "label": "Zone2BreathingOn"}
+              ]
+            }
+          },
+          "04": {
+            "name": "Zone2 Breathing Speed",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2BreathingSpeedSlow"},
+                {"value": 1, "label": "Zone2BreathingSpeedMedium"},
+                {"value": 2, "label": "Zone2BreathingSpeedFast"}
+              ]
+            }
+          },
+          "05": {
+            "name": "Zone2 Task Light",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2TaskLightOff"},
+                {"value": 1, "label": "Zone2TaskLightOn"}
+              ]
+            }
+          },
+          "06": {
+            "name": "Zone2 Static Menu Current Color",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2White"},
+                {"value": 1, "label": "Zone2Red"},
+                {"value": 2, "label": "Zone2Green"},
+                {"value": 3, "label": "Zone2Blue"},
+                {"value": 4, "label": "Zone2Yellow"},
+                {"value": 5, "label": "Zone2Purple"},
+                {"value": 6, "label": "Zone2HPBlue"},
+                {"value": 7, "label": "Zone2Orange"},
+                {"value": 8, "label": "Zone2Custom"},
+                {"value": 9, "label": "Zone2Black"}
+              ]
+            }
+          },
+          "07": {
+            "name": "Zone2 Random Menu Current Time",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2TenSeconds"},
+                {"value": 1, "label": "Zone2ThirtySeconds"},
+                {"value": 2, "label": "Zone2OneMinute"},
+                {"value": 3, "label": "Zone2FiveMinutes"},
+                {"value": 4, "label": "Zone2TenMinutes"},
+                {"value": 5, "label": "Zone2TwentyMinutes"},
+                {"value": 6, "label": "Zone2ThirtyMinutes"},
+                {"value": 7, "label": "Zone2FortyFiveMinutes"},
+                {"value": 8, "label": "Zone2OneHour"},
+                {"value": 9, "label": "Zone2TwoHours"},
+                {"value": 10, "label": "Zone2ThreeHours"},
+                {"value": 11, "label": "Zone2FourHours"}
+              ]
+            }
+          },
+          "08": {
+            "name": "Zone2 Current LED Brightness",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Zone2LEDBrightnessOff"},
+                {"value": 1, "label": "Zone2StepOne"},
+                {"value": 2, "label": "Zone2StepTwo"},
+                {"value": 3, "label": "Zone2StepThree"},
+                {"value": 4, "label": "Zone2StepFour"},
+                {"value": 5, "label": "Zone2StepFive"},
+                {"value": 6, "label": "Zone2StepSix"},
+                {"value": 7, "label": "Zone2StepSeven"},
+                {"value": 8, "label": "Zone2StepEight"},
+                {"value": 9, "label": "Zone2StepNine"},
+                {"value": 10, "label": "Zone2StepTen"}
+              ]
+            }
+          },
+          "09": {"name": "Zone2 LED Red Gain", "format": {"kind": "continuous"}},
+          "0A": {"name": "Zone2 LED Green Gain", "format": {"kind": "continuous"}},
+          "0B": {"name": "Zone2 LED Blue Gain", "format": {"kind": "continuous"}},
+          "0C": {
+            "name": "Copy Zone1",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "CopyZone1Off"}, {"value": 1, "label": "CopyZone1On"}],
+              "part": "low_byte"
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "E5",
+      "name": "Color Gamut",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Full"},
+          {"value": 1, "label": "sRGBD65"},
+          {"value": 2, "label": "Rec709BT709"},
+          {"value": 3, "label": "AdobeRGBD65"},
+          {"value": 4, "label": "Rec601"},
+          {"value": 5, "label": "DCIP3"},
+          {"value": 6, "label": "Custom1"},
+          {"value": 7, "label": "Custom2"},
+          {"value": 8, "label": "Custom3"},
+          {"value": 9, "label": "Custom4"},
+          {"value": 10, "label": "Custom5"},
+          {"value": 11, "label": "Custom6"},
+          {"value": 12, "label": "Custom7"},
+          {"value": 14, "label": "DCIM"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E6",
+      "name": "Input Auto Switch",
+      "note": "may switch the active input",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "AutoInputSwitchOff"}, {"value": 1, "label": "AutoInputSwitchOn"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E7",
+      "name": "Hot Plug Detection",
+      "note": "00 low power, 01 always active",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "LowPower"}, {"value": 1, "label": "AlwaysActive"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "E8",
+      "name": "HP subcode register E8",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Sleep Timer",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "SetSleepTimerOff"},
+                {"value": 2, "label": "SetSleepTimerOn"},
+                {"value": 3, "label": "InitiateSleepNowfunction"}
+              ]
+            }
+          },
+          "01": {
+            "name": "Sleep Timer Current Time HH Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "02": {
+            "name": "Sleep Timer Current Time MM Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "03": {"name": "Sleep Time HH Value", "format": {"kind": "continuous"}, "write_risk": "disruptive"},
+          "04": {"name": "Sleep Time MM Value", "format": {"kind": "continuous"}, "write_risk": "disruptive"},
+          "05": {
+            "name": "Sleep Timer ON Time HH Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "06": {
+            "name": "Sleep Timer ON Time MM Value",
+            "write_risk": "disruptive",
+            "note": "Writing 0xFF resets all sleep-timer functions.",
+            "format": {"kind": "continuous"}
+          },
+          "07": {
+            "name": "Power Off Timer",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "SetPowerOffTimerOff"},
+                {"value": 2, "label": "SetPowerOffTimerOn"}
+              ]
+            }
+          },
+          "08": {
+            "name": "Power Off Timer Current Time HH Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "09": {
+            "name": "Power Off Timer Current Time MM Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "0A": {
+            "name": "Power Off Time HH Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "0B": {
+            "name": "Power Off Time MM Value",
+            "format": {"kind": "continuous"},
+            "write_risk": "disruptive"
+          },
+          "11": {
+            "name": "Days Of The Week Sunday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "SundayOff"}, {"value": 1, "label": "SundayOn"}]
+            }
+          },
+          "12": {
+            "name": "Days Of The Week Monday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "MondayOff"}, {"value": 1, "label": "MondayOn"}]
+            }
+          },
+          "13": {
+            "name": "Days Of The Week Tuesday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "TuesdayOff"}, {"value": 1, "label": "TuesdayOn"}]
+            }
+          },
+          "14": {
+            "name": "Days Of The Week Wednesday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "WednesdayOff"}, {"value": 1, "label": "WednesdayOn"}]
+            }
+          },
+          "15": {
+            "name": "Days Of The Week Thursday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "ThursdayOff"}, {"value": 1, "label": "ThursdayOn"}]
+            }
+          },
+          "16": {
+            "name": "Days Of The Week Friday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "FridayOff"}, {"value": 1, "label": "FridayOn"}]
+            }
+          },
+          "17": {
+            "name": "Days Of The Week Saturday",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "SaturdayOff"}, {"value": 1, "label": "UserCalibDisabled"}]
+            }
+          },
+          "18": {
+            "name": "Power Button",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "PowerButtonDisabled"},
+                {"value": 1, "label": "PowerButtonEnabled"}
+              ]
+            }
+          },
+          "1E": {
+            "name": "TTS",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "TTSOff"}, {"value": 1, "label": "TTSOn"}],
+              "part": "low_byte"
+            }
+          },
+          "2F": {
+            "name": "DTX Virtual",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "DTXVirtualOff"}, {"value": 1, "label": "DTXVirtualOn"}]
+            }
+          },
+          "30": {"name": "Down Stream RGB Adjust Enabled", "format": {"kind": "continuous"}},
+          "32": {
+            "name": "Mac OS Color Sync Compatibility",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MacOSColorSyncCompatibilityOff"},
+                {"value": 1, "label": "MacOSColorSyncCompatibilityOn"}
+              ]
+            }
+          },
+          "33": {
+            "name": "AI Noise Cancellation",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AINoiseCancellationOff"},
+                {"value": 1, "label": "AINoiseCancellationOn"}
+              ]
+            }
+          },
+          "34": {
+            "name": "Conference Mode",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "Zoom"}, {"value": 1, "label": "MicrosoftTeams"}],
+              "part": "low_byte"
+            }
+          },
+          "35": {
+            "name": "HDR Clipping Level",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "HDRClippingLevel3PBox"},
+                {"value": 1, "label": "HDRClippingLevel10PBox"},
+                {"value": 2, "label": "HDRClippingLevelFullWhite"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "E9",
+      "name": "HP subcode register E9",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "MPRT",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MPRTOff"},
+                {"value": 1, "label": "MPRTOn"},
+                {"value": 2, "label": "MPRTDisabled"},
+                {"value": 3, "label": "MPRTLevel1"},
+                {"value": 4, "label": "MPRTLevel2"},
+                {"value": 5, "label": "MPRTLevel3"},
+                {"value": 6, "label": "MPRTLevel4"},
+                {"value": 7, "label": "MPRTLevel5"},
+                {"value": 8, "label": "MPRTLevel6"},
+                {"value": 255, "label": "ResetMPRTMenu"}
+              ]
+            }
+          },
+          "01": {
+            "name": "MPRT Phase Adjustment",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "MPRTMinus3"},
+                {"value": 2, "label": "MPRTMinus2"},
+                {"value": 3, "label": "MPRTMinus1"},
+                {"value": 4, "label": "MPRT0"},
+                {"value": 5, "label": "MPRT1"},
+                {"value": 6, "label": "MPRT2"},
+                {"value": 7, "label": "MPRT3"}
+              ]
+            }
+          },
+          "02": {
+            "name": "MPRT Strobe Adjustment",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "MPRTStrobe1"},
+                {"value": 2, "label": "MPRTStrobe2"},
+                {"value": 3, "label": "MPRTStrobe3"},
+                {"value": 4, "label": "MPRTStrobe4"},
+                {"value": 5, "label": "MPRTStrobe5"},
+                {"value": 6, "label": "MPRTStrobe6"}
+              ]
+            }
+          },
+          "03": {
+            "name": "Edge Enhancement",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 1, "label": "EdgeEnhancementOff"},
+                {"value": 2, "label": "EdgeEnhancementOn"}
+              ]
+            }
+          },
+          "04": {
+            "name": "Shadow Boost Mode",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ShadowBoostModeOff"},
+                {"value": 1, "label": "ShadowBoostModeOn"}
+              ]
+            }
+          },
+          "05": {
+            "name": "Parental Controls",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ParentalControlOff"},
+                {"value": 1, "label": "ParentalControlsOn"}
+              ]
+            }
+          },
+          "06": {
+            "name": "Over Clock",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "OverClockOff"}, {"value": 1, "label": "OverClockOn"}]
+            }
+          },
+          "07": {
+            "name": "ULMB",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "ULMBOff"}, {"value": 1, "label": "ULMBOn"}]
+            }
+          },
+          "09": {
+            "name": "Adaptive Contrast",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AdaptiveContrastOff"},
+                {"value": 1, "label": "AdaptiveContrastOn"}
+              ]
+            }
+          },
+          "0A": {
+            "name": "Dark Boost",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "DarkBoostOff"},
+                {"value": 1, "label": "DarkBoostLevel1"},
+                {"value": 2, "label": "DarkBoostLevel2"},
+                {"value": 3, "label": "DarkBoostLevel3"},
+                {"value": 4, "label": "DarkBoostLevel4"}
+              ]
+            }
+          },
+          "0B": {
+            "name": "DP Deep Sleep",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "DPDeepSleepoff"}, {"value": 1, "label": "DPDeepSleepOn"}]
+            }
+          },
+          "0C": {
+            "name": "HDMI Deep Sleep",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "HDMIDeepSleepOff"}, {"value": 1, "label": "HDMIDeepSleepOn"}]
+            }
+          },
+          "0D": {
+            "name": "Presence Detection",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "PresesnceDetectionOff"},
+                {"value": 1, "label": "PresesnceDetectionOn"}
+              ]
+            }
+          },
+          "11": {
+            "name": "Pixel Refresh",
+            "write_risk": "disruptive",
+            "note": "02 starts OLED pixel refresh",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "PixelRefreshOff"},
+                {"value": 1, "label": "PixelRefreshOn"},
+                {"value": 2, "label": "StartPixelRefresh"},
+                {"value": 9, "label": "PixelRefreshRunning"}
+              ]
+            }
+          },
+          "1C": {
+            "name": "Webcam HDR",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "WebCamHDROff"}, {"value": 1, "label": "WebCamHDROn"}],
+              "part": "low_byte"
+            }
+          },
+          "2C": {
+            "name": "Auto Framing",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "AutoFramingOff"}, {"value": 1, "label": "AutoFramingOn"}]
+            }
+          },
+          "2D": {
+            "name": "Background Blur",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "BackgroundBlurOff"},
+                {"value": 1, "label": "BackgroundBlurOn"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Dynamic Contrast",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "DynamicContratOff"}, {"value": 1, "label": "DynamicContrastOn"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "EB",
+      "name": "HP subcode register EB",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Response Time",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "ResponseTimeOff"},
+                {"value": 1, "label": "ResponseLevel1"},
+                {"value": 2, "label": "ResponseLevel2"},
+                {"value": 3, "label": "ResponseLevel3"},
+                {"value": 4, "label": "ResponseLevel4"},
+                {"value": 5, "label": "ResponseLevel5"},
+                {"value": 6, "label": "ResponseLevel6"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "ED",
+      "name": "HP subcode register ED",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Display Mode",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "FreeSyncOff"},
+                {"value": 1, "label": "FreeSyncOn"},
+                {"value": 2, "label": "NormalOff"},
+                {"value": 3, "label": "NormalOn"},
+                {"value": 4, "label": "GSYNCOff"},
+                {"value": 5, "label": "GSYNCOn"},
+                {"value": 6, "label": "AdaptiveSyncOff"},
+                {"value": 7, "label": "AdaptiveSyncOn"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "EF",
+      "name": "Power consumption pointer",
+      "note": "Pointer for F0; the pointer is not changed by the CLI",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Location1"},
+          {"value": 2, "label": "Location2"},
+          {"value": 3, "label": "Location3"},
+          {"value": 4, "label": "Location4"},
+          {"value": 5, "label": "Location5"}
+        ]
+      },
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "scalar",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F0",
+      "name": "Power consumption",
+      "note": "power consumption value at the EF pointer",
+      "format": {"kind": "continuous"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "F2",
+      "name": "HP subcode register F2",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Split Screen",
+            "write_risk": "disruptive",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SplitScreenOff"},
+                {"value": 1, "label": "VirtualDualDisplay"},
+                {"value": 2, "label": "PiP"},
+                {"value": 3, "label": "PbP"},
+                {"value": 4, "label": "DeviceBridge"},
+                {"value": 5, "label": "PbP1_3"},
+                {"value": 6, "label": "PbP3_1"},
+                {"value": 7, "label": "VirtualMultipleDisplay"},
+                {"value": 8, "label": "Vdd1_4"},
+                {"value": 9, "label": "Vdd3_4"},
+                {"value": 14, "label": "VMD2"}
+              ]
+            }
+          },
+          "04": {
+            "name": "TTS Adapter",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [{"value": 0, "label": "TTSNotAttached"}, {"value": 1, "label": "TTSAttached"}]
+            }
+          },
+          "05": {
+            "name": "TTS Volume",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "TTSLow"},
+                {"value": 1, "label": "TTSMedium"},
+                {"value": 2, "label": "TTSHigh"},
+                {"value": 3, "label": "TTSMax"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "F3",
+      "name": "Privacy Mode",
+      "note": "SureView privacy panel",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "PrivacyDisabled"},
+          {"value": 1, "label": "PrivacyEnabled"},
+          {"value": 2, "label": "ToggleSureViewOnOff"},
+          {"value": 3, "label": "PrivacyLevel1"},
+          {"value": 4, "label": "PrivacyLevel2"},
+          {"value": 5, "label": "PrivacyLevel3"},
+          {"value": 6, "label": "PrivacyLevel4"},
+          {"value": 7, "label": "PrivacyLevel5"},
+          {"value": 8, "label": "PrivacyLevel6"},
+          {"value": 9, "label": "PrivacyLevel7"},
+          {"value": 10, "label": "PrivacyLevel8"},
+          {"value": 11, "label": "PrivacyLevel9"},
+          {"value": 12, "label": "PrivacyLevel10"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F4",
+      "name": "HP subcode register F4",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "Current FPS On Off",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CurrentFPSOff"},
+                {"value": 1, "label": "CurrentFPSOn"},
+                {"value": 2, "label": "HotKeyToggleFPSOnOff"},
+                {"value": 3, "label": "ResetFPSMenu"},
+                {"value": 4, "label": "ResetFPSColorMenu"},
+                {"value": 5, "label": "ResetFPSLocationMenu"}
+              ]
+            }
+          },
+          "01": {
+            "name": "Current FP Stextcolor",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "WhiteText"},
+                {"value": 1, "label": "RedText"},
+                {"value": 2, "label": "GreenText"},
+                {"value": 3, "label": "BlueText"},
+                {"value": 4, "label": "YellowText"},
+                {"value": 5, "label": "PurpleText"},
+                {"value": 6, "label": "LightBlueText"},
+                {"value": 7, "label": "OrangeText"},
+                {"value": 8, "label": "BlackText"}
+              ]
+            }
+          },
+          "02": {
+            "name": "Current FPS Location",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "TopLeft"},
+                {"value": 1, "label": "TopRight"},
+                {"value": 2, "label": "BottomLeft"},
+                {"value": 3, "label": "BottomRight"}
+              ]
+            }
+          },
+          "03": {
+            "name": "Message Timer",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "MessageTimerOff"},
+                {"value": 1, "label": "MessageTimerOn"},
+                {"value": 2, "label": "ResetMessageTimerMenu"},
+                {"value": 3, "label": "ResetMessageTimerMessageMenu"},
+                {"value": 4, "label": "ResetMessageTimerColorMenu"},
+                {"value": 5, "label": "ResetMessageTimerLocationMenu"},
+                {"value": 6, "label": "SpeedrunTimerSelected"},
+                {"value": 7, "label": "CountdownTimerSelected"},
+                {"value": 8, "label": "StartRestartTimer"},
+                {"value": 9, "label": "PauseStopTimer"},
+                {"value": 10, "label": "ResetTimer"}
+              ]
+            }
+          },
+          "04": {
+            "name": "Current Message Selection",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "Message1"},
+                {"value": 1, "label": "Message2"},
+                {"value": 2, "label": "Message3"},
+                {"value": 3, "label": "Message4"},
+                {"value": 4, "label": "Message5"},
+                {"value": 5, "label": "ToggleMessageTimeronoff"},
+                {"value": 6, "label": "OpenMessageTimerOSDMenuwindow"}
+              ]
+            }
+          },
+          "05": {
+            "name": "Current Timer Text Color",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CurrentTimerWhiteText"},
+                {"value": 1, "label": "CurrentTimerRedText"},
+                {"value": 2, "label": "CurrentTimerGreenText"},
+                {"value": 3, "label": "CurrentTimerBlueText"},
+                {"value": 4, "label": "CurrentTimerYellowText"},
+                {"value": 5, "label": "CurrentTimerPurpleText"},
+                {"value": 6, "label": "CurrentTimerLightBlueText"},
+                {"value": 7, "label": "CurrentTimerOrangeText"},
+                {"value": 8, "label": "CurrentTimerBlackText"}
+              ]
+            }
+          },
+          "06": {
+            "name": "Current Timer Location",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CurrentTimerTopLeft"},
+                {"value": 1, "label": "CurrentTimerTopRight"},
+                {"value": 2, "label": "CurrentTimerBottomLeft"},
+                {"value": 3, "label": "CurrentTimerBottomRight"}
+              ]
+            }
+          },
+          "07": {
+            "name": "Current Countdown Timer Time",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "OneMinute"},
+                {"value": 1, "label": "TwoMinutes"},
+                {"value": 2, "label": "ThreeMinutes"},
+                {"value": 3, "label": "FourMinutes"},
+                {"value": 4, "label": "FiveMinutes"},
+                {"value": 5, "label": "TenMinutes"},
+                {"value": 6, "label": "FifteenMinutes"},
+                {"value": 7, "label": "TwentyMinutes"},
+                {"value": 8, "label": "TwentyFiveMinutes"},
+                {"value": 9, "label": "ThirtyMinutes"},
+                {"value": 10, "label": "ThirtyFiveMinutes"},
+                {"value": 11, "label": "FortyMinutes"},
+                {"value": 12, "label": "FortyFiveMinutes"},
+                {"value": 13, "label": "FiftyMinutes"},
+                {"value": 14, "label": "FiftyFiveMinutes"},
+                {"value": 15, "label": "SixtyMinutes"},
+                {"value": 16, "label": "SixtyFiveMinutes"},
+                {"value": 17, "label": "SeventyMinutes"},
+                {"value": 18, "label": "SeventyFiveMinutes"},
+                {"value": 19, "label": "EightyMinutes"},
+                {"value": 20, "label": "EightyFiveMinutes"},
+                {"value": 21, "label": "NinetyMinutes"},
+                {"value": 22, "label": "NinetyFiveMinutes"},
+                {"value": 23, "label": "HundredMinutes"},
+                {"value": 24, "label": "HundredAndFiveMinutes"},
+                {"value": 25, "label": "HundredAndTenMinutes"},
+                {"value": 26, "label": "HundredAndFifteenMinutes"},
+                {"value": 27, "label": "HundredAndTwentyMinutes"}
+              ]
+            }
+          },
+          "08": {
+            "name": "Hide Timer Data",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "SelectCheckTimerCheckbox"},
+                {"value": 1, "label": "DeselectUncheckTimerCheckbox"}
+              ]
+            }
+          },
+          "0A": {
+            "name": "Crosshair",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CrosshairOff"},
+                {"value": 1, "label": "CrosshairOn"},
+                {"value": 2, "label": "HotKeyToggleCrosshairOnOff"},
+                {"value": 3, "label": "HotKeyCycleThruMenuOptionsInOrder"},
+                {"value": 4, "label": "HotKeyOpenCrosshairMenu"},
+                {"value": 5, "label": "ResetCrosshairMenu"},
+                {"value": 6, "label": "ResetCrosshairConfigureMenu"},
+                {"value": 7, "label": "ResetCrosshairColorMenu"},
+                {"value": 8, "label": "ResetCrosshairLocationMenu"},
+                {"value": 9, "label": "DisableCrosshairStorage"}
+              ]
+            }
+          },
+          "0B": {"name": "Crosshair Current Color", "format": {"kind": "raw"}},
+          "0C": {"name": "Crosshair Max Size Xaxis", "format": {"kind": "raw"}},
+          "0D": {"name": "Crosshair Max Size Yaxis", "format": {"kind": "raw"}},
+          "0E": {"name": "Crosshair Stepping", "format": {"kind": "raw"}},
+          "11": {
+            "name": "Crosshair Stepping",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "NoCrosshairOptionsSelected"},
+                {"value": 1, "label": "Option1Only"},
+                {"value": 2, "label": "Option2Only"},
+                {"value": 3, "label": "Option12"},
+                {"value": 4, "label": "Option3Only"},
+                {"value": 5, "label": "Option13"},
+                {"value": 6, "label": "Option23"},
+                {"value": 7, "label": "Option123"},
+                {"value": 8, "label": "Option4Only"},
+                {"value": 9, "label": "Option14"},
+                {"value": 10, "label": "Option24"},
+                {"value": 11, "label": "Option124"},
+                {"value": 12, "label": "Option34"},
+                {"value": 13, "label": "Option134"},
+                {"value": 14, "label": "Option234"},
+                {"value": 15, "label": "Option1234"},
+                {"value": 16, "label": "Option5Only"},
+                {"value": 17, "label": "Option15"},
+                {"value": 18, "label": "Option25"},
+                {"value": 19, "label": "Option125"},
+                {"value": 20, "label": "Option35"},
+                {"value": 21, "label": "Option135"},
+                {"value": 22, "label": "Option235"},
+                {"value": 23, "label": "Option1235"},
+                {"value": 24, "label": "Option45"},
+                {"value": 25, "label": "Option145"},
+                {"value": 26, "label": "Option245"},
+                {"value": 27, "label": "Option1245"},
+                {"value": 28, "label": "Option345"},
+                {"value": 29, "label": "Option1345"},
+                {"value": 30, "label": "Option2345"},
+                {"value": 31, "label": "Option12345"},
+                {"value": 32, "label": "Option6Only"},
+                {"value": 33, "label": "Option16"},
+                {"value": 34, "label": "Option26"},
+                {"value": 35, "label": "Option126"},
+                {"value": 36, "label": "Option36"},
+                {"value": 37, "label": "Option136"},
+                {"value": 38, "label": "Option236"},
+                {"value": 39, "label": "Option1236"},
+                {"value": 40, "label": "Option46"},
+                {"value": 41, "label": "Option146"},
+                {"value": 42, "label": "Option246"},
+                {"value": 43, "label": "Option1246"},
+                {"value": 44, "label": "Option346"},
+                {"value": 45, "label": "Option1346"},
+                {"value": 46, "label": "Option2346"},
+                {"value": 47, "label": "Option12346"},
+                {"value": 48, "label": "Option56"},
+                {"value": 49, "label": "Option156"},
+                {"value": 50, "label": "Option256"},
+                {"value": 51, "label": "Option1256"},
+                {"value": 52, "label": "Option356"},
+                {"value": 53, "label": "Option1356"},
+                {"value": 54, "label": "Option2356"},
+                {"value": 55, "label": "Option12356"},
+                {"value": 56, "label": "Option456"},
+                {"value": 57, "label": "Option1456"},
+                {"value": 58, "label": "Option2456"},
+                {"value": 59, "label": "Option12456"},
+                {"value": 60, "label": "Option3456"},
+                {"value": 61, "label": "Option13456"},
+                {"value": 62, "label": "Option23456"},
+                {"value": 63, "label": "Option123456"}
+              ]
+            }
+          },
+          "12": {
+            "name": "Markers",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "MarkerOff"}, {"value": 1, "label": "MarkerOn"}],
+              "part": "low_byte"
+            }
+          },
+          "13": {
+            "name": "Marker Aspect Ratio",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "AspectRatioOff"},
+                {"value": 1, "label": "AspectRatio1851On"},
+                {"value": 2, "label": "AspectRatio2391On"}
+              ]
+            }
+          },
+          "14": {
+            "name": "Center Crosshair",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "CenterCrosshairOff"},
+                {"value": 1, "label": "CenterCrosshairOn"}
+              ]
+            }
+          },
+          "15": {
+            "name": "Thirds",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "ThirdsOff"}, {"value": 1, "label": "ThirdsOn"}],
+              "part": "low_byte"
+            }
+          },
+          "16": {
+            "name": "EBUR95 Safe Area",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "EBUR95SafeAreaOff"},
+                {"value": 1, "label": "EBUR95SafeAreaOn"}
+              ]
+            }
+          },
+          "18": {
+            "name": "EBUR95 Caption Safe Area",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "EBUR95CaptionSafeAreaOff"},
+                {"value": 1, "label": "EBUR95CaptionSafeAreaOn"}
+              ]
+            }
+          },
+          "1A": {
+            "name": "Marker Color",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "White"},
+                {"value": 1, "label": "Red"},
+                {"value": 2, "label": "Green"},
+                {"value": 3, "label": "Blue"},
+                {"value": 4, "label": "Cyan"},
+                {"value": 5, "label": "Magenta"},
+                {"value": 6, "label": "Yellow"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "F5",
+      "name": "HP subcode register F5",
+      "note": "Monitor information readback: four ASCII characters in the max/current bytes for up to 256 requests, ending at NUL or a failed read.",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {
+            "name": "VCP Code Version",
+            "format": {"kind": "version"},
+            "access": "read_only",
+            "note": "V2 capability query."
+          },
+          "01": {"name": "DP Version", "format": {"kind": "continuous"}, "access": "read_only"},
+          "02": {"name": "HDMI Version", "format": {"kind": "continuous"}, "access": "read_only"},
+          "03": {"name": "USB Version", "format": {"kind": "continuous"}, "access": "read_only"},
+          "04": {"name": "Bluetooth Version", "format": {"kind": "continuous"}, "access": "read_only"},
+          "05": {
+            "name": "Panel Native Resolution X Axis",
+            "format": {"kind": "continuous"},
+            "access": "read_only"
+          },
+          "06": {
+            "name": "Panel Native Resolution Y Axis",
+            "format": {"kind": "continuous"},
+            "access": "read_only"
+          },
+          "0A": {"name": "Manufacturer Id", "format": {"kind": "continuous"}, "access": "read_only"},
+          "0B": {"name": "Monitor Part Number", "format": {"kind": "raw"}, "access": "read_only"},
+          "0C": {
+            "name": "Serial Number",
+            "format": {"kind": "continuous"},
+            "access": "read_only",
+            "note": "Private, never log"
+          },
+          "0D": {"name": "Monitor Model Name", "format": {"kind": "raw"}, "access": "read_only"},
+          "0E": {"name": "Panel MFR", "format": {"kind": "raw"}, "access": "read_only"},
+          "0F": {"name": "Panel PN", "format": {"kind": "raw"}, "access": "read_only"},
+          "11": {
+            "name": "USB Hub MFR",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "note": "Wire subcode 0x91."
+          },
+          "12": {"name": "USB Hub PN", "format": {"kind": "raw"}, "access": "read_only"},
+          "13": {"name": "USB Hub FW", "format": {"kind": "raw"}, "access": "read_only"},
+          "14": {
+            "name": "Scaler MFR",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "note": "Wire subcode 0x94."
+          },
+          "15": {"name": "Scaler PN", "format": {"kind": "raw"}, "access": "read_only"},
+          "16": {"name": "PD Controller MFR", "format": {"kind": "raw"}, "access": "read_only"},
+          "17": {"name": "PD Controller PN", "format": {"kind": "raw"}, "access": "read_only"},
+          "18": {"name": "PD Controller FW", "format": {"kind": "raw"}, "access": "read_only"},
+          "19": {"name": "Webcam MFR", "format": {"kind": "raw"}, "access": "read_only"},
+          "1A": {"name": "Webcam PN", "format": {"kind": "raw"}, "access": "read_only"},
+          "1B": {"name": "Webcam FW", "format": {"kind": "raw"}, "access": "read_only"},
+          "1C": {"name": "Monitor FW Package Version", "format": {"kind": "raw"}, "access": "read_only"},
+          "1D": {"name": "Monitor FW Version", "format": {"kind": "raw"}, "access": "read_only"},
+          "1E": {"name": "Monitor Hw Revision", "format": {"kind": "raw"}, "access": "read_only"},
+          "91": {
+            "name": "USB Hub MFR",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "note": "Alias of subcode 11 on the wire"
+          },
+          "94": {
+            "name": "Scaler MFR",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "note": "Alias of subcode 14 on the wire"
+          }
+        }
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Calibration Channel",
+      "note": "Calibration carrier; no verified host Get VCP path. Never read or write.",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "destructive",
+        "write_policy": "forbidden",
+        "data_kind": "table",
+        "direct_read_blocked": true
+      }
+    },
+    {
+      "address": "F8",
+      "name": "HP subcode register F8",
+      "note": "HP V2 subcode register; the requires an advertised subcode and a selector write before reading",
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "selector",
+        "selectors": {
+          "00": {"name": "Web Cam VID", "format": {"kind": "continuous"}, "access": "read_only"},
+          "01": {"name": "Web Cam PID", "format": {"kind": "continuous"}, "access": "read_only"},
+          "02": {
+            "name": "USB Features",
+            "access": "read_only",
+            "format": {
+              "kind": "enum",
+              "part": "low_byte",
+              "labels": [
+                {"value": 0, "label": "FaceAE"},
+                {"value": 1, "label": "USBAudioPresets"},
+                {"value": 2, "label": "USBNoiseCancellation"}
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Theft Deterrence",
+      "note": "theft deterrence; with FB-FE can lock the monitor behind a PIN",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "TheftDisabled"},
+          {"value": 1, "label": "TheftEnabledConsumer"},
+          {"value": 2, "label": "TheftEnabledEnterPrise"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FB",
+      "name": "Theft Time Out",
+      "note": "Part of the theft-deterrence mechanism",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FC",
+      "name": "Theft Low Pin",
+      "note": "Low part of the theft-deterrence PIN; private, never log",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Theft High Pin",
+      "note": "High part of the theft-deterrence PIN; private, never log",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FE",
+      "name": "Theft Mode",
+      "note": "Part of the theft-deterrence mechanism",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "TheftModeOff"}, {"value": 2, "label": "TheftModeEnable"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    }
+  ]
+}

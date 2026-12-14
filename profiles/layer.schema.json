@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Monitor DDC catalog layer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scope"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": 1},
+    "scope": {"$ref": "#/$defs/scope"},
+    "fallback_family_id": {"$ref": "#/$defs/id"},
+    "read_advertisement": {
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{"required": ["all"], "properties": {"all": {"const": true}}}, {"required": ["ranges"]}],
+      "properties": {
+        "all": {"type": "boolean"},
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "integer", "minimum": 0, "maximum": 255}
+          }
+        }
+      }
+    },
+    "definitions_require_advertised": {"type": "boolean"},
+    "register_requirements": {
+      "type": "object",
+      "propertyNames": {"$ref": "profile.schema.json#/$defs/register/properties/address"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {"all": {"$ref": "#/$defs/addresses"}, "any": {"$ref": "#/$defs/addresses"}}
+      }
+    },
+    "model": {"type": "string", "minLength": 1},
+    "model_settings": {"$ref": "profile.schema.json#/$defs/modelSettings"},
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["match", "metadata"],
+        "properties": {
+          "match": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "profile.schema.json#/$defs/selector",
+              "propertyNames": {
+                "enum": ["mfg", "product_code", "display_names", "model_name_pattern", "model_name_excludes"]
+              }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {"name": {"type": "string", "minLength": 1}, "details": {"type": "object"}}
+          }
+        }
+      }
+    },
+    "registers": {"type": "array", "items": {"$ref": "profile.schema.json#/$defs/register"}},
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["address"],
+        "properties": {
+          "address": {"$ref": "profile.schema.json#/$defs/register/properties/address"},
+          "format": {"$ref": "profile.schema.json#/$defs/register/properties/format"},
+          "access": {"$ref": "profile.schema.json#/$defs/access"},
+          "excluded_values": {"$ref": "profile.schema.json#/$defs/register/properties/excluded_values"},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "addresses": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "profile.schema.json#/$defs/register/properties/address"}
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "id"],
+      "properties": {
+        "level": {"enum": ["standard", "vendor", "family", "model", "firmware"]},
+        "id": {"$ref": "#/$defs/id"},
+        "extends": {"$ref": "#/$defs/id"},
+        "product_line": {"type": "string", "minLength": 1},
+        "match": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "profile.schema.json#/$defs/selector"}
+        }
+      },
+      "if": {"properties": {"level": {"const": "standard"}}},
+      "then": {"propertyNames": {"enum": ["level", "id"]}},
+      "else": {"required": ["match"]}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"scope": {"properties": {"level": {"const": "standard"}}}}},
+      "then": {
+        "required": ["registers"],
+        "properties": {
+          "registers": {"minItems": 1},
+          "models": {"maxItems": 0},
+          "definitions_require_advertised": {"const": false},
+          "read_advertisement": false,
+          "register_requirements": false
+        }
+      }
+    },
+    {
+      "if": {"required": ["model_settings"]},
+      "then": {
+        "properties": {
+          "scope": {
+            "required": ["match"],
+            "properties": {
+              "level": {"const": "model"},
+              "match": {"maxItems": 1, "items": {"required": ["display_names"]}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {"required": ["fallback_family_id"]},
+      "then": {"properties": {"scope": {"properties": {"level": {"const": "vendor"}}}}}
+    },
+    {
+      "if": {"properties": {"scope": {"required": ["product_line"]}}},
+      "then": {"properties": {"scope": {"properties": {"level": {"const": "family"}}}}}
+    }
+  ]
+}

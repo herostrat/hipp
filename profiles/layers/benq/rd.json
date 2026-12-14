@@ -1,0 +1,756 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "benq.rd",
+    "match": [
+      {
+        "display_names": {
+          "brand": "BenQ",
+          "names": ["RD240Q", "RD270Q", "RD280U", "RD280UA", "RD280UG", "RD320U", "RD320UA"]
+        }
+      }
+    ]
+  },
+  "registers": [
+    {
+      "address": "19",
+      "name": "Low Blue Light level",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": [
+          "only in picture modes with LowBlueLightEnable",
+          "type 'normal' on RD270Q/RD280UG, 'plus' (Low Blue Light Plus) on the others"
+        ],
+        "documented_range": [0, 5]
+      }
+    },
+    {
+      "address": "5F",
+      "name": "Color gamut",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "sRGB"},
+          {"value": 1, "label": "AdobeRGB"},
+          {"value": 2, "label": "Native"},
+          {"value": 3, "label": "DCI-P3"},
+          {"value": 4, "label": "Rec.709"},
+          {"value": 5, "label": "Rec.2020"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Not switched by the RD model profiles."
+    },
+    {
+      "address": "67",
+      "name": "Power LED indicator",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "68",
+      "name": "USB-C charging flags",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 2,
+            "field": {
+              "name": "Power-on charging",
+              "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]
+            }
+          },
+          {
+            "mask": 4,
+            "field": {
+              "name": "Standby charging",
+              "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]
+            }
+          },
+          {
+            "mask": 8,
+            "field": {
+              "name": "Power-off charging",
+              "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]
+            }
+          }
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "bitfield"},
+      "note": "0x02 power-on, 0x04 standby, 0x08 power-off charging (OSD flag functions)"
+    },
+    {
+      "address": "69",
+      "name": "USB-C configuration",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "USB 2.0"}, {"value": 1, "label": "USB 3.x"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "trades USB data rate against the video mode over USB-C (OSD ExtraHint)"
+    },
+    {
+      "address": "6A",
+      "name": "USB-C awake",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "6F",
+      "name": "Smart KVM",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "SmartKvm Type SmartKvmBasic"
+    },
+    {
+      "address": "71",
+      "name": "FreeSync",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "7D",
+      "name": "PIP/PBP mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "PIP"},
+          {"value": 2, "label": "PBP"},
+          {"value": 5, "label": "PBPx4"},
+          {"value": 6, "label": "PBP 5:9"},
+          {"value": 7, "label": "PBP 3:1"},
+          {"value": 8, "label": "PBP 2:1"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["off on RD240Q, RD270Q, RD280U, RD280UA; PBPx4 and PBP 5:9 off on all RD models"]
+      }
+    },
+    {
+      "address": "7E",
+      "name": "Window source",
+      "format": {"kind": "raw"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["only while 7D != 0"],
+        "direct_read_blocked": true
+      },
+      "note": "Value depends on the selected window (A5); the read-only backend does not select a window"
+    },
+    {
+      "address": "7F",
+      "name": "Swap PIP/PBP windows",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Swap"}]},
+      "access": {
+        "mode": "action",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["SwapPipPbpEnable", "only while 7D != 0"]
+      }
+    },
+    {
+      "address": "80",
+      "name": "PIP size/position",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "Size",
+          "labels": [
+            {"value": 0, "label": "Small"},
+            {"value": 1, "label": "Medium"},
+            {"value": 2, "label": "Large"}
+          ]
+        },
+        "high": {
+          "name": "Position",
+          "labels": [
+            {"value": 0, "label": "Upper right"},
+            {"value": 1, "label": "Lower right"},
+            {"value": 2, "label": "Upper left"},
+            {"value": 3, "label": "Lower left"}
+          ]
+        }
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "bitfield",
+        "conditions": ["only while 7D == 1 (PIP)"],
+        "read_when": {"register": "7D", "values": [1]}
+      },
+      "note": "low byte size 0/1/2 small/medium/large; high byte position 0 UR, 1 LR, 2 UL, 3 LL"
+    },
+    {
+      "address": "81",
+      "name": "B.I.+ / Visual Optimizer mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "B.I.+"},
+          {"value": 2, "label": "B.I."}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "UI name is Visual Optimizer where BI type is VO (RD270Q, RD280UG), else B.I.+."
+    },
+    {
+      "address": "86",
+      "name": "Display mode",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "8D",
+      "name": "Audio Mute",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "Muted"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "99",
+      "name": "Equalizer gain",
+      "format": {"kind": "raw"},
+      "access": {
+        "mode": "selector",
+        "write_risk": "reversible",
+        "data_kind": "selector",
+        "selectors": {
+          "01": {"name": "100 Hz", "format": {"kind": "raw"}},
+          "03": {"name": "300 Hz", "format": {"kind": "raw"}},
+          "0A": {"name": "1 kHz", "format": {"kind": "raw"}},
+          "1E": {"name": "30 kHz", "format": {"kind": "raw"}},
+          "64": {"name": "100 kHz", "format": {"kind": "raw"}}
+        }
+      },
+      "note": "Read: write (freq<<8)|FF, then read. Set: (freq<<8)|gain."
+    },
+    {
+      "address": "BE",
+      "name": "Quick input auto scan",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "CA",
+      "name": "OSD lock",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "OSD locked"},
+          {"value": 3, "label": "ErP Lot5 lock"},
+          {"value": 4, "label": "CEL lock"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": [
+          "Layout chosen by model profile LockStandardVersion: 2.0 (RD270Q, RD280UG) = bitfield, absent = plain",
+          "ErP Lot5 lock only where the model profile has ErpLot5 (RD270Q, RD280UG)"
+        ]
+      },
+      "note": "plain layout: 1 OSD locked, 3 ErP Lot5, 4 CEL lock; bitfield layout: bits1-0 OSD (1 locked, 2 unlocked), (v&0x14)==4 ErP lock"
+    },
+    {
+      "address": "D0",
+      "name": "Night Protection level",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [1, 10]
+      }
+    },
+    {
+      "address": "D1",
+      "name": "Night hours",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "Auto"}, {"value": 1, "label": "On"}, {"value": 2, "label": "Off"}]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "D7",
+      "name": "Rear light bar (MoonHalo)",
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 65280,
+            "field": {
+              "name": "Angle",
+              "labels": [{"value": 1, "label": "270°"}, {"value": 2, "label": "360°"}]
+            }
+          },
+          {
+            "mask": 240,
+            "field": {
+              "name": "State",
+              "labels": [
+                {"value": 1, "label": "Off"},
+                {"value": 2, "label": "On"},
+                {"value": 3, "label": "Auto"}
+              ]
+            }
+          },
+          {
+            "mask": 15,
+            "field": {
+              "name": "Non-stop",
+              "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]
+            }
+          }
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "bitfield"},
+      "note": "high byte angle 1=270, 2=360; bits7-4 state 0x10 Off, 0x20 On, 0x30 Auto; bits3-0 non-stop (1 on, 0 off)"
+    },
+    {
+      "address": "D9",
+      "name": "Rear light bar level",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {"name": "Brightness", "documented_range": [1, 10]},
+        "high": {"name": "Color temperature level", "documented_range": [1, 7]}
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "bitfield",
+        "conditions": ["brightness not adjustable while D7 state is Auto"]
+      },
+      "note": "(color temperature 1-7 << 8) | brightness 1-10"
+    },
+    {
+      "address": "E2",
+      "name": "Brightness Intelligence",
+      "format": {"kind": "raw"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only in picture modes with BIEnable"]
+      }
+    },
+    {
+      "address": "E3",
+      "name": "B.I. light meter",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Light meter available on RD270Q/RD280UG."
+    },
+    {
+      "address": "E4",
+      "name": "KVM switch",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Thunderbolt"},
+          {"value": 2, "label": "USB Type-B"},
+          {"value": 3, "label": "USB Type-C"},
+          {"value": 4, "label": "Auto"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["RD280UG: 1000 ms delay after a write"]
+      }
+    },
+    {
+      "address": "E5",
+      "name": "B.I. sensitivity",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [1, 10]
+      },
+      "note": "Uses per-model Min/Max sensitivity values; defaults to 1 and 5 when omitted."
+    },
+    {
+      "address": "E6",
+      "name": "Daisy chain (MST)",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "DaisyChainMacOS off everywhere"
+    },
+    {
+      "address": "E7",
+      "name": "Eco/Privacy active time",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 5, "label": "5 s", "measurement": {"value": 5, "unit": "s"}},
+          {"value": 10, "label": "10 s", "measurement": {"value": 10, "unit": "s"}},
+          {"value": 20, "label": "20 s", "measurement": {"value": 20, "unit": "s"}},
+          {"value": 30, "label": "30 s", "measurement": {"value": 30, "unit": "s"}},
+          {"value": 60, "label": "60 s", "measurement": {"value": 60, "unit": "s"}},
+          {"value": 80, "label": "5 min", "measurement": {"value": 300, "unit": "s"}},
+          {"value": 160, "label": "10 min", "measurement": {"value": 600, "unit": "s"}}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Options are in seconds; 300 s and 600 s are encoded as 0x50 and 0xA0."
+    },
+    {
+      "address": "E8",
+      "name": "Eco/Privacy mode",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 1, "label": "Display + MoonHalo"}, {"value": 2, "label": "Display"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only shown for EcoPrivacy Type MoonHalo (RD280UG)"]
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Eco/Privacy sensor distance",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Near"},
+          {"value": 2, "label": "Middle"},
+          {"value": 3, "label": "Far"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EE",
+      "name": "RGB PC range",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "EF",
+      "name": "Resolution notice",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles; the model item Resolution is the OS resolution page, not this code."
+    },
+    {
+      "address": "F0",
+      "name": "AMA",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "High"},
+          {"value": 2, "label": "Premium"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F3",
+      "name": "AI Contrast",
+      "format": {"kind": "raw"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only in picture modes with AiContrastEnable"]
+      },
+      "note": "AiContrast Type LocalContrast"
+    },
+    {
+      "address": "F4",
+      "name": "DualView",
+      "format": {"kind": "raw"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "bitfield",
+        "conditions": [
+          "Model profile DualviewPlus (RD280UG, RD320U/UA); Dualview off elsewhere",
+          "second mode: only picture modes with DualViewEnable; DualView Plus offers only modes with the same HDR flag as the current mode"
+        ]
+      },
+      "note": "0 off; on = | 1; read: high byte = that mode"
+    },
+    {
+      "address": "F5",
+      "name": "PBP audio source",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 4, "label": "Main window"}, {"value": 5, "label": "Sub window"}]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only while 7D is a PBP mode"],
+        "read_when": {"register": "7D", "values": [2, 7, 8]}
+      }
+    },
+    {
+      "address": "F6",
+      "name": "Input auto switch",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "F6 == 1 also means picture blank in shared driver code; unused by RD models."
+    },
+    {
+      "address": "F8",
+      "name": "Auto power off",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "FA",
+      "name": "Uniformity",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Not enabled by the RD model profiles."
+    },
+    {
+      "address": "FD",
+      "name": "Color weakness filter",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "Mode",
+          "labels": [
+            {"value": 0, "label": "None"},
+            {"value": 3, "label": "Red filter"},
+            {"value": 4, "label": "Green filter"}
+          ]
+        },
+        "high": {"name": "Level", "documented_range": [0, 10]}
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "bitfield",
+        "conditions": ["only in picture modes with ColorWeaknessEnable"]
+      },
+      "note": "(level 0-10 << 8) | mode; mode 0 no filter, 3 red, 4 green"
+    }
+  ],
+  "overrides": [
+    {
+      "address": "13",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": [
+          "only RD280UG has the OSD function (RD270Q lists BacklightControlEnable in its HDR mode but no OSD function)",
+          "RD280UG: 500 ms delay after a write"
+        ]
+      }
+    },
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 4, "label": "5000K"},
+          {"value": 5, "label": "6500K"},
+          {"value": 8, "label": "9300K"},
+          {"value": 11, "label": "User define"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["only in picture modes with ColorTempDefaultEnable"]
+      }
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "D-Sub"},
+          {"value": 3, "label": "DVI"},
+          {"value": 15, "label": "DisplayPort"},
+          {"value": 16, "label": "Mini DisplayPort"},
+          {"value": 17, "label": "HDMI / HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 19, "label": "USB-C / USB-C1"},
+          {"value": 20, "label": "USB-C2"},
+          {"value": 21, "label": "Thunderbolt"},
+          {"value": 22, "label": "HDMI3"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["Only inputs switched on in the model model profile"]
+      }
+    },
+    {
+      "address": "62",
+      "format": {"kind": "continuous"},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "documented_range": [0, 50]
+      },
+      "note": "Documented UI limit; the device-reported maximum is kept separately."
+    },
+    {
+      "address": "72",
+      "format": {
+        "kind": "numeric",
+        "scale": {"numerator": 1, "denominator": 100},
+        "offset": 1,
+        "valid_raw": [80, 100, 120, 140, 160]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": [
+          "All RD model profiles switch on 1.8-2.6 only (1.6 absent, sRGB off)",
+          "only in picture modes with GammaEnable"
+        ]
+      }
+    },
+    {
+      "address": "94",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Standard"},
+          {"value": 2, "label": "Dialogue"},
+          {"value": 3, "label": "Music"},
+          {"value": 4, "label": "Cinema"},
+          {"value": 5, "label": "Game"},
+          {"value": 6, "label": "Studio"},
+          {"value": 7, "label": "User"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["RD280UG: 700 ms delay after a write"]
+      }
+    },
+    {
+      "address": "A5",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "None"},
+          {"value": 512, "label": "Window 2 / PIP"},
+          {"value": 1024, "label": "Window 3"},
+          {"value": 2048, "label": "Window 4"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "AA",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Horizontal"},
+          {"value": 2, "label": "Vertical"},
+          {"value": 3, "label": "Reverse vertical"}
+        ]
+      },
+      "access": {"mode": "status", "write_risk": "not_applicable", "data_kind": "scalar"},
+      "note": "Auto Pivot; off on RD280U/UA, absent on RD270Q"
+    },
+    {
+      "address": "C9",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "CC",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "D6",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "On"},
+          {"value": 2, "label": "Standby"},
+          {"value": 3, "label": "Suspend"},
+          {"value": 4, "label": "Off"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "bitfield",
+        "conditions": [
+          "Deep Sleep flag: OSD model profile of RD270Q, RD280UG",
+          "Eco locking: model profile EcoLocking (RD270Q, RD280UG)"
+        ]
+      },
+      "note": "bits5-4 Deep Sleep (0x20 on, 0x10 off); bits7-6 eco locking ((v&0x3F)|0x80 lock, |0x40 unlock); low bits MCCS power mode"
+    },
+    {
+      "address": "DC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 10, "label": "sRGB"},
+          {"value": 15, "label": "M-book"},
+          {"value": 18, "label": "User"},
+          {"value": 31, "label": "ePaper"},
+          {"value": 35, "label": "HDR"},
+          {"value": 40, "label": "Game"},
+          {"value": 48, "label": "Coding Dark"},
+          {"value": 49, "label": "Coding Light"},
+          {"value": 50, "label": "Cinema"},
+          {"value": 58, "label": "Coding Paper"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": [
+          "Only modes listed in the model model profile",
+          "500 ms delay after a write",
+          "Each mode enables its own controls; HDR disables brightness/contrast on RD280U/UA/UG and RD320U/UA"
+        ]
+      }
+    },
+    {
+      "address": "DF",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    }
+  ]
+}

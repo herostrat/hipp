@@ -1,0 +1,79 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "samsung.g95nc",
+    "match": [{"mfg": "SAM", "product_code": 29814, "family_ids": ["samsung.falcon"]}]
+  },
+  "model": "Samsung Odyssey Neo G9 G95NC",
+  "registers": [
+    {
+      "address": "DB",
+      "name": "Screen size",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Auto"},
+          {"value": 1, "label": "Wide"},
+          {"value": 2, "label": "17-inch 4:3"},
+          {"value": 3, "label": "19-inch 4:3"},
+          {"value": 4, "label": "19-inch wide 16:10"},
+          {"value": 5, "label": "21.5-inch wide 16:9"},
+          {"value": 6, "label": "22-inch wide 16:10"},
+          {"value": 7, "label": "23-inch wide 16:9"},
+          {"value": 8, "label": "27-inch wide 16:9"},
+          {"value": 9, "label": "29-inch wide 21:9"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Lighting",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "Manual"}]},
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Lighting effect",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Aurora"},
+          {"value": 1, "label": "Aurora rotation"},
+          {"value": 2, "label": "Comet"},
+          {"value": 3, "label": "Static"},
+          {"value": 4, "label": "Rainbow"},
+          {"value": 5, "label": "Breathing"}
+        ]
+      },
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Lighting color",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "write_policy": "forbidden",
+        "data_kind": "scalar"
+      }
+    }
+  ]
+}

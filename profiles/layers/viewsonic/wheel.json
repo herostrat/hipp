@@ -1,0 +1,39 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "viewsonic-wheel",
+    "match": [
+      {"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VP2776$"},
+      {"mfg": "VSC", "model_name_pattern": "(?i)^(?:ViewSonic\\s+)?VP2786\\-4K$"}
+    ]
+  },
+  "registers": [
+    {
+      "address": "F6",
+      "name": "ColorPro Wheel control/status",
+      "note": "Bit 3 wheel attached, bit 7 wheel active, bits 0-2 event (1 down, 2 up, 3 press, 4 second button); start = set bits 5-7 (F6 | 0xE0) then poll until bit 7; stop = clear bit 7.",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "bitfield"},
+      "format": {
+        "kind": "bit_fields",
+        "fields": [
+          {
+            "mask": 7,
+            "field": {
+              "name": "Event",
+              "labels": [
+                {"value": 1, "label": "Down"},
+                {"value": 2, "label": "Up"},
+                {"value": 3, "label": "Press"},
+                {"value": 4, "label": "Second button"}
+              ]
+            }
+          },
+          {"mask": 8, "field": {"name": "Wheel attached"}},
+          {"mask": 128, "field": {"name": "Wheel active"}}
+        ]
+      }
+    }
+  ]
+}

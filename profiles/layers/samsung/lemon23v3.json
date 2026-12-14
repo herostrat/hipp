@@ -1,0 +1,51 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "samsung.lemon23v3",
+    "extends": "samsung.lemon",
+    "match": [
+      {"mfg": "SAM", "capability_token": {"pattern": "^LEMON[0-9]{2}V[0-9]+$", "equals": "LEMON23V3"}}
+    ]
+  },
+  "overrides": [
+    {
+      "address": "ED",
+      "note": "In SH=00 readback this revision swaps red and blue (1↔2 and 4↔5). The meanings of the SH=01 fields remain unresolved",
+      "format": {
+        "kind": "selected",
+        "mask": 65280,
+        "cases": [
+          {
+            "value": 0,
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "A blue"},
+                {"value": 2, "label": "A red"},
+                {"value": 3, "label": "A white"},
+                {"value": 4, "label": "B blue"},
+                {"value": 5, "label": "B red"},
+                {"value": 6, "label": "B white"},
+                {"value": 253, "label": "Unavailable"}
+              ]
+            }
+          },
+          {
+            "value": 256,
+            "format": {
+              "kind": "bit_fields",
+              "fields": [
+                {"mask": 3, "field": {"name": "SL bits 0–1"}},
+                {"mask": 12, "field": {"name": "SL bits 2–3"}},
+                {"mask": 240, "field": {"name": "SL bits 4–7"}}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

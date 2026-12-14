@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared monitor DDC catalog definitions",
+  "$defs": {
+    "selector": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "mfg": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "product_code": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "firmware": {"type": "string", "minLength": 1},
+        "display_names": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["brand", "names"],
+          "properties": {
+            "brand": {"type": "string", "pattern": "^\\S+$"},
+            "names": {"$ref": "#/$defs/displayNames"}
+          }
+        },
+        "model_name_pattern": {"type": "string"},
+        "model_name_excludes": {"type": "string"},
+        "family_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "capabilities_pattern": {"type": "string"},
+        "capabilities_exclude": {"type": "string"},
+        "capabilities_model_pattern": {"type": "string"},
+        "uses_vcp_subcodes": {"type": "boolean"},
+        "capability_token": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pattern"],
+          "properties": {"pattern": {"type": "string"}, "equals": {"type": "string", "minLength": 1}}
+        },
+        "advertised_all": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/register/properties/address"}
+        }
+      }
+    },
+    "displayNames": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^\\S+$"}
+    },
+    "modelSettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled_registers", "picture_mode_register", "picture_modes"],
+      "properties": {
+        "enabled_registers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/register/properties/address"}
+        },
+        "picture_mode_register": {"$ref": "#/$defs/register/properties/address"},
+        "picture_modes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value", "label"],
+            "properties": {
+              "value": {"type": "integer", "minimum": 0, "maximum": 65535},
+              "label": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "valuePart": {"enum": ["whole", "low_byte", "high_byte", "high_byte_or_plain"], "default": "whole"},
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numerator", "denominator"],
+      "properties": {
+        "numerator": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "denominator": {"type": "integer", "minimum": 1, "maximum": 4294967295}
+      }
+    },
+    "enumLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "label"],
+      "properties": {
+        "value": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "label": {"type": "string", "minLength": 1},
+        "measurement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value"],
+          "properties": {"value": {"type": "number"}, "unit": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "byteField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1},
+        "documented_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0, "maximum": 255}
+        },
+        "labels": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/enumLabel", "properties": {"value": {"maximum": 255}}}
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "write_risk", "data_kind"],
+      "properties": {
+        "mode": {
+          "enum": ["read_only", "read_write", "write_only", "action", "selector", "status", "echo", "unknown"]
+        },
+        "write_risk": {
+          "enum": ["reversible", "disruptive", "destructive", "not_applicable", "unknown"],
+          "description": "Documented or inferred consequences of writing, not write permission."
+        },
+        "write_policy": {
+          "const": "forbidden",
+          "description": "Never write this register. Omission does not grant permission to write."
+        },
+        "data_kind": {"enum": ["scalar", "bitfield", "table", "lookup_table", "selector", "unknown"]},
+        "direct_read_blocked": {
+          "type": "boolean",
+          "default": false,
+          "description": "Block direct Get VCP, including explicit requests and raw probes."
+        },
+        "read_when": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["register", "values"],
+          "properties": {
+            "register": {"type": "string", "pattern": "^[0-9A-Fa-f]{2}$"},
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {"type": "integer", "minimum": 0, "maximum": 65535}
+            }
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Human-readable limitations. Only read_when enforces a register prerequisite."
+        },
+        "documented_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0, "maximum": 65535}
+        },
+        "selectors": {
+          "type": "object",
+          "propertyNames": {"pattern": "^(?:[0-9A-Fa-f]{2}){1,2}$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "format"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "access": {"$ref": "#/$defs/access/properties/mode"},
+              "documented_range": {"$ref": "#/$defs/access/properties/documented_range"},
+              "write_risk": {"$ref": "#/$defs/access/properties/write_risk"},
+              "note": {"type": "string"},
+              "format": {"$ref": "#/$defs/register/properties/format"}
+            }
+          }
+        }
+      }
+    },
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "name"],
+      "properties": {
+        "address": {"type": "string", "pattern": "^(?:[0-9A-Fa-f]{2}|[0-9A-Fa-f]{6})$"},
+        "allow_zero_item": {
+          "type": "boolean",
+          "default": false,
+          "description": "For an extended register, accept a zero reply tag as an omitted item ID."
+        },
+        "name": {"type": "string", "minLength": 1},
+        "format": {
+          "default": {"kind": "raw"},
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind"],
+              "properties": {"kind": {"enum": ["raw", "hex", "continuous", "version"]}}
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind"],
+              "properties": {
+                "kind": {"const": "numeric"},
+                "unit": {"type": "string", "minLength": 1},
+                "part": {"$ref": "#/$defs/valuePart"},
+                "include_ml": {"type": "boolean", "default": false},
+                "scale": {"$ref": "#/$defs/scale"},
+                "offset": {"type": "integer", "minimum": -2147483648, "maximum": 2147483647},
+                "valid_raw": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {"type": "integer", "minimum": 0, "maximum": 16777215}
+                },
+                "scale_by_reported_max": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["reported_max", "scale"],
+                    "properties": {
+                      "reported_max": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {"type": "integer", "minimum": 0, "maximum": 65535}
+                      },
+                      "scale": {"$ref": "#/$defs/scale"}
+                    }
+                  }
+                },
+                "unavailable_bytes": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {"type": "integer", "minimum": 0, "maximum": 255}
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "if": {"properties": {"include_ml": {"const": true}}, "required": ["include_ml"]},
+                  "then": {"properties": {"part": {"const": "whole"}}}
+                },
+                {
+                  "if": {
+                    "properties": {"part": {"enum": ["low_byte", "high_byte", "high_byte_or_plain"]}},
+                    "required": ["part"]
+                  },
+                  "then": {"properties": {"valid_raw": {"items": {"maximum": 255}}}}
+                },
+                {
+                  "if": {"not": {"properties": {"include_ml": {"const": true}}, "required": ["include_ml"]}},
+                  "then": {"properties": {"valid_raw": {"items": {"maximum": 65535}}}}
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "labels"],
+              "properties": {
+                "kind": {"const": "enum"},
+                "labels": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/enumLabel"}},
+                "part": {"$ref": "#/$defs/valuePart"},
+                "fallback": {"type": "string", "minLength": 1}
+              },
+              "allOf": [
+                {
+                  "if": {"properties": {"part": {"enum": ["low_byte", "high_byte", "high_byte_or_plain"]}}},
+                  "then": {"properties": {"labels": {"items": {"properties": {"value": {"maximum": 255}}}}}}
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "low", "high"],
+              "properties": {
+                "kind": {"const": "packed_bytes"},
+                "low": {"$ref": "#/$defs/byteField"},
+                "high": {"$ref": "#/$defs/byteField"}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "fields"],
+              "properties": {
+                "kind": {"const": "bit_fields"},
+                "fields": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["mask", "field"],
+                    "properties": {
+                      "mask": {"type": "integer", "minimum": 1, "maximum": 65535},
+                      "field": {"$ref": "#/$defs/byteField"}
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "labels", "empty"],
+              "properties": {
+                "kind": {"const": "flags"},
+                "labels": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "allOf": [
+                      {"$ref": "#/$defs/enumLabel"},
+                      {
+                        "properties": {
+                          "value": {
+                            "enum": [
+                              1,
+                              2,
+                              4,
+                              8,
+                              16,
+                              32,
+                              64,
+                              128,
+                              256,
+                              512,
+                              1024,
+                              2048,
+                              4096,
+                              8192,
+                              16384,
+                              32768
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "empty": {"type": "string", "minLength": 1}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "cases"],
+              "description": "Choose a format by matching a field from a DDC/CI reply. The chosen format then decodes the original reply.",
+              "properties": {
+                "kind": {"const": "selected"},
+                "selector": {
+                  "enum": ["current", "maximum"],
+                  "default": "current",
+                  "description": "Reply field used for matching: current is SH/SL, maximum is MH/ML."
+                },
+                "register": {
+                  "type": "string",
+                  "pattern": "^[0-9A-Fa-f]{2}$",
+                  "description": "Read the selection field from this other one-byte VCP register. If omitted, use the reply being decoded."
+                },
+                "mask": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535,
+                  "default": 65535,
+                  "description": "Optional bitwise AND of the selection field before finding a case."
+                },
+                "fallback": {
+                  "description": "Format to use when no case matches the masked selector. If omitted, an unmatched selector leaves the reply undecoded. A matched case does not fall back if its format cannot decode the reply.",
+                  "$ref": "#/$defs/register/properties/format",
+                  "properties": {"kind": {"enum": ["enum", "bit_fields", "numeric", "raw"]}}
+                },
+                "cases": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["value", "format"],
+                    "properties": {
+                      "value": {
+                        "description": "An exact number or an inclusive [minimum, maximum] range for the selection field after masking. Cases must not overlap.",
+                        "oneOf": [
+                          {"type": "integer", "minimum": 0, "maximum": 65535},
+                          {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": {"type": "integer", "minimum": 0, "maximum": 65535}
+                          }
+                        ]
+                      },
+                      "format": {
+                        "description": "Format applied to the original reply when this case matches.",
+                        "$ref": "#/$defs/register/properties/format",
+                        "properties": {"kind": {"enum": ["enum", "bit_fields", "numeric", "raw"]}}
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "ranges", "label"],
+              "properties": {
+                "kind": {"const": "ranges"},
+                "label": {"type": "string", "minLength": 1},
+                "ranges": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {"type": "integer", "minimum": 0, "maximum": 65535}
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "access": {"$ref": "#/$defs/access"},
+        "note": {"type": "string"},
+        "excluded_values": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "integer", "minimum": 0, "maximum": 65535},
+          "description": "Values excluded by the profile; their presence does not indicate other values are writable."
+        }
+      },
+      "if": {"required": ["allow_zero_item"], "properties": {"allow_zero_item": {"const": true}}},
+      "then": {"properties": {"address": {"pattern": "^[0-9A-Fa-f]{6}$"}}}
+    }
+  }
+}

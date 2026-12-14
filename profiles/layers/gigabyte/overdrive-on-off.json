@@ -1,0 +1,27 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "model",
+    "id": "gigabyte-overdrive-on-off",
+    "extends": "gigabyte-gigabyte-modes",
+    "match": [
+      {"mfg": "GBT", "product_code": 10014},
+      {"mfg": "GBT", "product_code": 10015},
+      {"mfg": "GBT", "product_code": 10016},
+      {"mfg": "GBT", "product_code": 10017},
+      {"mfg": "GBT", "product_code": 12818},
+      {"mfg": "GBT", "product_code": 12819},
+      {"mfg": "GBT", "product_code": 13318},
+      {"mfg": "GBT", "product_code": 13319},
+      {"mfg": "GBT", "product_code": 13320}
+    ]
+  },
+  "overrides": [
+    {
+      "address": "E5",
+      "note": "Selects the off/on table (extended high nibble 0x10 or 0x50) for these direct-VCP model IDs.",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]}
+    }
+  ]
+}

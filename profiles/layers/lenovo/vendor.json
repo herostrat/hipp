@@ -1,0 +1,4987 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {"level": "vendor", "id": "lenovo", "match": [{"mfg": "LEN"}]},
+  "read_advertisement": {"ranges": [[224, 255]]},
+  "registers": [
+    {
+      "address": "95",
+      "name": "Window Position TL_X",
+      "note": "PIP window rectangle (MCCS window position), 16-bit word",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "96",
+      "name": "Window Position TL_Y",
+      "note": "PIP window rectangle (MCCS window position), 16-bit word",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "97",
+      "name": "Window Position BR_X",
+      "note": "PIP window rectangle (MCCS window position), 16-bit word",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "98",
+      "name": "Window Position BR_Y",
+      "note": "PIP window rectangle (MCCS window position), 16-bit word",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "DC",
+      "name": "Scenario Mode (User Scenario)",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Panel Native"},
+          {"value": 1, "label": "Image Creation"},
+          {"value": 3, "label": "Digital Cinema"},
+          {"value": 5, "label": "Video Creation"},
+          {"value": 6, "label": "Low Blue Light"},
+          {"value": 7, "label": "Web Browsing"},
+          {"value": 8, "label": "Gaming"},
+          {"value": 9, "label": "Professional Image"}
+        ]
+      },
+      "note": "Read EB first to see whether DC, 14 or F9 is active; DC = 6 selects Low Blue Light.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["enable key \"User Scenario(0xDC)\""]
+      }
+    },
+    {
+      "address": "E0",
+      "name": "Over Drive",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Normal"},
+          {"value": 2, "label": "Extreme"},
+          {"value": 3, "label": "Level 1"},
+          {"value": 4, "label": "Level 2"},
+          {"value": 5, "label": "Level 3"},
+          {"value": 6, "label": "Level 4"},
+          {"value": 7, "label": "Level 5"}
+        ]
+      },
+      "note": "ddccontrol-db L32p-30 lists 0, 3-6",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["enable key \"Over Drive(0xE0)\"", "FA conflict query 0xE000"]
+      }
+    },
+    {
+      "address": "EA",
+      "name": "Dynamic Contrast Ratio",
+      "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+      "note": "DCR locks brightness/contrast (FA query 0x1000/0x1200)",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "EB",
+      "name": "Active picture-mode group",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Scenario Mode"},
+          {"value": 1, "label": "Color Preset"},
+          {"value": 2, "label": "Game Mode"}
+        ]
+      },
+      "note": "Read-only; selects whether DC (Scenario), 14 (Color Preset) or F9 (Game Mode) is current.",
+      "access": {"mode": "read_only", "write_risk": "not_applicable", "data_kind": "scalar"}
+    },
+    {
+      "address": "EC",
+      "name": "USB Charge",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {"name": "SL", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+        "high": {
+          "name": "SH",
+          "labels": [
+            {"value": 0, "label": "Auto"},
+            {"value": 1, "label": "Minimum"},
+            {"value": 2, "label": "Extreme"},
+            {"value": 3, "label": "Off"}
+          ]
+        }
+      },
+      "note": "SL on/off, SH charging mode; Super USB-C charging query expects 0xEC01.",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["enable key \"USB Charge (USB-A/USB-C)(0xEC)\" / \"Smart Power\""]
+      }
+    },
+    {
+      "address": "ED",
+      "name": "Upstream USB Source/Speed",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "SL",
+          "labels": [
+            {"value": 49, "label": "USB-C 1"},
+            {"value": 50, "label": "USB-C 2"},
+            {"value": 51, "label": "USB-C 3"},
+            {"value": 52, "label": "USB-C 4"},
+            {"value": 53, "label": "USB-C 5"},
+            {"value": 54, "label": "USB-C 6"},
+            {"value": 55, "label": "USB-C 7"},
+            {"value": 56, "label": "USB-C 8"},
+            {"value": 57, "label": "USB-C 9"},
+            {"value": 58, "label": "USB-C 10"},
+            {"value": 59, "label": "USB-C 11"},
+            {"value": 60, "label": "USB-C 12"},
+            {"value": 61, "label": "USB-C 13"},
+            {"value": 62, "label": "USB-C 14"},
+            {"value": 63, "label": "USB-C 15"},
+            {"value": 81, "label": "USB-B 1"},
+            {"value": 82, "label": "USB-B 2"},
+            {"value": 83, "label": "USB-B 3"},
+            {"value": 84, "label": "USB-B 4"},
+            {"value": 85, "label": "USB-B 5"},
+            {"value": 86, "label": "USB-B 6"},
+            {"value": 87, "label": "USB-B 7"},
+            {"value": 88, "label": "USB-B 8"},
+            {"value": 89, "label": "USB-B 9"},
+            {"value": 90, "label": "USB-B 10"},
+            {"value": 91, "label": "USB-B 11"},
+            {"value": 92, "label": "USB-B 12"},
+            {"value": 93, "label": "USB-B 13"},
+            {"value": 94, "label": "USB-B 14"},
+            {"value": 95, "label": "USB-B 15"}
+          ]
+        },
+        "high": {"name": "SH", "labels": [{"value": 0, "label": "USB 3.1"}, {"value": 1, "label": "USB 2.0"}]}
+      },
+      "note": "moves the USB upstream port or speed; can drop USB devices",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "EF",
+      "name": "HDR",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Off"},
+          {"value": 1, "label": "Auto"},
+          {"value": 2, "label": "HDR1000"},
+          {"value": 3, "label": "HLG"},
+          {"value": 4, "label": "Dolby Vision"},
+          {"value": 5, "label": "HDR"},
+          {"value": 6, "label": "HDR400"},
+          {"value": 7, "label": "HDR Game"},
+          {"value": 8, "label": "HDR Movie"},
+          {"value": 9, "label": "HDR Photo"},
+          {"value": 10, "label": "Dolby Vision Bright"},
+          {"value": 11, "label": "Dolby Vision Dark"},
+          {"value": 12, "label": "HDR10"},
+          {"value": 13, "label": "HDR sRGB"},
+          {"value": 14, "label": "HDR Adobe RGB"},
+          {"value": 15, "label": "HDR DCI-P3"}
+        ]
+      },
+      "note": "mode switch may blank the picture (inferred)",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "disruptive",
+        "data_kind": "scalar",
+        "conditions": ["enable key \"HDR(0xEF)\""]
+      }
+    },
+    {
+      "address": "F0",
+      "name": "Audio Source",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 15, "label": "DP1"},
+          {"value": 16, "label": "DP2"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 19, "label": "HDMI3"},
+          {"value": 20, "label": "HDMI4"},
+          {"value": 21, "label": "HDMI5"},
+          {"value": 22, "label": "HDMI6"},
+          {"value": 23, "label": "HDMI7"},
+          {"value": 24, "label": "HDMI8"},
+          {"value": 25, "label": "HDMI9"},
+          {"value": 26, "label": "HDMI10"},
+          {"value": 27, "label": "HDMI11"},
+          {"value": 28, "label": "HDMI12"},
+          {"value": 29, "label": "HDMI13"},
+          {"value": 30, "label": "HDMI14"},
+          {"value": 31, "label": "HDMI15"},
+          {"value": 33, "label": "DP3"},
+          {"value": 34, "label": "DP4"},
+          {"value": 35, "label": "DP5"},
+          {"value": 36, "label": "DP6"},
+          {"value": 37, "label": "DP7"},
+          {"value": 38, "label": "DP8"},
+          {"value": 39, "label": "DP9"},
+          {"value": 40, "label": "DP10"},
+          {"value": 41, "label": "DP11"},
+          {"value": 42, "label": "DP12"},
+          {"value": 43, "label": "DP13"},
+          {"value": 44, "label": "DP14"},
+          {"value": 45, "label": "DP15"},
+          {"value": 46, "label": "DP16"},
+          {"value": 47, "label": "DP17"},
+          {"value": 49, "label": "USB-C1"},
+          {"value": 50, "label": "USB-C2"},
+          {"value": 51, "label": "USB-C3"},
+          {"value": 52, "label": "USB-C4"},
+          {"value": 53, "label": "USB-C5"},
+          {"value": 54, "label": "USB-C6"},
+          {"value": 55, "label": "USB-C7"},
+          {"value": 56, "label": "USB-C8"},
+          {"value": 57, "label": "USB-C9"},
+          {"value": 58, "label": "USB-C10"},
+          {"value": 59, "label": "USB-C11"},
+          {"value": 60, "label": "USB-C12"},
+          {"value": 61, "label": "USB-C13"},
+          {"value": 62, "label": "USB-C14"},
+          {"value": 63, "label": "USB-C15"},
+          {"value": 254, "label": "Auto"}
+        ]
+      },
+      "note": "same numbering as 60",
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F1",
+      "name": "Color Preset for PIP/PBP window",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "Display Native"},
+          {"value": 5, "label": "Reddish(6500K)"},
+          {"value": 6, "label": "Neutral(7500K)"},
+          {"value": 8, "label": "Bluish(9300K)"},
+          {"value": 11, "label": "Custom 1"},
+          {"value": 12, "label": "Custom 2"},
+          {"value": 13, "label": "Custom 3"},
+          {"value": 14, "label": "BT.709"},
+          {"value": 15, "label": "DCI-P3"},
+          {"value": 16, "label": "BT.2020"},
+          {"value": 17, "label": "Adobe RGB (P32u)"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "F2",
+      "name": "PIP/PBP Swap",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Disable PIP/PBP window"},
+          {"value": 1, "label": "Swap source"},
+          {"value": 3, "label": "Turns off full screen mode"}
+        ]
+      },
+      "note": "Write 1 to swap; wait 5 s.",
+      "access": {"mode": "action", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F4",
+      "name": "PIP Size",
+      "note": "Range 0-100; reads may need polling.",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F5",
+      "name": "PBP Control",
+      "format": {
+        "kind": "packed_bytes",
+        "low": {
+          "name": "SL",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "Right"},
+            {"value": 2, "label": "Left"},
+            {"value": 3, "label": "Top"},
+            {"value": 4, "label": "Bottom"}
+          ]
+        },
+        "high": {
+          "name": "SH",
+          "labels": [
+            {"value": 0, "label": "Off"},
+            {"value": 1, "label": "1:1"},
+            {"value": 2, "label": "2:1"},
+            {"value": 3, "label": "1:2"},
+            {"value": 4, "label": "3:1"}
+          ]
+        }
+      },
+      "note": "SL position, SH split ratio (placeholder order); changes the window layout",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "F6",
+      "name": "Lock Monitor",
+      "format": {
+        "kind": "flags",
+        "labels": [
+          {"value": 1, "label": "display lock"},
+          {"value": 2, "label": "OSD lock"},
+          {"value": 4, "label": "USB lock"}
+        ],
+        "empty": "None"
+      },
+      "note": "bit set = locked; locking the display or USB is a remote-management feature (FC_SetLockMonitorState). Never set from a generic tool",
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "bitfield"}
+    },
+    {
+      "address": "F7",
+      "name": "Monitor Features data register for F8",
+      "note": "DCR locks brightness/contrast (FA query 0x1000/0x1200).",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "F8",
+      "name": "Monitor Feature Index (selector for F7)",
+      "access": {
+        "mode": "selector",
+        "write_risk": "disruptive",
+        "data_kind": "selector",
+        "write_policy": "forbidden",
+        "conditions": [
+          "write F8 = index (16-bit: low byte feature, high byte sub-item), Sleep 50 ms, then Get/Set F7",
+          "an index is used only when the capabilities string lists it under F8 (FUN_14003b520 lookup) and the enable key enables the page",
+          "a read of any selected value is a write"
+        ],
+        "selectors": {
+          "01": {
+            "name": "Sync technology",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "no sync"},
+                {"value": 1, "label": "Free Sync"},
+                {"value": 2, "label": "G-sync"},
+                {"value": 3, "label": "G-sync compatible"},
+                {"value": 4, "label": "FreeSync+G-Sync Compatible"}
+              ]
+            },
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "02": {
+            "name": "Monitor size",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "Get; read as \"%d.%d\" inch = SH.SL"
+          },
+          "03": {
+            "name": "Traffic light",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "off"},
+                {"value": 1, "label": "auto"},
+                {"value": 2, "label": "busy(red)"},
+                {"value": 3, "label": "free(green)"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "04": {
+            "name": "Charge power",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "Get; charge power in W (SL)"
+          },
+          "05": {
+            "name": "Smart energy",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "off"}, {"value": 1, "label": "on"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "06": {
+            "name": "Daisy Chain",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "On"},
+                {"value": 2, "label": "Auto"},
+                {"value": 3, "label": "DisplayPort"},
+                {"value": 4, "label": "USB-C"}
+              ]
+            },
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "07": {
+            "name": "Disable/Enable KVM binding",
+            "format": {
+              "kind": "enum",
+              "labels": [{"value": 0, "label": "disabled"}, {"value": 1, "label": "enabled"}]
+            },
+            "write_risk": "disruptive",
+            "note": "Get/Set"
+          },
+          "08": {
+            "name": "Switch KVM",
+            "format": {"kind": "raw"},
+            "write_risk": "disruptive",
+            "note": "Set; writes F7 = 0 to switch KVM"
+          },
+          "09": {"name": "Reserved", "format": {"kind": "raw"}, "write_risk": "unknown"},
+          "0A": {"name": "Reserved", "format": {"kind": "raw"}, "write_risk": "unknown"},
+          "0B": {
+            "name": "DP Select",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "DP1.2"},
+                {"value": 1, "label": "DP1.4"},
+                {"value": 2, "label": "DP1.1"}
+              ]
+            },
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "0C": {
+            "name": "Energy Saving Mode",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "0D": {
+            "name": "USB Select",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "USB2.0"},
+                {"value": 1, "label": "USB3.0"},
+                {"value": 2, "label": "USB3.2"}
+              ]
+            },
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "0E": {
+            "name": "Smart Audio",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "0F": {
+            "name": "Face Tracking",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "10": {
+            "name": "Auto-alarm",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "11": {
+            "name": "Waken on Touch",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get/Set; Set followed by Sleep 1500 ms"
+          },
+          "12": {
+            "name": "vPro",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "13": {
+            "name": "Smart Light",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "14": {
+            "name": "eKVM",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "On"},
+                {"value": 2, "label": "Keyboard On"},
+                {"value": 3, "label": "Mouse On"}
+              ]
+            },
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "15": {
+            "name": "True Split",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get/Set"
+          },
+          "16": {
+            "name": "Lan Indicator",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "unknown"
+          },
+          "17": {
+            "name": "Audio Smart Switch",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get"
+          },
+          "18": {
+            "name": "Light Control",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "unknown"
+          },
+          "19": {"name": "Light Control Range", "format": {"kind": "raw"}, "write_risk": "unknown"},
+          "1A": {
+            "name": "Overclock",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "1B": {
+            "name": "Touch Enablement",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "disruptive",
+            "note": "Get"
+          },
+          "1C": {
+            "name": "Current resolution",
+            "format": {"kind": "raw"},
+            "access": "read_only",
+            "write_risk": "reversible",
+            "note": "Get; name from the service code; decoded as \"%dx%d\" from value>>16 and value&0xFFFF, which a 16-bit MCCS value cannot carry; format unclear"
+          },
+          "1D": {
+            "name": "Light Control effect",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Breathing"},
+                {"value": 2, "label": "Flashing"},
+                {"value": 3, "label": "Marquee"},
+                {"value": 4, "label": "Rainbow wave"},
+                {"value": 5, "label": "Fireworks"},
+                {"value": 6, "label": "Starry Sky"},
+                {"value": 7, "label": "Rhythm"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Set; name from the service code"
+          },
+          "1E": {
+            "name": "Smart Eco",
+            "format": {"kind": "enum", "labels": [{"value": 0, "label": "Off"}, {"value": 1, "label": "On"}]},
+            "write_risk": "reversible",
+            "note": "Get; found only in the service code"
+          },
+          "1F": {
+            "name": "Sitting Reminder",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get; found only in the service code"
+          },
+          "20": {
+            "name": "Distance Warning",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get; found only in the service code"
+          },
+          "21": {
+            "name": "Ambient Light Detection",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get; found only in the service code"
+          },
+          "0107": {
+            "name": "Set video source and USB source for PC1",
+            "format": {"kind": "raw"},
+            "write_risk": "disruptive",
+            "note": "Get/Set; video source and USB source for PC1/PC2 packed into one word (USB-B1/USB-C1/USB-C2)"
+          },
+          "0109": {
+            "name": "Set contrast and brightness for Game1",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get/Set; two bytes: contrast and brightness (order by name, inferred)"
+          },
+          "010A": {
+            "name": "Set contrast and brightness for scenario mode Game2",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get/Set; two bytes: contrast and brightness (order by name, inferred)"
+          },
+          "0113": {
+            "name": "Smart Light range",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get/Set; found only in the service code"
+          },
+          "011D": {
+            "name": "Light Control effect sub-item 1",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "name inferred from the 1D family and its values"
+          },
+          "0207": {
+            "name": "Set video source and USB source for PC2",
+            "format": {"kind": "raw"},
+            "write_risk": "disruptive",
+            "note": "Set; video source and USB source for PC1/PC2 packed into one word (USB-B1/USB-C1/USB-C2)"
+          },
+          "0209": {
+            "name": "Set overdrive and saturation for Game1",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Normal"},
+                {"value": 2, "label": "Extreme"},
+                {"value": 3, "label": "Level 1"},
+                {"value": 4, "label": "Level 2"},
+                {"value": 5, "label": "Level 3"},
+                {"value": 6, "label": "Level 4"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Get/Set; two bytes: overdrive and saturation"
+          },
+          "020A": {
+            "name": "Set overdrive and saturation for scenario mode Game2",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Normal"},
+                {"value": 2, "label": "Extreme"},
+                {"value": 3, "label": "Level 1"},
+                {"value": 4, "label": "Level 2"},
+                {"value": 5, "label": "Level 3"},
+                {"value": 6, "label": "Level 4"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Get/Set; two bytes: overdrive and saturation"
+          },
+          "0213": {
+            "name": "Smart Light scenario mode (lowMode/highMode)",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get; found only in the service code"
+          },
+          "021D": {
+            "name": "Light Control effect sub-item 2",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "name inferred from the 1D family and its values"
+          },
+          "0309": {
+            "name": "Set gamma for Game1",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get/Set; SH = gamma preset index"
+          },
+          "030A": {
+            "name": "Set gamma for Game2",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get/Set; SH = gamma preset index"
+          },
+          "0313": {
+            "name": "Smart Light scenario value",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get/Set; found only in the service code"
+          },
+          "0409": {
+            "name": "Set overdrive for Game1",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Normal"},
+                {"value": 2, "label": "Extreme"},
+                {"value": 3, "label": "Level 1"},
+                {"value": 4, "label": "Level 2"},
+                {"value": 5, "label": "Level 3"},
+                {"value": 6, "label": "Level 4"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Get/Set"
+          },
+          "040A": {
+            "name": "Set overdrive for Game2",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "Off"},
+                {"value": 1, "label": "Normal"},
+                {"value": 2, "label": "Extreme"},
+                {"value": 3, "label": "Level 1"},
+                {"value": 4, "label": "Level 2"},
+                {"value": 5, "label": "Level 3"},
+                {"value": 6, "label": "Level 4"}
+              ]
+            },
+            "write_risk": "reversible",
+            "note": "Get/Set"
+          },
+          "0413": {
+            "name": "Smart Light adjust mode (mode1/mode2)",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Get; found only in the service code"
+          },
+          "041D": {
+            "name": "Light Control colour mode",
+            "format": {
+              "kind": "enum",
+              "labels": [
+                {"value": 0, "label": "default"},
+                {"value": 1, "label": "specified"},
+                {"value": 2, "label": "random"}
+              ]
+            },
+            "write_risk": "unknown",
+            "note": "name inferred from the 1D family and its values"
+          },
+          "051D": {
+            "name": "Light Control parameter (written by the light-show code)",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Set; name from the service code"
+          },
+          "061D": {
+            "name": "Light Control parameter (written by the light-show code)",
+            "format": {"kind": "raw"},
+            "write_risk": "unknown",
+            "note": "Set; name from the service code"
+          }
+        }
+      }
+    },
+    {
+      "address": "F9",
+      "name": "Game Mode",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Game Mode off"},
+          {"value": 1, "label": "FPS1"},
+          {"value": 2, "label": "FPS2"},
+          {"value": 3, "label": "RCG"},
+          {"value": 4, "label": "RTS"},
+          {"value": 5, "label": "Game 1"},
+          {"value": 6, "label": "Game 2"},
+          {"value": 7, "label": "MOBA"},
+          {"value": 8, "label": "ACT"},
+          {"value": 9, "label": "RPG"},
+          {"value": 10, "label": "Standard"}
+        ]
+      },
+      "note": "gaming models; FA conflict query 0xF900",
+      "access": {
+        "mode": "read_write",
+        "write_risk": "reversible",
+        "data_kind": "scalar",
+        "conditions": ["enable key \"Game mode\""]
+      }
+    },
+    {
+      "address": "FA",
+      "name": "Mutex Test (feature conflict query)",
+      "access": {
+        "mode": "selector",
+        "write_risk": "unknown",
+        "data_kind": "selector",
+        "write_policy": "forbidden",
+        "conditions": [
+          "Write FA = code<<8, Sleep 50 ms, read FA; reply|1 marks the feature as blocked by another setting (brightness accepts 0x0001 or 0x1001)",
+          "the effect of the write itself is unknown"
+        ],
+        "selectors": {
+          "10": {
+            "name": "Brightness",
+            "format": {"kind": "enum", "labels": [{"value": 4097, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "12": {
+            "name": "Contrast",
+            "format": {"kind": "enum", "labels": [{"value": 4609, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "14": {
+            "name": "Color Gamut",
+            "format": {"kind": "enum", "labels": [{"value": 5121, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "86": {
+            "name": "Display Scaling / Smart Power",
+            "format": {"kind": "enum", "labels": [{"value": 34305, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "A5": {
+            "name": "PIP/PBP",
+            "format": {"kind": "enum", "labels": [{"value": 42241, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "DC": {
+            "name": "User Scenario",
+            "format": {"kind": "enum", "labels": [{"value": 56321, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "E0": {
+            "name": "Over Drive",
+            "format": {"kind": "enum", "labels": [{"value": 57345, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "EA": {
+            "name": "Dynamic Contrast Ratio",
+            "format": {"kind": "enum", "labels": [{"value": 59905, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "EC": {
+            "name": "Super USB-C charging",
+            "format": {"kind": "enum", "labels": [{"value": 60417, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "EF": {
+            "name": "HDR",
+            "format": {"kind": "enum", "labels": [{"value": 61185, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "F7": {
+            "name": "F7 feature (Daisy Chain, True Split, Smart Light, ...)",
+            "format": {"kind": "enum", "labels": [{"value": 63233, "label": "blocked"}]},
+            "write_risk": "unknown"
+          },
+          "F9": {
+            "name": "Game Mode",
+            "format": {"kind": "enum", "labels": [{"value": 63745, "label": "blocked"}]},
+            "write_risk": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "address": "FB",
+      "name": "Gaming Dashboard Control 1",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FC",
+      "name": "Gaming Dashboard Control 2",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "write_policy": "forbidden"
+      }
+    },
+    {
+      "address": "FD",
+      "name": "Read Hardware ID",
+      "note": "Upper nibble of SH is a hardware revision for firmware update matching; may identify the unit.",
+      "access": {
+        "mode": "read_only",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      }
+    }
+  ],
+  "models": [
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27q\\-35$"}],
+      "metadata": {
+        "name": "L27q-35",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66D5",
+              "fw_min": "LW1.0",
+              "key": "0300E700A085006800C8080048005480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27m\\-30$"}],
+      "metadata": {
+        "name": "L27m-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66D0",
+              "fw_min": "LW1.0",
+              "key": "0300E700A0A1006800C8080048004480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Smart Power",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "66DE",
+              "fw_min": "LW1.0",
+              "key": "0300E700A0A1006800C8080048004480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Smart Power",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27q\\-38$"}],
+      "metadata": {
+        "name": "L27q-38",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66F5",
+              "fw_min": "LW1.0",
+              "key": "0300E700A085006800C8080048004480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?M15$"}],
+      "metadata": {
+        "name": "M15",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "62CA",
+              "fw_min": "L1.0",
+              "key": "0301C000208100F80008080048004080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?M14t$"}],
+      "metadata": {
+        "name": "M14t",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "62A3",
+              "fw_min": "L1.6",
+              "key": "0301C102008100F80008080048004080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Over Drive(0xE0)",
+                "Waken on Touch",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?M14$"}],
+      "metadata": {
+        "name": "M14",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "61DD",
+              "fw_min": "LN3.0",
+              "key": "0301C100808100F80008080048004000000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P27q\\-30$"}],
+      "metadata": {
+        "name": "P27q-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63A2",
+              "fw_min": "L1.0",
+              "key": "0301AF0180C500FC00EA0800C800C600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "User Scenario(0xDC)",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-User scenario",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P32p\\-30$"}],
+      "metadata": {
+        "name": "P32p-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D1",
+              "fw_min": "L1.0",
+              "key": "0301AF00A0FF00F800EA0800C800C608000800",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "User Scenario(0xDC)",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-User scenario",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut",
+                "Lan Indicator",
+                "Lan Indicator"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P49w\\-30$"}],
+      "metadata": {
+        "name": "P49w-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63DB",
+              "fw_min": "L1.0",
+              "key": "0301EF00A0FF00F800EA0800C800C60800B800",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-User scenario",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut",
+                "Lan Indicator",
+                "vPro",
+                "eKVM",
+                "True Split",
+                "Lan Indicator"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Q27h\\-20$"}],
+      "metadata": {
+        "name": "Q27h-20",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66ED",
+              "fw_min": "L1.0",
+              "key": "0300CF0080E5007C00C80800C8005400000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R27q\\-30$"}],
+      "metadata": {
+        "name": "R27q-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B4",
+              "fw_min": "L1.0",
+              "key": "0302DF00E085006000C89800C8005480000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R27i\\-30$"}],
+      "metadata": {
+        "name": "R27i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B5",
+              "fw_min": "L1.0",
+              "key": "0302DF00E085006000C89800C8007080000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R27fc\\-30$"}
+      ],
+      "metadata": {
+        "name": "R27fc-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B6",
+              "fw_min": "L1.0",
+              "key": "0302DF00E085006000C89800C8005480000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24t\\-20$"}],
+      "metadata": {
+        "name": "T24t-20",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "62C5",
+              "fw_min": "L1.0",
+              "key": "03018700A0E500EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24m\\-29$"}],
+      "metadata": {
+        "name": "T24m-29",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63A5",
+              "fw_min": "LG3.0",
+              "key": "0301C701A0E500EC00CA0800C8005600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO\\ Flex\\ 27i$"}
+      ],
+      "metadata": {
+        "name": "TIO Flex 27i",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "12B5",
+              "fw_min": "L1.0",
+              "key": "0301870080C500FC00C0080008005600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            },
+            {
+              "machine_type": "12BK",
+              "fw_min": "L1.0",
+              "key": "0301870080C500FC00C0080008005600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO\\ Flex\\ 22i$"}
+      ],
+      "metadata": {
+        "name": "TIO Flex 22i",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "12B6",
+              "fw_min": "LG3.0",
+              "key": "03018700A08500FC00C0080008004600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T22i\\-30$"}],
+      "metadata": {
+        "name": "T22i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63B0",
+              "fw_min": "Lx3.0",
+              "key": "03018700A08500FC00C0080008004600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T23i\\-30$"}],
+      "metadata": {
+        "name": "T23i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63B2",
+              "fw_min": "Lx3.0",
+              "key": "03018700A08500FC00C0080008004600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO\\ Flex\\ 24i$"}
+      ],
+      "metadata": {
+        "name": "TIO Flex 24i",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "12B7",
+              "fw_min": "L1.0",
+              "key": "03018F00208500FC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            },
+            {
+              "machine_type": "12BM",
+              "fw_min": "L1.0",
+              "key": "03018F00208500FC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T27q\\-20$"}],
+      "metadata": {
+        "name": "T27q-20",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "61ED",
+              "fw_min": "LB1.2",
+              "key": "03018700A08500EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "61ED",
+              "fw_min": "LG1.2",
+              "key": "03018700A08500EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "61ED",
+              "fw_min": "LN1.2",
+              "key": "03018700A08500EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24i\\-30$"}],
+      "metadata": {
+        "name": "T24i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63CF",
+              "fw_min": "L1.0",
+              "key": "03018700A08500FC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T27i\\-30$"}],
+      "metadata": {
+        "name": "T27i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63A4",
+              "fw_min": "L1.0",
+              "key": "0301870080E500FC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T27p\\-30$"}],
+      "metadata": {
+        "name": "T27p-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63A9",
+              "fw_min": "L1.0",
+              "key": "0301870080E500FC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T27h\\-30$"}],
+      "metadata": {
+        "name": "T27h-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63A3",
+              "fw_min": "L1.0",
+              "key": "0301870080E500FC00EA0800C8005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO22\\ Gen5$"}
+      ],
+      "metadata": {
+        "name": "TIO22 Gen5",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "1288",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "12N8",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "LEN",
+          "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO22\\ Gen5\\ Touch$"
+        }
+      ],
+      "metadata": {
+        "name": "TIO22 Gen5 Touch",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "1289",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "12N9",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO24\\ Gen5$"}
+      ],
+      "metadata": {
+        "name": "TIO24 Gen5",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "128A",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "12NA",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {
+          "mfg": "LEN",
+          "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO24\\ Gen5\\ Touch$"
+        }
+      ],
+      "metadata": {
+        "name": "TIO24 Gen5 Touch",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "128B",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "12NB",
+              "fw_min": "L1.0",
+              "key": "0301C740A085006800C80800C0005080000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Y34wz\\-30$"}
+      ],
+      "metadata": {
+        "name": "Y34wz-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B0",
+              "fw_min": "L1.0",
+              "key": "0302DF00E0FF007800C8B800D8006400001000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Gaming Tools",
+                "Light Control",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "FW update",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition",
+                "True Split"
+              ]
+            },
+            {
+              "machine_type": "67B0",
+              "fw_min": "L2.0",
+              "key": "0302DF00E0FF007800C8B800D8006400001000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Gaming Tools",
+                "Light Control",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "FW update",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition",
+                "True Split"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Y25\\-30$"}],
+      "metadata": {
+        "name": "Y25-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66F0",
+              "fw_min": "L1.0",
+              "key": "0302DF00C0C5007800889800C8006400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition"
+              ],
+              "note": "Key contains the letter O instead of 0 (typo); decoded as 0."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?27\\ 3D$"}],
+      "metadata": {
+        "name": "27 3D",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63F1",
+              "fw_min": "L0.3",
+              "key": "0301C700E0E700F800EA0800D8004600000800",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "FW update",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut",
+                "Lan Indicator"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L24q\\-35$"}],
+      "metadata": {
+        "name": "L24q-35",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66D1",
+              "fw_min": "L1.0",
+              "key": "0300E700208500680088080048005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L15$"}],
+      "metadata": {
+        "name": "L15",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66E4",
+              "fw_min": "L1.0",
+              "key": "0300C000208100680088080008004480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L28u\\-35$"}],
+      "metadata": {
+        "name": "L28u-35",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66EC",
+              "fw_min": "L1.0",
+              "key": "0300CF00A0850068008A080048005480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L24i\\-40$"}],
+      "metadata": {
+        "name": "L24i-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67A8",
+              "fw_min": "L1.0",
+              "key": "0300C700A081006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L24e\\-40$"}],
+      "metadata": {
+        "name": "L24e-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67AA",
+              "fw_min": "L1.0",
+              "key": "0300C700A081006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27i\\-40$"}],
+      "metadata": {
+        "name": "L27i-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67AB",
+              "fw_min": "LEN1.0",
+              "key": "0300C700A081006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27e\\-40$"}],
+      "metadata": {
+        "name": "L27e-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67AC",
+              "fw_min": "LEN1.0",
+              "key": "0300C700A081006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L24m\\-40$"}],
+      "metadata": {
+        "name": "L24m-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67A8",
+              "fw_min": "L1.0",
+              "key": "0300C700A0E1006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            },
+            {
+              "machine_type": "67A9",
+              "fw_min": "L1.0",
+              "key": "0300C700A0E1006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L25e\\-40$"}],
+      "metadata": {
+        "name": "L25e-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67AD",
+              "fw_min": "LEN1.0",
+              "key": "0300C700A081006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P27pz\\-30$"}
+      ],
+      "metadata": {
+        "name": "P27pz-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63E4",
+              "fw_min": "L1.0",
+              "key": "0301AF01A1FD00FC00EA0800C8004480000380",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "User Scenario(0xDC)",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Sound",
+                "Sitting Reminder",
+                "Distance Warning",
+                "Ambient Light Detection"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P32pz\\-30$"}
+      ],
+      "metadata": {
+        "name": "P32pz-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63E5",
+              "fw_min": "L1.0",
+              "key": "0301AF01A1FD00FC00EA0800C8004480000380",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "User Scenario(0xDC)",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Sound",
+                "Sitting Reminder",
+                "Distance Warning",
+                "Ambient Light Detection"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Q24i\\-20$"}],
+      "metadata": {
+        "name": "Q24i-20",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66EE",
+              "fw_min": "L1.0.2",
+              "key": "0300C700A081007800CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Q27q\\-20$"}],
+      "metadata": {
+        "name": "Q27q-20",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66EF",
+              "fw_min": "L1.0.1",
+              "key": "0300C700A085007800CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R45w\\-30$"}],
+      "metadata": {
+        "name": "R45w-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B1",
+              "fw_min": "L1.0",
+              "key": "0302DF00E0FF006000C89800C8005080001000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound",
+                "True Split"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R25i\\-30$"}],
+      "metadata": {
+        "name": "R25i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B7",
+              "fw_min": "L1.1",
+              "key": "0302DF00E08500780088B800C8005400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Light Control",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R25f\\-30$"}],
+      "metadata": {
+        "name": "R25f-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67B8",
+              "fw_min": "L1.1",
+              "key": "0302DF00E08500780088B800C8005400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Light Control",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24m\\-20$"}],
+      "metadata": {
+        "name": "T24m-20",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "62CD",
+              "fw_min": "LG3.0",
+              "key": "03018701A0E500E800CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?TIO\\ Flex\\ 24v$"}
+      ],
+      "metadata": {
+        "name": "TIO Flex 24v",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "12B8",
+              "fw_min": "L1.0",
+              "key": "0301C750A0C500DC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Smart Audio",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24v\\-30$"}],
+      "metadata": {
+        "name": "T24v-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D8",
+              "fw_min": "L1.0",
+              "key": "0301C750A0C500FC00C0080008005400000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "traffic light(0xF7, 0xF8)",
+                "Smart Audio",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T27hv\\-30$"}
+      ],
+      "metadata": {
+        "name": "T27hv-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D6",
+              "fw_min": "L1.0",
+              "key": "0301C7D1A1E500FC00C0080008005400000380",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Smart Energy (Human detection)",
+                "traffic light(0xF7, 0xF8)",
+                "Smart Audio",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Sitting Reminder",
+                "Distance Warning",
+                "Ambient Light Detection"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24mv\\-30$"}
+      ],
+      "metadata": {
+        "name": "T24mv-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D7",
+              "fw_min": "L1.0",
+              "key": "0301C7D1A1E500FC00C0080008005400000380",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Smart Energy (Human detection)",
+                "traffic light(0xF7, 0xF8)",
+                "Smart Audio",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Hot Feature Setting",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Sitting Reminder",
+                "Distance Warning",
+                "Ambient Light Detection"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T32h\\-30$"}],
+      "metadata": {
+        "name": "T32h-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D3",
+              "fw_min": "L1.0",
+              "key": "03018F00A0E500EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T32p\\-30$"}],
+      "metadata": {
+        "name": "T32p-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D2",
+              "fw_min": "L1.0",
+              "key": "03018F00A0EF00EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T34w\\-30$"}],
+      "metadata": {
+        "name": "T34w-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63D4",
+              "fw_min": "L1.0",
+              "key": "03018F00A0E500EC00CA0800C8005480000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Screen Layout",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Sound"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Y27\\-30$"}],
+      "metadata": {
+        "name": "Y27-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66F8",
+              "fw_min": "L1.0.1",
+              "key": "0302DF00E0C5007800889800C8006400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Y27f\\-30$"}],
+      "metadata": {
+        "name": "Y27f-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67A6",
+              "fw_min": "L1.0.5",
+              "key": "0302DF00E0C5007800889800C8006400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Y27qf\\-30$"}
+      ],
+      "metadata": {
+        "name": "Y27qf-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67A7",
+              "fw_min": "L1.0.5",
+              "key": "0302DF00E0C5007800889800C8006400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L22i\\-40$"}],
+      "metadata": {
+        "name": "L22i-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67AE",
+              "fw_min": "L1.0",
+              "key": "0300E700A08100680088080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L22e\\-40$"}],
+      "metadata": {
+        "name": "L22e-40",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67AF",
+              "fw_min": "L1.0",
+              "key": "0300E700A08100680088080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "User Scenario(0xDC)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?M14d$"}],
+      "metadata": {
+        "name": "M14d",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63AA",
+              "fw_min": "LB3.0",
+              "key": "03018500808100F80008080048004000000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P22i\\-30$"}],
+      "metadata": {
+        "name": "P22i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63B1",
+              "fw_min": "Lx3.0",
+              "key": "03018700A08500F800EA0800C8004600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?P25i\\-30$"}],
+      "metadata": {
+        "name": "P25i-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63F4",
+              "fw_min": "L1.0",
+              "key": "03018701A0C500F800EA0800C8005600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Daisy Chain",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?M14t\\ Gen2$"}
+      ],
+      "metadata": {
+        "name": "M14t Gen2",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63FD",
+              "fw_min": "L1.0",
+              "key": "03018502808100F800AA0800C8004600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Display Scaling",
+                "Over Drive(0xE0)",
+                "Waken on Touch",
+                "Color Gamut(0x14,0xF1)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "AppThink",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27h\\-4A$"}],
+      "metadata": {
+        "name": "L27h-4A",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67C0",
+              "fw_min": "L0.2",
+              "key": "0300CF00A0E700680088080058005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "FW update",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ],
+              "oem": {"scaler": "1"}
+            },
+            {
+              "machine_type": "67C0",
+              "fw_min": "L0.2",
+              "key": "0300CF00A0E700680088080048005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [
+        {"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?XiaoXin27q$"}
+      ],
+      "metadata": {
+        "name": "XiaoXin27q",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67C1",
+              "fw_min": "L0.1",
+              "key": "03008F00A085006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?N27q$"}],
+      "metadata": {
+        "name": "N27q",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67C2",
+              "fw_min": "L0.1",
+              "key": "03008F00A085006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?R27qe$"}],
+      "metadata": {
+        "name": "R27qe",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67C5",
+              "fw_min": "L0.1",
+              "key": "03029F00E085007800889800C8005400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Overclock",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L24m\\-4A$"}],
+      "metadata": {
+        "name": "L24m-4A",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67BD",
+              "fw_min": "L0.2",
+              "key": "0300C700A0E100680088080048005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ]
+            },
+            {
+              "machine_type": "67BD",
+              "fw_min": "L0.2",
+              "key": "0300C700A0E100680088080058005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "FW update",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27q\\-4A$"}],
+      "metadata": {
+        "name": "L27q-4A",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67BF",
+              "fw_min": "L0.2",
+              "key": "0300CF00A08500680088080048005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "DP Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L24i\\-4A$"}],
+      "metadata": {
+        "name": "L24i-4A",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67BC",
+              "fw_min": "L0.2",
+              "key": "0300C700A08100680088080048005000000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?L27i\\-4A$"}],
+      "metadata": {
+        "name": "L27i-4A",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "67BE",
+              "fw_min": "L0.1",
+              "key": "0300C700A081006800C8080048005080000000",
+              "key_version": 3,
+              "gui": "consumer",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Hot Feature Setting",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Sound"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?T24d\\-30$"}],
+      "metadata": {
+        "name": "T24d-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "63FF",
+              "fw_min": "L0.1",
+              "key": "0301C700A0C500E800CA0800C8005600000000",
+              "key_version": 3,
+              "gui": "commercial",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "DP Select",
+                "Shortcut Key",
+                "Pivot",
+                "Resolution",
+                "Refresh Rate",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Print Assistant",
+                "Windows color filter",
+                "Mouse Positioning",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Input source",
+                "Hot-Desktop Partition",
+                "Hot-Color Gamut"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    },
+    {
+      "match": [{"mfg": "LEN", "model_name_pattern": "(?i)^(?:(?:Lenovo|ThinkVision|Legion)\\s+)?Y32p\\-30$"}],
+      "metadata": {
+        "name": "Y32p-30",
+        "details": {
+          "variants": [
+            {
+              "machine_type": "66F9",
+              "fw_min": "LN1.0",
+              "key": "0302DF00E0FF00780088A800C8006400000000",
+              "key_version": 3,
+              "gui": "gaming",
+              "features": [
+                "Brightness&Contrast",
+                "Volume Control",
+                "Game mode",
+                "HDR(0xEF)",
+                "Display Scaling",
+                "Dynamic Contrast Ratio(0xEA)",
+                "Over Drive(0xE0)",
+                "Color Gamut(0x14,0xF1)",
+                "Gamma (0x72)",
+                "RGB Gain(0x16,0x18,0x1A)",
+                "Input Source(0x60)",
+                "USB Charge (USB-A/USB-C)(0xEC)",
+                "Smart Power",
+                "PIP/PBP(0xF2,0xF4,0xF5)",
+                "KVM Switch(0xF7,0xF8)",
+                "DP Select",
+                "USB Select",
+                "Shortcut Key",
+                "Resolution",
+                "Refresh Rate",
+                "Multi-monitor Sync",
+                "Sound/Camera Device",
+                "Desktop Partition",
+                "Windows color filter",
+                "Gaming Tools",
+                "Light Control",
+                "Hot Feature Setting",
+                "Task Scheduler&Reminder",
+                "User Profile Management",
+                "Restore factory setting(0x04)",
+                "Hot-Brightness/Contrast",
+                "Hot-Gaming Tools",
+                "Hot-Desktop Partition"
+              ],
+              "oem": {"scaler": "1"}
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "address": "04",
+      "format": {"kind": "enum", "labels": [{"value": 1, "label": "restore"}]},
+      "access": {
+        "mode": "write_only",
+        "write_risk": "destructive",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      },
+      "note": "Write 1 to restore factory settings; enable-key gated."
+    },
+    {
+      "address": "14",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "sRGB"},
+          {"value": 2, "label": "Display Native"},
+          {"value": 5, "label": "Reddish(6500K)"},
+          {"value": 6, "label": "Neutral(7500K)"},
+          {"value": 8, "label": "Bluish(9300K)"},
+          {"value": 11, "label": "Custom 1"},
+          {"value": 12, "label": "Custom 2"},
+          {"value": 13, "label": "Custom 3"},
+          {"value": 14, "label": "BT.709"},
+          {"value": 15, "label": "DCI-P3"},
+          {"value": 16, "label": "BT.2020"},
+          {"value": 17, "label": "Adobe RGB (P32u)"},
+          {"value": 18, "label": "Low Blue Light"},
+          {"value": 19, "label": "DICOM"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "Lenovo value table; 0x12 Low Blue Light is also written by the Smart Light code; PIP/PBP window preset is F1"
+    },
+    {
+      "address": "60",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 3, "label": "DVI1"},
+          {"value": 4, "label": "DVI2"},
+          {"value": 15, "label": "DP1"},
+          {"value": 16, "label": "DP2"},
+          {"value": 17, "label": "HDMI1"},
+          {"value": 18, "label": "HDMI2"},
+          {"value": 19, "label": "HDMI3"},
+          {"value": 20, "label": "HDMI4"},
+          {"value": 21, "label": "HDMI5"},
+          {"value": 22, "label": "HDMI6"},
+          {"value": 23, "label": "HDMI7"},
+          {"value": 24, "label": "HDMI8"},
+          {"value": 25, "label": "HDMI9"},
+          {"value": 26, "label": "HDMI10"},
+          {"value": 27, "label": "HDMI11"},
+          {"value": 28, "label": "HDMI12"},
+          {"value": 29, "label": "HDMI13"},
+          {"value": 30, "label": "HDMI14"},
+          {"value": 31, "label": "HDMI15"},
+          {"value": 33, "label": "DP3"},
+          {"value": 34, "label": "DP4"},
+          {"value": 35, "label": "DP5"},
+          {"value": 36, "label": "DP6"},
+          {"value": 37, "label": "DP7"},
+          {"value": 38, "label": "DP8"},
+          {"value": 39, "label": "DP9"},
+          {"value": 40, "label": "DP10"},
+          {"value": 41, "label": "DP11"},
+          {"value": 42, "label": "DP12"},
+          {"value": 43, "label": "DP13"},
+          {"value": 44, "label": "DP14"},
+          {"value": 45, "label": "DP15"},
+          {"value": 46, "label": "DP16"},
+          {"value": 47, "label": "DP17"},
+          {"value": 49, "label": "USB-C1"},
+          {"value": 50, "label": "USB-C2"},
+          {"value": 51, "label": "USB-C3"},
+          {"value": 52, "label": "USB-C4"},
+          {"value": 53, "label": "USB-C5"},
+          {"value": 54, "label": "USB-C6"},
+          {"value": 55, "label": "USB-C7"},
+          {"value": 56, "label": "USB-C8"},
+          {"value": 57, "label": "USB-C9"},
+          {"value": 58, "label": "USB-C10"},
+          {"value": 59, "label": "USB-C11"},
+          {"value": 60, "label": "USB-C12"},
+          {"value": 61, "label": "USB-C13"},
+          {"value": 62, "label": "USB-C14"},
+          {"value": 63, "label": "USB-C15"},
+          {"value": 65, "label": "VGA1"},
+          {"value": 66, "label": "VGA2"},
+          {"value": 67, "label": "VGA3"},
+          {"value": 68, "label": "VGA4"},
+          {"value": 69, "label": "VGA5"},
+          {"value": 70, "label": "VGA6"},
+          {"value": 71, "label": "VGA7"},
+          {"value": 72, "label": "VGA8"},
+          {"value": 73, "label": "VGA9"},
+          {"value": 74, "label": "VGA10"},
+          {"value": 75, "label": "VGA11"},
+          {"value": 76, "label": "VGA12"},
+          {"value": 77, "label": "VGA13"},
+          {"value": 78, "label": "VGA14"},
+          {"value": 79, "label": "VGA15"},
+          {"value": 81, "label": "USB-B1"},
+          {"value": 82, "label": "USB-B2"},
+          {"value": 83, "label": "USB-B3"},
+          {"value": 84, "label": "USB-B4"},
+          {"value": 85, "label": "USB-B5"},
+          {"value": 86, "label": "USB-B6"},
+          {"value": 87, "label": "USB-B7"},
+          {"value": 88, "label": "USB-B8"},
+          {"value": 89, "label": "USB-B9"},
+          {"value": 90, "label": "USB-B10"},
+          {"value": 91, "label": "USB-B11"},
+          {"value": 92, "label": "USB-B12"},
+          {"value": 93, "label": "USB-B13"},
+          {"value": 94, "label": "USB-B14"},
+          {"value": 95, "label": "USB-B15"},
+          {"value": 97, "label": "DVI3"},
+          {"value": 98, "label": "DVI4"},
+          {"value": 99, "label": "DVI5"},
+          {"value": 100, "label": "DVI6"},
+          {"value": 101, "label": "DVI7"},
+          {"value": 102, "label": "DVI8"},
+          {"value": 103, "label": "DVI9"},
+          {"value": 104, "label": "DVI10"},
+          {"value": 105, "label": "DVI11"},
+          {"value": 106, "label": "DVI12"},
+          {"value": 107, "label": "DVI13"},
+          {"value": 108, "label": "DVI14"},
+          {"value": 109, "label": "DVI15"},
+          {"value": 110, "label": "DVI16"},
+          {"value": 111, "label": "DVI17"},
+          {"value": 224, "label": "TIO Flex"},
+          {"value": 254, "label": "Auto"}
+        ],
+        "part": "low_byte"
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"},
+      "note": "SL = main source; SH carries a second source table (PIP/PBP, inferred). 0xE0 = TIO Flex; 0xFE = Auto. Lenovo numbering: DP1 0x0F, DP2 0x10, HDMI 0x11+, USB-C 0x31+, VGA 0x41+, USB-B 0x51+"
+    },
+    {
+      "address": "72",
+      "format": {"kind": "raw"},
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"},
+      "note": "16-bit word; the handler uses SH as the gamma preset index; presets per model are not in the JSON"
+    },
+    {
+      "address": "86",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "No scaling"},
+          {"value": 2, "label": "Full Screen"},
+          {"value": 5, "label": "Original AR"},
+          {"value": 11, "label": "4:3"},
+          {"value": 15, "label": "16:9"},
+          {"value": 16, "label": "16:10"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "A4",
+      "format": {
+        "kind": "enum",
+        "labels": [{"value": 0, "label": "Hide"}, {"value": 65535, "label": "Display"}]
+      },
+      "access": {"mode": "action", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "A5",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 0, "label": "Close PIP/PBP"},
+          {"value": 256, "label": "PIP window"},
+          {"value": 512, "label": "PBP window"}
+        ]
+      },
+      "access": {"mode": "action", "write_risk": "disruptive", "data_kind": "scalar"}
+    },
+    {
+      "address": "C6",
+      "format": {"kind": "enum", "labels": [{"value": 67, "label": "supported"}]},
+      "access": {
+        "mode": "read_only",
+        "write_risk": "unknown",
+        "data_kind": "scalar",
+        "direct_read_blocked": true,
+        "write_policy": "forbidden"
+      },
+      "note": "Enable-key value does not come from this register."
+    },
+    {
+      "address": "CC",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 2, "label": "English"},
+          {"value": 3, "label": "French"},
+          {"value": 4, "label": "German"},
+          {"value": 5, "label": "Italian"},
+          {"value": 6, "label": "Japanese"},
+          {"value": 9, "label": "Russian"},
+          {"value": 10, "label": "Spanish"},
+          {"value": 13, "label": "Chinese Simplified"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "reversible", "data_kind": "scalar"}
+    },
+    {
+      "address": "D6",
+      "format": {
+        "kind": "enum",
+        "labels": [
+          {"value": 1, "label": "Power on"},
+          {"value": 4, "label": "Standby Mode"},
+          {"value": 5, "label": "Power off"}
+        ]
+      },
+      "access": {"mode": "read_write", "write_risk": "disruptive", "data_kind": "scalar"}
+    }
+  ]
+}

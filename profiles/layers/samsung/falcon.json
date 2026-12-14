@@ -1,0 +1,51 @@
+{
+  "$schema": "../../layer.schema.json",
+  "schema_version": 1,
+  "scope": {
+    "level": "family",
+    "id": "samsung.falcon",
+    "extends": "samsung.legacy",
+    "match": [{"mfg": "SAM", "capabilities_model_pattern": "^FALCON$"}]
+  },
+  "registers": [
+    {
+      "address": "2D",
+      "name": "Unknown FALCON register 2D",
+      "note": "Some readings show max 6 / current 0. No confirmed function or value names"
+    },
+    {
+      "address": "2F",
+      "name": "Unknown FALCON register 2F",
+      "note": "Some readings show max 10 / current 5. No confirmed function or value names"
+    },
+    {
+      "address": "E0",
+      "name": "Unknown FALCON register E0",
+      "note": "Some readings show max 5 / current 2; no confirmed preset names"
+    },
+    {"address": "E5", "name": "Unknown FALCON register E5", "note": "Some readings show max 1 / current 0"},
+    {"address": "E6", "name": "Unknown FALCON register E6", "note": "Some readings show max 0 / current 0"},
+    {
+      "address": "E7",
+      "name": "Unknown FALCON register E7",
+      "note": "Some readings show max 0 / current 0",
+      "access": {
+        "mode": "unknown",
+        "write_risk": "unknown",
+        "write_policy": "forbidden",
+        "data_kind": "unknown"
+      }
+    },
+    {
+      "address": "E9",
+      "name": "Unknown FALCON register E9",
+      "note": "Reported on an Odyssey G5; no confirmed labels"
+    },
+    {"address": "F7", "name": "Unknown FALCON register F7", "note": "Some readings show max 3 / current 0"},
+    {
+      "address": "FE",
+      "name": "Unknown FALCON register FE",
+      "note": "Some readings show max 2 / current 2; the MagicZone reset meaning does not apply"
+    }
+  ]
+}
